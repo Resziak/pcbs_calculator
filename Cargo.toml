@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[profile.dev]
+debug = 0
+
+# The searches are far too slow to test unoptimised.
+[profile.dev.package.pcbs_core]
+opt-level = 3
+
+[profile.release]
+# Small by default (the interface is downloaded); the scoring code is built for speed.
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.release.package.pcbs_core]
+opt-level = 3

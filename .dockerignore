@@ -1,0 +1,8 @@
+target
+dist
+.git
+node_modules
+docs
+e2e
+data/*.db
+.env*

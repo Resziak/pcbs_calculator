@@ -1,0 +1,28 @@
+// `!(a <= b)` matches JavaScript when a value is NaN.
+#![allow(clippy::neg_cmp_op_on_partial_ord)]
+
+mod api;
+mod app;
+mod browser;
+mod build_card;
+mod build_maker;
+mod calculator;
+mod custom;
+mod data;
+mod help;
+mod icons;
+mod level_modal;
+mod location;
+mod overclock;
+mod shell;
+mod smooth_scroll;
+mod text;
+mod ui;
+mod upgrade_card;
+mod upgrader;
+
+fn main() {
+    console_error_panic_hook::set_once();
+    custom::start();
+    leptos::mount::mount_to_body(app::App);
+}

@@ -1,0 +1,10 @@
+# Copy to docker-compose.override.yml (not tracked) to join the network of a reverse proxy
+# that runs in Docker. Point the proxy at calculator:3000.
+services:
+  calculator:
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true

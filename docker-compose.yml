@@ -1,0 +1,12 @@
+services:
+  calculator:
+    build: .
+    image: pcbs-calculator:local
+    ports:
+      - "127.0.0.1:3100:3000"
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 64

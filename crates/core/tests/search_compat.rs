@@ -1,0 +1,156 @@
+mod common;
+use common::*;
+use pcbs_core::compat::{clashes, fits, Part, Picks};
+use pcbs_core::overclock::preset::processor_watts;
+use pcbs_core::types::*;
+use pcbs_core::{full_build, scoring, simple_build, upgrade};
+use serde_json::json;
+
+fn by_id<'a, T>(list: &'a [T], id: &str, of: impl Fn(&T) -> &str) -> &'a T {
+    list.iter().find(|p| of(p) == id).unwrap_or_else(|| panic!("{id}"))
+}
+
+fn picks_of<'a>(c: &'a Catalog, b: &full_build::Build) -> Picks<'a> {
+    Picks {
+        gpu_qty: b.gpu_qty,
+        sticks: b.ram_qty,
+        ..Picks::default()
+    }
+    .with(Part::Cpu(by_id(&c.cpus, &b.cpu.id, |p| &p.id)))
+    .with(Part::Gpu(by_id(&c.gpus, &b.gpu.id, |p| &p.id)))
+    .with(Part::Ram(by_id(&c.rams, &b.ram.id, |p| &p.id)))
+    .with(Part::Motherboard(by_id(&c.motherboards, &b.motherboard.id, |p| &p.id)))
+    .with(Part::Cooler(by_id(&c.coolers, &b.cooler.id, |p| &p.id)))
+    .with(Part::Psu(by_id(&c.psus, &b.psu.id, |p| &p.id)))
+    .with(Part::Storage(by_id(&c.storage, &b.storage.id, |p| &p.id)))
+    .with(Part::Case(by_id(&c.cases, &b.case.id, |p| &p.id)))
+}
+
+fn full(c: &Catalog, body: serde_json::Value) -> Vec<full_build::Build> {
+    full_build::search(c, &serde_json::from_value(body).unwrap()).builds
+}
+
+const BUDGETS: [f64; 3] = [1000.0, 3000.0, 20000.0];
+const TARGETS: [f64; 3] = [0.0, 5000.0, 15000.0];
+
+#[test]
+fn full_builds_fit_and_stay_within_budget() {
+    let mut seen = 0;
+    let c = catalog();
+    for budget in BUDGETS {
+        for target in TARGETS {
+            for sli in [false, true] {
+                for b in full(&c, json!({"budget": budget, "targetScore": target, "useSli": sli, "levelSandbox": true})) {
+                    seen += 1;
+                    let found = clashes(&picks_of(&c, &b));
+                    assert!(found.is_empty(), "{budget} {target} {sli}: {found:?} {b:?}");
+                    assert!(b.total_price <= budget, "{budget} {target} {sli}: {} {b:?}", b.total_price);
+                }
+            }
+        }
+    }
+    assert!(seen > 50, "{seen}");
+}
+
+/// The search that put DDR4 memory on DDR5 boards.
+#[test]
+fn a_large_budget_still_finds_builds_with_matching_memory() {
+    let c = catalog();
+    let builds = full(&c, json!({"budget": 20000, "targetScore": 15000, "levelSandbox": true}));
+    assert!(!builds.is_empty());
+    assert!(builds.iter().all(|b| fits(&picks_of(&c, b))));
+}
+
+#[test]
+fn simple_builds_pair_memory_the_cpu_takes() {
+    let c = catalog();
+    let mut seen = 0;
+    for budget in BUDGETS {
+        for target in TARGETS {
+            let r = serde_json::from_value(json!({"budget": budget, "targetScore": target})).unwrap();
+            for b in simple_build::search(&c, &r) {
+                seen += 1;
+                let picks = Picks::default().with(Part::Cpu(&b.cpu)).with(Part::Gpu(&b.gpu)).with(Part::Ram(&b.ram));
+                assert!(fits(&picks), "{budget} {target}: {} {}", b.cpu.id, b.ram.id);
+            }
+        }
+    }
+    assert!(seen > 10, "{seen}");
+}
+
+#[test]
+fn upgrades_fit_what_is_kept() {
+    let c = catalog();
+    let cpu = by_id(&c.cpus, "CPU_AMD_10", |p| &p.id);
+    let gpu = by_id(&c.gpus, "GPU_AMD_5", |p| &p.id);
+    let ram = by_id(&c.rams, "RAM_ThermalTake_02", |p| &p.id);
+    let board = by_id(&c.motherboards, "Motherboard_ASUS_23", |p| &p.id);
+    let case = by_id(&c.cases, "Case_OBT_6", |p| &p.id);
+    let now = scoring::calc_total_score(
+        scoring::calc_cpu_score(cpu, ram, 2.0, None, None),
+        scoring::calc_gpu_score(gpu, None, None, Some(1.0)),
+    );
+    for with_parts in [true, false] {
+        for step in [200.0, 2000.0, 6000.0] {
+            let r: upgrade::UpgradeRequest = serde_json::from_value(json!({
+                "cpu": cpu.id, "gpu": gpu.id, "ram": ram.id, "ramQuantity": 2,
+                "motherboard": with_parts.then_some(&board.id), "case": with_parts.then_some(&case.id),
+                "budget": 6000, "targetScore": now + step, "offset": 1_000_000,
+            }))
+            .unwrap();
+            let results = upgrade::search(&c, &r).results;
+            assert!(step > 2000.0 || !results.is_empty());
+            for u in results {
+                let picks = Picks {
+                    sticks: 2.0,
+                    gpu_qty: u.gpu_qty,
+                    ..Picks::default()
+                }
+                .with(Part::Cpu(&u.cpu))
+                .with(Part::Gpu(&u.gpu))
+                .with(Part::Ram(&u.ram))
+                // Without a board picked the current one is still there.
+                .with(Part::Motherboard(board));
+                let picks = if with_parts { picks.with(Part::Case(case)) } else { picks };
+                let found = clashes(&picks);
+                let socket_ok = with_parts || u.cpu.cpu_socket == cpu.cpu_socket;
+                assert!(
+                    socket_ok && found.is_empty(),
+                    "{with_parts} {step}: {found:?} {} {} {}",
+                    u.cpu.id,
+                    u.gpu.id,
+                    u.ram.id
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn an_overclocked_build_gets_a_supply_for_the_overclocked_draw() {
+    let c = catalog();
+    let request = serde_json::from_value(serde_json::json!({"budget": 3000, "targetScore": 8000, "cpuOc": true, "gpuOc": true})).unwrap();
+    let found = pcbs_core::full_build::search(&c, &request);
+    assert!(!found.builds.is_empty());
+    for build in found.builds {
+        let cpu = c.cpus.iter().find(|p| p.id == build.cpu.id).unwrap();
+        let gpu = c.gpus.iter().find(|p| p.id == build.gpu.id).unwrap();
+        let draw = processor_watts(cpu, gpu, 1.0, true, true);
+        assert!(draw > processor_watts(cpu, gpu, 1.0, false, false));
+        assert!(build.psu.wattage.num() >= draw + 100.0, "{} W for {draw} W", build.psu.wattage.num());
+    }
+}
+
+#[test]
+fn the_gpu_brand_means_the_chip() {
+    let c = catalog();
+    for (brand, chip) in [("NVIDIA", "GeForce"), ("AMD", "Radeon")] {
+        let request = serde_json::from_value(serde_json::json!({"budget": 3000, "targetScore": 8000, "gpuBrand": brand})).unwrap();
+        let found = pcbs_core::full_build::search(&c, &request);
+        assert!(!found.builds.is_empty(), "{brand}");
+        for build in found.builds {
+            let gpu = c.gpus.iter().find(|g| g.id == build.gpu.id).unwrap();
+            assert!(gpu.chipset.text().contains(chip), "{brand}: {}", gpu.part_name);
+        }
+    }
+}

@@ -1,0 +1,156 @@
+@import "tailwindcss" source(none);
+@source "../src";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* One graphite ramp and one circuit-board green accent; .dark swaps the values, so markup needs no dark: variants. */
+:root {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --raised: #eeeeeb;
+  --on: #ffffff;
+  --line: rgb(27 27 25 / 0.1);
+  --line-strong: rgb(27 27 25 / 0.2);
+  --text: #1b1b19;
+  --dim: #50504b;
+  --muted: #696963;
+  --accent: #3ecf7a;
+  --on-accent: #03180c;
+  --accent-ink: #0e6b3a;
+  --good: #1c7342;
+  --warn: #a64b00;
+  --bad: #b3261e;
+  color-scheme: light;
+}
+.dark {
+  --bg: #121212;
+  --surface: #1a1a1a;
+  --raised: #242424;
+  --on: #363636;
+  --line: rgb(237 237 235 / 0.09);
+  --line-strong: rgb(237 237 235 / 0.18);
+  --text: #ededeb;
+  --dim: #b6b6b1;
+  --muted: #94948f;
+  --accent-ink: #62d996;
+  --good: #63cc8e;
+  --warn: #ff9d57;
+  --bad: #ff7d74;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-on: var(--on);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-dim: var(--dim);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+@layer base {
+  body { @apply bg-bg text-text antialiased tabular-nums; }
+  :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  /* Drawn by hand: the browser's own track turns near-black beside a light accent. */
+  input[type="range"] { appearance: none; height: 1rem; background: transparent; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line-strong); }
+  input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line-strong); }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--accent); }
+  input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--accent); }
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line rounded-xl p-5; }
+
+  .page-head { @apply mb-6 flex flex-wrap items-center gap-3; }
+  .page-title { @apply mr-auto text-xl font-medium; }
+  .nav-item { @apply flex h-9 items-center gap-2 whitespace-nowrap rounded-lg px-2 text-sm text-dim transition-colors hover:bg-raised hover:text-text; }
+  .nav-item[aria-pressed="true"] { @apply bg-raised font-medium text-text; }
+  .nav-item[aria-pressed="true"] svg { @apply text-accent-ink; }
+
+  /* Inputs beside results: .bench leads with the inputs, .bench-form keeps them narrow. */
+  .bench, .bench-form { @apply grid grid-cols-1 items-start gap-6; }
+  .bench > *, .bench-form > * { @apply min-w-0; }
+  .empty-panel { @apply rounded-xl border border-dashed border-line-strong px-5 py-10 text-center text-sm text-muted; }
+
+  /* Part slots: one list, a row each. A numbered list turns the number accent once the slot is filled. */
+  .slots { @apply rounded-xl border border-line bg-surface; counter-reset: slot; }
+  .slot { @apply relative border-t border-line p-4; }
+  .slot:first-child { @apply border-t-0; }
+  .numbered > .slot { @apply pl-14; counter-increment: slot; }
+  .numbered > .slot::before { content: counter(slot, decimal-leading-zero); @apply absolute left-4 top-4 font-mono text-sm text-muted; }
+  .numbered > .slot:has(input[type="text"]:not(:placeholder-shown))::before { @apply font-medium text-accent-ink; }
+  .card-title { @apply flex items-center gap-2 text-base font-medium; }
+  .label { @apply flex items-center gap-2 text-sm text-dim mb-2; }
+  .icon { @apply h-4 w-4 shrink-0 text-muted; }
+  .inset { @apply bg-raised rounded-lg p-3 space-y-2 text-sm; }
+  .note { @apply text-xs text-muted; }
+  .badge { @apply inline-block rounded-md bg-raised px-2 py-0.5 text-xs font-medium text-dim; }
+
+  .field { @apply w-full h-10 px-3 rounded-lg border border-line-strong bg-surface text-sm text-text placeholder:text-muted focus:border-accent-ink; }
+  .field-sm { @apply h-8 pl-2 pr-10 rounded-md border border-line-strong bg-surface text-right text-sm font-medium text-text; }
+  input[type="number"].field, input[type="number"].field-sm { appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { appearance: none; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 h-9 px-3 rounded-lg border border-line-strong text-sm font-medium text-dim transition-colors hover:bg-raised hover:text-text disabled:opacity-40 disabled:hover:bg-transparent; }
+  .btn[aria-pressed="true"] { @apply bg-surface text-text; }
+  .btn-sm { @apply h-8 min-w-8 px-2; }
+  .btn-primary { @apply h-11 px-6 border-transparent bg-accent text-on-accent hover:bg-accent hover:text-on-accent hover:brightness-105 active:scale-[0.98] disabled:hover:bg-accent; }
+
+  /* A segmented control; the chosen item carries aria-pressed="true". */
+  .seg { @apply inline-flex flex-wrap gap-1 rounded-[10px] border border-line bg-raised p-1; }
+  .seg-item { @apply inline-flex flex-1 items-center justify-center gap-2 h-8 px-3 rounded-md text-sm font-medium whitespace-nowrap text-dim transition-colors hover:text-text disabled:opacity-40 disabled:hover:text-dim; }
+  .seg-item[aria-pressed="true"] { @apply bg-on text-text shadow-sm ring-1 ring-line; }
+  /* Inside an inset the track needs to stand off its background. */
+  .inset .seg { @apply flex bg-surface; }
+  .inset .seg-item { @apply h-7 text-xs; }
+  .inset .seg-item[aria-pressed="true"] { @apply bg-raised; }
+
+  .switch { @apply relative h-6 w-10 shrink-0 rounded-full bg-line-strong transition-colors; }
+  .switch::after { content: ""; @apply absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform; }
+  .switch[aria-checked="true"] { @apply bg-accent; }
+  .switch[aria-checked="true"]::after { @apply translate-x-4; }
+}
+
+@media (min-width: 80rem) {
+  .bench { grid-template-columns: minmax(0, 1fr) 25rem; }
+  .bench-form { grid-template-columns: 25rem minmax(0, 1fr); }
+}
+
+@media (min-width: 96rem) {
+  .bench { grid-template-columns: minmax(0, 1fr) 30rem; }
+  .bench-form { grid-template-columns: 30rem minmax(0, 1fr); }
+}
+
+@utility animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+button, label, select, summary, [role="button"], [role="tab"], [role="option"], [role="menuitem"], [role="radio"], [role="switch"], [role="checkbox"] {
+  cursor: pointer;
+}
+button:disabled, [role="button"][aria-disabled="true"], label.disabled {
+  cursor: default;
+}

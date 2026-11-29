@@ -1,0 +1,3 @@
+[alias]
+# The floor CI enforces; scripts/coverage.sh runs the same thing locally.
+coverage = ["llvm-cov", "--locked", "--workspace", "--exclude", "web", "--ignore-filename-regex", 'src/main\.rs$', "--fail-under-lines", "95"]

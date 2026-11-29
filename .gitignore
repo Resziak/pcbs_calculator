@@ -1,0 +1,10 @@
+node_modules
+.env
+.env.local
+.env*.local
+data/*.db
+docker-compose.override.yml
+target
+dist
+test-results
+playwright-report
