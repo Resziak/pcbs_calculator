@@ -123,6 +123,8 @@ struct Core {
     memory: usize,
     cards: usize,
     price: f64,
+    /// No computer around it costs less than this.
+    least: f64,
     total: f64,
 }
 
@@ -197,7 +199,7 @@ impl<'a> Search<'a> {
         };
         let mut cards = Vec::new();
         for gpu in shop!(catalog.gpus) {
-            if (gpu.needs_loop() && !r.water_loop) || !gpu.chipset.text().contains(chip) || gpu.vram_gb.num() < r.needs.vram_gb {
+            if (gpu.needs_loop() && !r.water_loop) || !gpu.chipset.text().to_lowercase().contains(&chip.to_lowercase()) || gpu.vram_gb.num() < r.needs.vram_gb {
                 continue;
             }
             let most = if r.sli && supports_sli(gpu) { 2 } else { 1 };
@@ -276,12 +278,27 @@ impl<'a> Search<'a> {
 
     fn cores(&self) -> Vec<Core> {
         let mut cores = Vec::with_capacity(self.memories.len() * self.cards.len());
+        // The cheapest of each other part, whether or not they go together.
+        let case = self.cases.values().flatten().map(|c| c.price.num()).fold(f64::INFINITY, f64::min);
+        let shared = case
+            + self.psus.first().map_or(0.0, |p| p.price.num())
+            + self.drives.first().map_or(0.0, |d| d.price.num())
+            + self.pump.map_or(0.0, |(pump, coolant)| pump.price.num() + coolant.price.num());
         for (m, memory) in self.memories.iter().enumerate() {
+            let socket = memory.cpu.cpu_socket.text();
+            let board = self.boards.get(&socket).and_then(|b| b.first());
+            let cooler = self.coolers.get(&socket).and_then(|c| c.first());
+            let (Some(board), Some(cooler)) = (board, cooler) else {
+                continue;
+            };
+            let others = shared + board.price.num() + cooler.price.num();
             for (c, card) in self.cards.iter().enumerate() {
+                let price = memory.cpu.price.num() + memory.ram.price.num() * memory.sticks + card.gpu.price.num() * card.qty;
                 cores.push(Core {
                     memory: m,
                     cards: c,
-                    price: memory.cpu.price.num() + memory.ram.price.num() * memory.sticks + card.gpu.price.num() * card.qty,
+                    price,
+                    least: price + others,
                     total: combine(memory.score, card.score).total,
                 });
             }
@@ -309,6 +326,11 @@ impl<'a> Search<'a> {
             psus: &self.psus,
             drives: &self.drives,
         };
+        // A hungry build needs a dearer supply; this spares trying every board for one that cannot be paid.
+        let supply = self.psus.iter().find(|p| p.wattage.num() >= watts + 100.0)?;
+        if core.least - self.psus[0].price.num() + supply.price.num() > limit {
+            return None;
+        }
         let socket = cpu.cpu_socket.text();
         let mut best: Option<(f64, &Motherboard, Rest)> = None;
         let mut under = limit;
@@ -365,12 +387,12 @@ impl<'a> Search<'a> {
         })
     }
 
-    /// `cores` must be sorted by price.
+    /// `cores` must be sorted by `least`.
     fn cheapest(&self, cores: &[Core]) -> Option<Found> {
         let mut best: Option<Found> = None;
         for &core in cores {
             let limit = best.as_ref().map_or(f64::INFINITY, |b| b.build.total_price);
-            if core.price >= limit {
+            if core.least >= limit {
                 break;
             }
             if let Some(found) = self.complete(core, limit) {
@@ -384,7 +406,7 @@ impl<'a> Search<'a> {
 
     /// `cores` must be sorted by score, highest first.
     fn strongest(&self, cores: &[Core], budget: f64) -> Option<Found> {
-        cores.iter().filter(|c| c.price <= budget).find_map(|&c| self.complete(c, budget))
+        cores.iter().filter(|c| c.least <= budget).find_map(|&c| self.complete(c, budget))
     }
 }
 
@@ -399,7 +421,7 @@ pub fn search(catalog: &Catalog, r: &Request) -> Outcome {
         return Outcome::Impossible;
     }
     let mut cores = search.cores();
-    cores.sort_by(|a, b| a.price.total_cmp(&b.price));
+    cores.sort_by(|a, b| a.least.total_cmp(&b.least));
     let Some(cheapest) = search.cheapest(&cores) else {
         return Outcome::Impossible;
     };
@@ -414,10 +436,18 @@ pub fn search(catalog: &Catalog, r: &Request) -> Outcome {
         let middle = search.strongest(&cores, (low + strongest.build.total_price) / 2.0);
         for (tier, next) in [(Tier::Middle, middle), (Tier::Strongest, Some(strongest))] {
             let Some(next) = next else { continue };
-            // A tier that adds no score over the one before it is not an option of its own.
-            let last = &found[found.len() - 1].build;
-            if next.build.total_score > last.total_score {
+            let last = found.len() - 1;
+            let (price, score) = (found[last].build.total_price, found[last].build.total_score);
+            // A tier that adds no score over the one before it is not an option of its own,
+            // and one that scores more for no more money takes its place.
+            if next.build.total_score <= score {
+                continue;
+            }
+            if next.build.total_price > price {
                 found.push(Found { tier, ..next });
+            } else {
+                let tier = if found[last].tier == Tier::Cheapest { Tier::Cheapest } else { tier };
+                found[last] = Found { tier, ..next };
             }
         }
     }

@@ -164,7 +164,7 @@ fn filters_and_options_are_honoured() {
         check(&c, &r, &f);
         let b = &f.build;
         assert_eq!(by_id(&c.cpus, &b.cpu.id, |p| &p.id).cpu_socket.text(), "AM4");
-        assert!(by_id(&c.gpus, &b.gpu.id, |p| &p.id).chipset.text().contains("GeForce"));
+        assert!(by_id(&c.gpus, &b.gpu.id, |p| &p.id).chipset.text().to_lowercase().contains("geforce"));
         assert_eq!(b.motherboard.motherboard_size.text(), "S-ATX");
         assert_eq!(by_id(&c.storage, &b.storage.id, |p| &p.id).kind.text(), "SSD");
         assert!(by_id(&c.motherboards, &b.motherboard.id, |p| &p.id).can_overclock.truthy());
@@ -176,6 +176,30 @@ fn filters_and_options_are_honoured() {
     };
     for f in builds(&c, &intel) {
         assert!(by_id(&c.gpus, &f.build.gpu.id, |p| &p.id).chipset.text().contains("Radeon"));
+    }
+}
+
+/// The game spells a few chips "Geforce".
+#[test]
+fn the_nvidia_filter_ignores_how_the_chip_is_spelled() {
+    let mut c = catalog();
+    c.gpus.retain(|g| g.chipset.text().starts_with("Geforce"));
+    assert!(!c.gpus.is_empty());
+    let r = Request {
+        gpu_brand: "NVIDIA".into(),
+        ..ask(100_000.0, Needs::default())
+    };
+    builds(&c, &r);
+}
+
+#[test]
+fn each_option_costs_more_than_the_one_before() {
+    let c = catalog();
+    let n = needs(8000.0, 15000.0, 8.0, 32.0, 100.0);
+    for budget in [889.0, 1200.0, 3000.0] {
+        if let Outcome::Builds(found) = search(&c, &ask(budget, n)) {
+            assert!(found.windows(2).all(|w| w[0].build.total_price < w[1].build.total_price), "{budget}: {found:?}");
+        }
     }
 }
 
