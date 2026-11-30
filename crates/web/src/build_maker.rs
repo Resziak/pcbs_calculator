@@ -20,7 +20,7 @@ use pcbs_core::simple_build::{self, SimpleRequest};
 use serde_json::{json, Value};
 use std::time::Duration;
 
-const CASE_SIZES: [&str; 5] = ["Mini-ITX", "Micro-ATX", "S-ATX", "E-ATX", "XL-ATX"];
+pub const CASE_SIZES: [&str; 5] = ["Mini-ITX", "Micro-ATX", "S-ATX", "E-ATX", "XL-ATX"];
 
 fn is_amd(socket: &str) -> bool {
     socket.starts_with("AM") || matches!(socket, "TR4" | "sTRX4")
@@ -29,7 +29,7 @@ fn is_intel(socket: &str) -> bool {
     socket.starts_with("LGA")
 }
 
-fn strings(list: &[&str]) -> Vec<String> {
+pub fn strings(list: &[&str]) -> Vec<String> {
     list.iter().map(|s| s.to_string()).collect()
 }
 
@@ -46,6 +46,36 @@ pub fn flash_text(message: RwSignal<String>, text: String) {
         },
         Duration::from_millis(2500),
     );
+}
+
+/// The socket and CPU brand pickers; two choices that exclude each other cannot both stay.
+pub fn socket_and_brand(socket: RwSignal<String>, brand: RwSignal<String>) -> (Memo<Vec<String>>, Callback<String>, Callback<String>) {
+    let brands = Memo::new(move |_| {
+        socket.with(|s| {
+            strings(if is_amd(s) {
+                &["AMD"]
+            } else if is_intel(s) {
+                &["Intel"]
+            } else {
+                &["AMD", "Intel"]
+            })
+        })
+    });
+    let pick_socket = Callback::new(move |v: String| {
+        let clash = brand.with_untracked(|b| (is_amd(&v) && b == "Intel") || (is_intel(&v) && b == "AMD"));
+        socket.set(v);
+        if clash {
+            brand.set(String::new());
+        }
+    });
+    let pick_brand = Callback::new(move |v: String| {
+        let clash = socket.with_untracked(|s| (v == "AMD" && is_intel(s)) || (v == "Intel" && is_amd(s)));
+        brand.set(v);
+        if clash {
+            socket.set(String::new());
+        }
+    });
+    (brands, pick_socket, pick_brand)
 }
 
 #[component]
@@ -213,33 +243,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
             f.socket.set(String::new());
         }
     });
-    let cpu_brands = Memo::new(move |_| {
-        f.socket.with(|s| {
-            strings(if is_amd(s) {
-                &["AMD"]
-            } else if is_intel(s) {
-                &["Intel"]
-            } else {
-                &["AMD", "Intel"]
-            })
-        })
-    });
-
-    // A socket and a CPU brand that exclude each other cannot both stay chosen.
-    let pick_socket = Callback::new(move |v: String| {
-        let clash = f.cpu_brand.with_untracked(|b| (is_amd(&v) && b == "Intel") || (is_intel(&v) && b == "AMD"));
-        f.socket.set(v);
-        if clash {
-            f.cpu_brand.set(String::new());
-        }
-    });
-    let pick_brand = Callback::new(move |v: String| {
-        let clash = f.socket.with_untracked(|s| (v == "AMD" && is_intel(s)) || (v == "Intel" && is_amd(s)));
-        f.cpu_brand.set(v);
-        if clash {
-            f.socket.set(String::new());
-        }
-    });
+    let (cpu_brands, pick_socket, pick_brand) = socket_and_brand(f.socket, f.cpu_brand);
 
     let search = move |_| {
         if f.budget.get_untracked() <= 0.0 {

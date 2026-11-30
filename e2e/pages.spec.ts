@@ -44,6 +44,22 @@ test("build maker finds builds", async ({ page }) => {
   await expect(page.getByText("Best match")).toBeVisible();
 });
 
+test("will it run finds builds for the picked games", async ({ page }) => {
+  await page.goto("/will-it-run");
+  await page.getByLabel("Budget").fill("5000");
+  await page.getByLabel("Programs and games").selectOption({ label: "Fortnite · Recommended" });
+  await expect(page.getByText(/^Needs: CPU 4,?685/)).toBeVisible();
+  await page.getByRole("button", { name: "Find builds" }).click();
+  await expect(page.getByText("Cheapest that runs it")).toBeVisible();
+  await expect(page.getByText("Strongest in budget")).toBeVisible();
+  await page.getByRole("switch", { name: /Custom water loop/ }).click();
+  await page.getByRole("button", { name: "Find builds" }).click();
+  await expect(page.getByText(/Eis|Pacific|Coolant/).first()).toBeVisible();
+  await page.getByLabel("Budget").fill("100");
+  await page.getByRole("button", { name: "Find builds" }).click();
+  await expect(page.getByText(/^The cheapest build that runs it costs \$/)).toBeVisible();
+});
+
 test("upgrader rates the current system", async ({ page }) => {
   await page.goto("/upgrader");
   await pickSystem(page);

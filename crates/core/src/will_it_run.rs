@@ -241,9 +241,7 @@ impl<'a> Search<'a> {
                 .filter_map(|case| {
                     let known = extra::case(&case.id);
                     let fits_case = |rad: &Cooler| {
-                        known.is_none_or(|k| {
-                            !k.excluded.contains(&rad.id) && (k.radiators.is_empty() || k.radiators.contains(&(rad.size.num() as u32)))
-                        })
+                        known.is_none_or(|k| !k.excluded.contains(&rad.id) && (k.radiators.is_empty() || k.radiators.contains(&(rad.size.num() as u32))))
                     };
                     Some((case.id.clone(), sorted.iter().copied().find(|rad| fits_case(rad))?))
                 })
@@ -295,10 +293,14 @@ impl<'a> Search<'a> {
     fn complete(&self, core: Core, limit: f64) -> Option<Found> {
         let (memory, card) = (&self.memories[core.memory], &self.cards[core.cards]);
         let (cpu, gpu, ram) = (memory.cpu, card.gpu, memory.ram);
-        let chosen = Picks { gpu_qty: card.qty, sticks: memory.sticks, ..Picks::default() }
-            .with(Part::Cpu(cpu))
-            .with(Part::Gpu(gpu))
-            .with(Part::Ram(ram));
+        let chosen = Picks {
+            gpu_qty: card.qty,
+            sticks: memory.sticks,
+            ..Picks::default()
+        }
+        .with(Part::Cpu(cpu))
+        .with(Part::Gpu(gpu))
+        .with(Part::Ram(ram));
         let watts = processor_watts(cpu, gpu, card.qty, self.cpu_oc, self.gpu_oc);
         let loop_price = self.pump.map_or(0.0, |(pump, coolant)| pump.price.num() + coolant.price.num());
         let shelves = Shelves {
@@ -319,7 +321,9 @@ impl<'a> Search<'a> {
                 continue;
             }
             let with_chosen = chosen.with(Part::Motherboard(board));
-            let Some(rest) = shelves.complete(with_chosen, board, watts + 100.0, under - with_board) else { continue };
+            let Some(rest) = shelves.complete(with_chosen, board, watts + 100.0, under - with_board) else {
+                continue;
+            };
             let radiator = self.radiators.as_ref().map_or(0.0, |r| r[&rest.case.id].price.num());
             let price = with_board + rest.price() + radiator;
             if price <= limit && best.as_ref().is_none_or(|b| price < b.0) {
@@ -396,7 +400,9 @@ pub fn search(catalog: &Catalog, r: &Request) -> Outcome {
     }
     let mut cores = search.cores();
     cores.sort_by(|a, b| a.price.total_cmp(&b.price));
-    let Some(cheapest) = search.cheapest(&cores) else { return Outcome::Impossible };
+    let Some(cheapest) = search.cheapest(&cores) else {
+        return Outcome::Impossible;
+    };
     let low = cheapest.build.total_price;
     if low > r.budget {
         return Outcome::TooExpensive(low);

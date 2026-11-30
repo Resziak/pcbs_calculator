@@ -3,7 +3,7 @@ use crate::text::tr;
 use leptos::prelude::*;
 
 /// Heading and steps. Keep in line with what the pages really do.
-const SECTIONS: [(&str, &[&str]); 7] = [
+const SECTIONS: [(&str, &[&str]); 8] = [
     (
         "Set your level",
         &[
@@ -40,6 +40,15 @@ const SECTIONS: [(&str, &[&str]); 7] = [
             "Pick your current CPU, GPU and RAM. Case and motherboard are optional. Cinebench targets need no GPU",
             "Upgrades score between the target and the target plus the offset, so raise the offset if nothing is found",
             "Press Find upgrades",
+        ],
+    ),
+    (
+        "Will it run",
+        &[
+            "Enter your budget and add the programs or games, or type the needs yourself",
+            "Several programs: the build meets the highest of each need and has disk space for all of them",
+            "Up to three whole PCs: the cheapest that runs it, one with some headroom and the strongest in budget",
+            "Overclocking, a second graphics card and a custom water loop are optional",
         ],
     ),
     (

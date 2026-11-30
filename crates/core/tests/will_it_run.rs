@@ -7,11 +7,21 @@ use pcbs_core::types::{Catalog, TestMode};
 use pcbs_core::will_it_run::{loop_parts, programs, search, Found, Needs, Outcome, Request, Tier};
 
 fn needs(cpu_score: f64, gpu_score: f64, vram_gb: f64, ram_gb: f64, storage_gb: f64) -> Needs {
-    Needs { cpu_score, gpu_score, vram_gb, ram_gb, storage_gb }
+    Needs {
+        cpu_score,
+        gpu_score,
+        vram_gb,
+        ram_gb,
+        storage_gb,
+    }
 }
 
 fn ask(budget: f64, needs: Needs) -> Request {
-    Request { budget, needs, ..Request::default() }
+    Request {
+        budget,
+        needs,
+        ..Request::default()
+    }
 }
 
 fn builds(c: &Catalog, r: &Request) -> Vec<Found> {
@@ -34,14 +44,18 @@ fn check(c: &Catalog, r: &Request, f: &Found) {
     let board = by_id(&c.motherboards, &b.motherboard.id, |p| &p.id);
     let drive = by_id(&c.storage, &b.storage.id, |p| &p.id);
     let case = by_id(&c.cases, &b.case.id, |p| &p.id);
-    let mut picks = Picks { gpu_qty: b.gpu_qty, sticks: b.ram_qty, ..Picks::default() }
-        .with(Part::Cpu(cpu))
-        .with(Part::Gpu(gpu))
-        .with(Part::Ram(ram))
-        .with(Part::Motherboard(board))
-        .with(Part::Psu(by_id(&c.psus, &b.psu.id, |p| &p.id)))
-        .with(Part::Storage(drive))
-        .with(Part::Case(case));
+    let mut picks = Picks {
+        gpu_qty: b.gpu_qty,
+        sticks: b.ram_qty,
+        ..Picks::default()
+    }
+    .with(Part::Cpu(cpu))
+    .with(Part::Gpu(gpu))
+    .with(Part::Ram(ram))
+    .with(Part::Motherboard(board))
+    .with(Part::Psu(by_id(&c.psus, &b.psu.id, |p| &p.id)))
+    .with(Part::Storage(drive))
+    .with(Part::Case(case));
     if !r.water_loop {
         picks = picks.with(Part::Cooler(by_id(&c.coolers, &b.cooler.id, |p| &p.id)));
         assert!(!gpu.needs_loop() && f.loop_parts.is_empty());
@@ -83,7 +97,10 @@ fn three_builds_that_run_it_within_budget() {
     let c = catalog();
     let r = ask(3000.0, needs(4000.0, 6000.0, 6.0, 16.0, 500.0));
     let found = builds(&c, &r);
-    assert_eq!(found.iter().map(|f| f.tier).collect::<Vec<_>>(), [Tier::Cheapest, Tier::Middle, Tier::Strongest]);
+    assert_eq!(
+        found.iter().map(|f| f.tier).collect::<Vec<_>>(),
+        [Tier::Cheapest, Tier::Middle, Tier::Strongest]
+    );
     found.iter().for_each(|f| check(&c, &r, f));
     assert!(found[0].build.total_price <= found[1].build.total_price && found[1].build.total_price <= found[2].build.total_price);
     assert!(found[0].build.total_score <= found[1].build.total_score && found[1].build.total_score <= found[2].build.total_score);
@@ -107,7 +124,11 @@ fn too_small_a_budget_says_what_it_would_cost() {
 #[test]
 fn what_nothing_reaches_is_impossible() {
     let c = catalog();
-    for n in [needs(1e9, 0.0, 0.0, 0.0, 0.0), needs(0.0, 0.0, 999.0, 0.0, 0.0), needs(0.0, 0.0, 0.0, 9999.0, 0.0)] {
+    for n in [
+        needs(1e9, 0.0, 0.0, 0.0, 0.0),
+        needs(0.0, 0.0, 999.0, 0.0, 0.0),
+        needs(0.0, 0.0, 0.0, 9999.0, 0.0),
+    ] {
         assert!(matches!(search(&c, &ask(1e9, n)), Outcome::Impossible), "{n:?}");
     }
     for budget in [0.0, f64::NAN] {
@@ -148,7 +169,11 @@ fn filters_and_options_are_honoured() {
         assert_eq!(by_id(&c.storage, &b.storage.id, |p| &p.id).kind.text(), "SSD");
         assert!(by_id(&c.motherboards, &b.motherboard.id, |p| &p.id).can_overclock.truthy());
     }
-    let intel = Request { cpu_brand: "Intel".into(), gpu_brand: "AMD".into(), ..ask(5000.0, Needs::default()) };
+    let intel = Request {
+        cpu_brand: "Intel".into(),
+        gpu_brand: "AMD".into(),
+        ..ask(5000.0, Needs::default())
+    };
     for f in builds(&c, &intel) {
         assert!(by_id(&c.gpus, &f.build.gpu.id, |p| &p.id).chipset.text().contains("Radeon"));
     }
@@ -170,12 +195,17 @@ fn a_second_card_only_when_allowed() {
 #[test]
 fn a_water_loop_is_priced_and_its_radiator_fits() {
     let c = catalog();
-    let r = Request { water_loop: true, ..ask(8000.0, needs(4000.0, 6000.0, 6.0, 16.0, 500.0)) };
+    let r = Request {
+        water_loop: true,
+        ..ask(8000.0, needs(4000.0, 6000.0, 6.0, 16.0, 500.0))
+    };
     for f in builds(&c, &r) {
         check(&c, &r, &f);
         let all = loop_parts();
         assert!(all.cpu_blocks.iter().any(|p| p.id == f.build.cooler.id));
-        let [radiator, pump, coolant] = &f.loop_parts[..] else { panic!("{:?}", f.loop_parts) };
+        let [radiator, pump, coolant] = &f.loop_parts[..] else {
+            panic!("{:?}", f.loop_parts)
+        };
         assert!(all.pumps.iter().any(|p| p.id == pump.id) && all.coolants.iter().any(|p| p.id == coolant.id));
         let size = all.radiators.iter().find(|p| p.id == radiator.id).unwrap().size.num() as u32;
         let fits = &pcbs_core::extra::case(&f.build.case.id).map(|c| c.radiators.clone()).unwrap_or_default();
@@ -186,8 +216,15 @@ fn a_water_loop_is_priced_and_its_radiator_fits() {
 #[test]
 fn career_level_locks_parts() {
     let c = catalog();
-    let level = Some(LevelSettings { level: 3.0, percent: 0.0, is_sandbox: false });
-    let r = Request { level, ..ask(100_000.0, Needs::default()) };
+    let level = Some(LevelSettings {
+        level: 3.0,
+        percent: 0.0,
+        is_sandbox: false,
+    });
+    let r = Request {
+        level,
+        ..ask(100_000.0, Needs::default())
+    };
     for f in builds(&c, &r) {
         let cpu = by_id(&c.cpus, &f.build.cpu.id, |p| &p.id);
         assert!(pcbs_core::rules::available(&cpu.level, &cpu.percent_through, level));
