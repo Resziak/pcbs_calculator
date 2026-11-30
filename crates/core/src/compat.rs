@@ -238,11 +238,11 @@ fn table_rules(p: &Picks, add: &mut impl FnMut(&[Slot])) {
     }
     if let (Some(gpu), Some(mb)) = (p.gpu, p.motherboard) {
         // The chip decides, not the maker of the card.
-        let chip = gpu.chipset.text();
-        let link = if chip.contains("GeForce") {
+        let chip = gpu.chipset.text().to_lowercase();
+        let link = if chip.contains("geforce") {
             Some(&mb.support_sli)
         } else {
-            chip.contains("Radeon").then_some(&mb.support_crossfire)
+            chip.contains("radeon").then_some(&mb.support_crossfire)
         };
         if p.gpu_qty > 1.0 && supports_sli(gpu) && link.is_some_and(|l| !l.is_missing() && !l.is_true()) {
             add(&[S::Gpu, S::Motherboard]);

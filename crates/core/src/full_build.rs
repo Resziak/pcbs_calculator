@@ -309,7 +309,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
         .iter()
         .filter(|g| {
             !g.needs_loop()
-                && (chip.is_empty() || g.chipset.text().contains(chip))
+                && (chip.is_empty() || g.chipset.text().to_lowercase().contains(&chip.to_lowercase()))
                 && !(use_sli && !supports_sli(g))
                 && !(g.price.num() > budget * 0.40)
                 && !locked(&g.level, &g.percent_through)
