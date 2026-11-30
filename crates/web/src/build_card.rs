@@ -6,6 +6,7 @@ use pcbs_core::format::{format_number, format_size_gb};
 use pcbs_core::full_build::{Build, PartSummary};
 use pcbs_core::js::num_str;
 use pcbs_core::simple_build::SimpleBuild;
+use pcbs_core::will_it_run::Found;
 
 /// One result of either search; the extra parts exist only for full builds.
 #[derive(Clone)]
@@ -32,6 +33,8 @@ struct Rest {
     psu: PartSummary,
     storage: PartSummary,
     case: PartSummary,
+    /// Radiator, pump and coolant of a custom water loop.
+    loop_parts: Vec<PartSummary>,
 }
 
 impl From<Build> for Shown {
@@ -42,6 +45,7 @@ impl From<Build> for Shown {
             psu: b.psu,
             storage: b.storage,
             case: b.case,
+            loop_parts: Vec::new(),
         };
         Shown {
             cpu: b.cpu,
@@ -58,6 +62,16 @@ impl From<Build> for Shown {
             total_tdp: b.total_tdp,
             cinebench: b.cinebench,
         }
+    }
+}
+
+impl From<Found> for Shown {
+    fn from(f: Found) -> Self {
+        let mut shown = Shown::from(f.build);
+        if let Some(rest) = &mut shown.rest {
+            rest.loop_parts = f.loop_parts;
+        }
+        shown
     }
 }
 
@@ -116,14 +130,18 @@ fn price(p: &PartSummary, quantity: f64) -> String {
 }
 
 #[component]
-pub fn BuildCard(shown: Shown, index: usize) -> impl IntoView {
+pub fn BuildCard(
+    shown: Shown,
+    #[prop(optional)] index: usize,
+    /// Wording key to use instead of the position in the list.
+    #[prop(optional)]
+    title: Option<&'static str>,
+) -> impl IntoView {
     let build = shown;
-    let heading = move || {
-        if index == 0 {
-            tr("bm_best_match")
-        } else {
-            format!("{} #{}", tr("bm_option"), index + 1)
-        }
+    let heading = move || match title {
+        Some(key) => tr(key),
+        None if index == 0 => tr("bm_best_match"),
+        None => format!("{} #{}", tr("bm_option"), index + 1),
     };
     let points = |score: f64, price: String| {
         let score = format_number(score);
@@ -170,6 +188,7 @@ pub fn BuildCard(shown: Shown, index: usize) -> impl IntoView {
                     {line(icons::ZAP, name(&r.psu), Some(format!("{}W · {}", r.psu.wattage.text(), price(&r.psu, 1.0)).into_any()))}
                     {line(icons::HARD_DRIVE, name(&r.storage), Some(format!("{} · {}", format_size_gb(r.storage.size_gb.num()), price(&r.storage, 1.0)).into_any()))}
                     {line(icons::BOX, name(&r.case), Some(price(&r.case, 1.0).into_any()))}
+                    {r.loop_parts.iter().map(|p| line(icons::FAN, name(p).trim().to_string(), Some(price(p, 1.0).into_any()))).collect_view()}
                 })}
             </div>
 

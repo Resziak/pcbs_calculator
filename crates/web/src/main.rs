@@ -20,6 +20,7 @@ mod text;
 mod ui;
 mod upgrade_card;
 mod upgrader;
+mod will_it_run;
 
 fn main() {
     console_error_panic_hook::set_once();

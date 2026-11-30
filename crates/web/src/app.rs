@@ -9,6 +9,7 @@ use crate::location::Location;
 use crate::overclock::OverclockRoute;
 use crate::shell::AppShell;
 use crate::upgrader::UpgraderRoute;
+use crate::will_it_run::WillItRunRoute;
 use leptos::prelude::*;
 use pcbs_core::rules::LevelSettings;
 use pcbs_core::settings::parse_level;
@@ -68,6 +69,7 @@ pub fn App() -> impl IntoView {
                 let page = match path.get().as_str() {
                     "/build-maker" => view! { <BuildMakerRoute/> }.into_any(),
                     "/upgrader" => view! { <UpgraderRoute/> }.into_any(),
+                    "/will-it-run" => view! { <WillItRunRoute/> }.into_any(),
                     "/overclock" => view! { <OverclockRoute/> }.into_any(),
                     "/data" => view! { <DataRoute/> }.into_any(),
                     "/help" => view! { <HelpRoute/> }.into_any(),

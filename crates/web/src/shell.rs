@@ -9,10 +9,11 @@ use crate::text::{tr, tr_args};
 use leptos::prelude::*;
 use wasm_bindgen::prelude::*;
 
-const TABS: [(&str, &str, Glyph); 5] = [
+const TABS: [(&str, &str, Glyph); 6] = [
     ("/calculator", "tab_calculator", icons::CALCULATOR),
     ("/build-maker", "tab_build_maker", icons::WRENCH),
     ("/upgrader", "tab_build_upgrader", icons::ARROW_UP),
+    ("/will-it-run", "tab_will_it_run", icons::TARGET),
     ("/overclock", "tab_overclock", icons::ZAP),
     ("/help", "tab_help", icons::INFO),
 ];
@@ -28,6 +29,8 @@ fn active_tab(path: &str) -> &'static str {
         "/build-maker"
     } else if path.starts_with("/upgrader") {
         "/upgrader"
+    } else if path.starts_with("/will-it-run") {
+        "/will-it-run"
     } else {
         "/calculator"
     }

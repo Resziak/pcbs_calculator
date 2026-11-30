@@ -71,3 +71,15 @@ CARGO_DOCKER_ARGS="-v /path/to/PCBS2_Data:/game:ro" scripts/cargo.sh \
 
 Water-cooled graphics cards are offered in the calculator only: they need a custom loop,
 which the app does not model.
+
+## Will It Run
+
+`crates/core/src/software.json` is the program table in `sharedassets1.assets`: the CPU and
+graphics scores are Time Spy scores at stock. The app asks a build to reach both, plus the card's
+VRAM, the memory and the drive size; how the game itself judges a pass was not read from the code.
+Several programs: the highest of each need, disk space added up.
+
+`crates/core/src/loop.json` holds the custom loop parts sold in the shop (`Water Cooling` and
+`Water Coolants` tables); a radiator's size is its fan size times its slots. A loop build is a CPU
+block, radiator, pump/reservoir and coolant; a graphics block comes only with the pre-blocked
+cards. Tubing and fittings are not priced, and radiator cooling power is not weighed.
