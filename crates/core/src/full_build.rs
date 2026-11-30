@@ -107,6 +107,7 @@ macro_rules! summary {
         }
     };
 }
+pub(crate) use summary;
 
 struct Options {
     cpu_oc: bool,
@@ -122,18 +123,24 @@ fn cheapest_first<T>(mut list: Vec<&T>, price: impl Fn(&T) -> &Js) -> Vec<&T> {
 }
 
 /// The parts that are chosen after the CPU, GPU, memory and board.
-struct Shelves<'a, 'b> {
-    coolers: &'b IndexMap<String, Vec<&'a Cooler>>,
-    cases: &'b IndexMap<String, Vec<&'a Case>>,
-    psus: &'b [&'a Psu],
-    drives: &'b [&'a StorageDrive],
+pub(crate) struct Shelves<'a, 'b> {
+    pub(crate) coolers: &'b IndexMap<String, Vec<&'a Cooler>>,
+    pub(crate) cases: &'b IndexMap<String, Vec<&'a Case>>,
+    pub(crate) psus: &'b [&'a Psu],
+    pub(crate) drives: &'b [&'a StorageDrive],
 }
 
-struct Rest<'a> {
-    cooler: &'a Cooler,
-    psu: &'a Psu,
-    case: &'a Case,
-    drive: &'a StorageDrive,
+pub(crate) struct Rest<'a> {
+    pub(crate) cooler: &'a Cooler,
+    pub(crate) psu: &'a Psu,
+    pub(crate) case: &'a Case,
+    pub(crate) drive: &'a StorageDrive,
+}
+
+impl Rest<'_> {
+    pub(crate) fn price(&self) -> f64 {
+        self.cooler.price.num() + self.psu.price.num() + self.case.price.num() + self.drive.price.num()
+    }
 }
 
 fn key(v: &Js) -> String {
@@ -147,7 +154,7 @@ fn key(v: &Js) -> String {
 impl<'a> Shelves<'a, '_> {
     /// The cheapest cooler, the cheapest supply for which there is also a case, and the
     /// cheapest drive that all fit and can be paid for out of `rest`.
-    fn complete(&self, chosen: Picks<'a>, mb: &'a Motherboard, tdp: f64, mut rest: f64) -> Option<Rest<'a>> {
+    pub(crate) fn complete(&self, chosen: Picks<'a>, mb: &'a Motherboard, tdp: f64, mut rest: f64) -> Option<Rest<'a>> {
         let cases = self.cases.get(&key(&mb.motherboard_size))?;
         let cooler = self
             .coolers
