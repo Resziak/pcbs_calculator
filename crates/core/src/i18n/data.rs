@@ -6,6 +6,7 @@ pub(super) fn lookup(key: &str) -> Option<&'static str> {
         "wr_programs" => "Programs and games",
         "wr_add_program" => "Add a program...",
         "wr_remove" => "Remove {0}",
+        "wr_level" => "Level for {0}",
         "wr_min" => "Minimum",
         "wr_rec" => "Recommended",
         "wr_4k" => "4K",

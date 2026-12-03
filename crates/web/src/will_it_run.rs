@@ -80,13 +80,17 @@ impl Form {
     }
 }
 
-fn label(p: &Program) -> String {
-    let tier = match p.tier.as_str() {
+fn level_name(p: &Program) -> String {
+    tr(match p.tier.as_str() {
         "min" => "wr_min",
         "rec" => "wr_rec",
         _ => "wr_4k",
-    };
-    format!("{} · {}", p.name, tr(tier))
+    })
+}
+
+/// Positions in `programs()` of every level of one program.
+fn levels(name: &'static str) -> impl Iterator<Item = (usize, &'static Program)> {
+    programs().iter().enumerate().filter(move |(_, p)| p.name == name)
 }
 
 fn title(tier: Tier) -> &'static str {
@@ -182,9 +186,11 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     let pick_program = move |event: web_sys::Event| {
         let value = event_target_value(&event);
         if let Ok(index) = value.parse::<usize>() {
+            let name = programs()[index].name.as_str();
             f.chosen.update(|c| {
-                if !c.contains(&index) {
-                    c.push(index);
+                if !c.iter().any(|&i| programs()[i].name == name) {
+                    // A newly added program starts on its recommended level.
+                    c.push(levels(name).find(|(_, p)| p.tier == "rec").map_or(index, |(i, _)| i));
                 }
             });
         }
@@ -215,21 +221,41 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                     </label>
                     <select id="wr-program" class="field cursor-pointer" on:change=pick_program>
                         <option value="">{tr("wr_add_program")}</option>
-                        {programs().iter().enumerate().map(|(i, p)| view! { <option value=i.to_string()>{label(p)}</option> }).collect_view()}
+                        {programs().iter().enumerate()
+                            .filter(|&(i, p)| levels(&p.name).next().is_some_and(|(first, _)| first == i))
+                            .map(|(i, p)| view! { <option value=i.to_string()>{p.name.as_str()}</option> })
+                            .collect_view()}
                     </select>
-                    <ul class="mt-2 space-y-1">
-                        {move || f.chosen.get().into_iter().map(|index| {
-                            let name = label(&programs()[index]);
-                            view! {
-                                <li class="flex items-center justify-between gap-2 text-sm">
-                                    <span>{name.clone()}</span>
-                                    <button type="button" class="btn btn-sm" aria-label=tr_args("wr_remove", &[&name])
-                                        on:click=move |_| f.chosen.update(|c| c.retain(|&i| i != index))>
-                                        <Icon glyph=icons::X class="h-4 w-4"/>
-                                    </button>
-                                </li>
+                    <ul class="mt-2 space-y-3">
+                        // Keyed by name, so changing the level keeps the row and its focus.
+                        <For
+                            each=move || f.chosen.get().into_iter().map(|i| programs()[i].name.as_str())
+                            key=|name| *name
+                            children=move |name: &'static str| {
+                                let mine = move |i: &usize| programs()[*i].name == name;
+                                let pick_level = move |event: web_sys::Event| {
+                                    if let Ok(index) = event_target_value(&event).parse::<usize>() {
+                                        f.chosen.update(|c| c.iter_mut().filter(|i| mine(i)).for_each(|i| *i = index));
+                                    }
+                                };
+                                view! {
+                                    <li class="space-y-1 text-sm">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span>{name}</span>
+                                            <button type="button" class="btn btn-sm" aria-label=tr_args("wr_remove", &[name])
+                                                on:click=move |_| f.chosen.update(|c| c.retain(|i| !mine(i)))>
+                                                <Icon glyph=icons::X class="h-4 w-4"/>
+                                            </button>
+                                        </div>
+                                        <select class="field cursor-pointer" aria-label=tr_args("wr_level", &[name]) on:change=pick_level>
+                                            {levels(name).map(|(i, p)| view! {
+                                                <option value=i.to_string() prop:selected=move || f.chosen.with(|c| c.contains(&i))>{level_name(p)}</option>
+                                            }).collect_view()}
+                                        </select>
+                                    </li>
+                                }
                             }
-                        }).collect_view()}
+                        />
                     </ul>
                 </div>
 
