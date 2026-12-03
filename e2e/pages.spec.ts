@@ -54,7 +54,7 @@ test("will it run finds builds for the picked games", async ({ page }) => {
   await expect(page.getByText("Strongest in budget")).toBeVisible();
   await page.getByRole("switch", { name: /Custom water loop/ }).click();
   await page.getByRole("button", { name: "Find builds" }).click();
-  await expect(page.getByText(/Eis|Pacific|Coolant/).first()).toBeVisible();
+  await expect(page.getByText(/Eis|Pacific|Coolant/).filter({ visible: true }).first()).toBeVisible();
   await page.getByLabel("Budget").fill("100");
   await page.getByRole("button", { name: "Find builds" }).click();
   await expect(page.getByText(/^The cheapest build that runs it costs \$/)).toBeVisible();
