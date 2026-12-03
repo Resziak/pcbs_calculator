@@ -47,7 +47,14 @@ test("build maker finds builds", async ({ page }) => {
 test("will it run finds builds for the picked games", async ({ page }) => {
   await page.goto("/will-it-run");
   await page.getByLabel("Budget").fill("5000");
-  await page.getByLabel("Programs and games").selectOption({ label: "Colorful Chaos Royale · Recommended" });
+  await page.getByLabel("Programs and games").selectOption({ label: "Colorful Chaos Royale" });
+  // Starts on Recommended; another level changes the needs.
+  const level = page.getByLabel("Level for Colorful Chaos Royale");
+  await expect(level.locator("option:checked")).toHaveText("Recommended");
+  await expect(page.getByText(/^Needs: CPU 4,?685/)).toBeVisible();
+  await level.selectOption({ label: "Minimum" });
+  await expect(page.getByText(/^Needs: CPU 4,?685/)).toBeHidden();
+  await level.selectOption({ label: "Recommended" });
   await expect(page.getByText(/^Needs: CPU 4,?685/)).toBeVisible();
   await page.getByRole("button", { name: "Find builds" }).click();
   await expect(page.getByText("Cheapest that runs it")).toBeVisible();
