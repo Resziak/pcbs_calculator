@@ -87,8 +87,8 @@ fn check(c: &Catalog, r: &Request, f: &Found) {
 fn the_game_programs_load_and_merge() {
     assert_eq!(programs().len(), 101);
     let of = |name: &str, tier: &str| programs().iter().find(|p| p.name == name && p.tier == tier).unwrap().needs;
-    assert_eq!(of("Assassin's Creed Valhalla", "min"), needs(1711.0, 3539.0, 8.0, 8.0, 50.0));
-    let both = of("Fortnite", "rec").and(of("Assassin's Creed Valhalla", "min"));
+    assert_eq!(of("ThorPoint: Valhalla's Blade", "min"), needs(1711.0, 3539.0, 8.0, 8.0, 50.0));
+    let both = of("Colorful Chaos Royale", "rec").and(of("ThorPoint: Valhalla's Blade", "min"));
     assert_eq!(both, needs(4685.0, 3539.0, 8.0, 8.0, 66.0));
 }
 
