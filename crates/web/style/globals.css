@@ -60,6 +60,14 @@
 @layer base {
   body { @apply bg-bg text-text antialiased tabular-nums; }
   :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
+  /* Chrome ignores ::-webkit-scrollbar once the standard properties are set, so only Firefox gets those. */
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 6px; background: var(--line-strong) content-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
+  @supports not selector(::-webkit-scrollbar) {
+    * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+  }
   /* Drawn by hand: the browser's own track turns near-black beside a light accent. */
   input[type="range"] { appearance: none; height: 1rem; background: transparent; }
   input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line-strong); }
