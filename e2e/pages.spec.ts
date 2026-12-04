@@ -189,6 +189,18 @@ test("the longest wording fits a phone screen", async ({ page }) => {
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
+test("the side menu controls line up in full-width rows", async ({ page }) => {
+  await page.goto("/calculator");
+  const box = async (name: string) => (await page.locator("header").locator(name).boundingBox())!;
+  const level = await box("button[title='Change level settings']");
+  const language = await box("select#language");
+  const icons = [await box("button[aria-label='Parts data']"), await box("button[aria-label='Toggle dark mode']"), await box("a[aria-label='GitHub']")];
+  expect(language.width).toBeCloseTo(level.width, 0);
+  expect(new Set(icons.map((b) => b.y)).size).toBe(1);
+  expect(icons[0].x).toBeCloseTo(level.x, 0);
+  expect(icons[2].x + icons[2].width).toBeCloseTo(level.x + level.width, 0);
+});
+
 test("right-to-left layout mirrors without misplacing anything", async ({ page }) => {
   await page.goto("/calculator");
   await pickSystem(page);
