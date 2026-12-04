@@ -47,14 +47,21 @@ test("build maker finds builds", async ({ page }) => {
 test("will it run finds builds for the picked games", async ({ page }) => {
   await page.goto("/will-it-run");
   await page.getByLabel("Budget").fill("5000");
-  await page.getByLabel("Programs and games").selectOption({ label: "Fortnite · Recommended" });
+  await page.getByLabel("Programs and games").selectOption({ label: "Colorful Chaos Royale" });
+  // Starts on Recommended; another level changes the needs.
+  const level = page.getByLabel("Level for Colorful Chaos Royale");
+  await expect(level.locator("option:checked")).toHaveText("Recommended");
+  await expect(page.getByText(/^Needs: CPU 4,?685/)).toBeVisible();
+  await level.selectOption({ label: "Minimum" });
+  await expect(page.getByText(/^Needs: CPU 4,?685/)).toBeHidden();
+  await level.selectOption({ label: "Recommended" });
   await expect(page.getByText(/^Needs: CPU 4,?685/)).toBeVisible();
   await page.getByRole("button", { name: "Find builds" }).click();
   await expect(page.getByText("Cheapest that runs it")).toBeVisible();
   await expect(page.getByText("Strongest in budget")).toBeVisible();
   await page.getByRole("switch", { name: /Custom water loop/ }).click();
   await page.getByRole("button", { name: "Find builds" }).click();
-  await expect(page.getByText(/Eis|Pacific|Coolant/).first()).toBeVisible();
+  await expect(page.getByText(/Eis|Pacific|Coolant/).filter({ visible: true }).first()).toBeVisible();
   await page.getByLabel("Budget").fill("100");
   await page.getByRole("button", { name: "Find builds" }).click();
   await expect(page.getByText(/^The cheapest build that runs it costs \$/)).toBeVisible();
@@ -153,13 +160,13 @@ for (const tab of TABS) {
 test("results and typed values survive a switch, messages included", async ({ page }) => {
   await page.goto("/will-it-run");
   await page.getByLabel("Budget").fill("100");
-  await page.getByLabel("Programs and games").selectOption({ label: "Fortnite · Recommended" });
+  await page.getByLabel("Programs and games").selectOption({ label: "Colorful Chaos Royale" });
   await page.getByRole("button", { name: "Find builds" }).click();
   await expect(page.getByText(/^The cheapest build that runs it costs \$/)).toBeVisible();
   await page.locator("select#language").selectOption("fr");
   await expect(page.getByText(/^La config la moins chère/)).toBeVisible();
   await expect(page.getByLabel("Budget")).toHaveValue("100");
-  await expect(page.locator("li").getByText("Fortnite · Recommandé")).toBeVisible();
+  await expect(page.getByLabel("Niveau pour Colorful Chaos Royale").locator("option:checked")).toHaveText("Recommandé");
   await page.getByLabel("Budget").fill("5000");
   await page.getByRole("button", { name: "Trouver des configs" }).click();
   await expect(page.getByText("La moins chère qui le fait tourner")).toBeVisible();

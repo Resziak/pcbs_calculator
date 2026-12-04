@@ -76,7 +76,7 @@ which the app does not model.
 
 `crates/core/src/software.json` is the program table in `sharedassets1.assets`: the CPU and
 graphics scores are Time Spy scores at stock. The app asks a build to reach both, plus the card's
-VRAM, the memory and the drive size; how the game itself judges a pass was not read from the code.
+VRAM, the memory and the drive size. Names are the ones the game shows; how the game itself judges a pass was not read from the code.
 Several programs: the highest of each need, disk space added up.
 
 `crates/core/src/loop.json` holds the custom loop parts sold in the shop (`Water Cooling` and

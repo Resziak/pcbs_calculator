@@ -7,6 +7,7 @@ pub(super) fn lookup(key: &str) -> Option<[&'static str; 10]> {
         "wr_programs" => ["Programs and games", "程序和游戏", "प्रोग्राम और गेम", "Programas y juegos", "Programmes et jeux", "البرامج والألعاب", "Programas e jogos", "Программы и игры", "Programme und Spiele", "ソフトとゲーム"],
         "wr_add_program" => ["Add a program...", "添加程序…", "प्रोग्राम जोड़ें...", "Añadir un programa...", "Ajouter un programme...", "أضف برنامجًا...", "Adicionar um programa...", "Добавить программу...", "Programm hinzufügen...", "ソフトを追加..."],
         "wr_remove" => ["Remove {0}", "移除 {0}", "{0} हटाएँ", "Quitar {0}", "Retirer {0}", "إزالة {0}", "Remover {0}", "Убрать {0}", "{0} entfernen", "{0} を削除"],
+        "wr_level" => ["Level for {0}", "{0} 的配置级别", "{0} का स्तर", "Nivel de {0}", "Niveau pour {0}", "مستوى {0}", "Nível de {0}", "Уровень для {0}", "Stufe für {0}", "{0} のレベル"],
         "wr_min" => ["Minimum", "最低配置", "न्यूनतम", "Mínimo", "Minimum", "الحد الأدنى", "Mínimo", "Минимальные", "Minimum", "最低"],
         "wr_rec" => ["Recommended", "推荐配置", "अनुशंसित", "Recomendado", "Recommandé", "الموصى به", "Recomendado", "Рекомендуемые", "Empfohlen", "推奨"],
         "wr_4k" => ["4K", "4K", "4K", "4K", "4K", "4K", "4K", "4K", "4K", "4K"],
