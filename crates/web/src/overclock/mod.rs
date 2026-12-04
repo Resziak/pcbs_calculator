@@ -205,14 +205,14 @@ fn switch(choices: [(&'static str, bool); 2], on: impl Fn() -> bool + Copy + Sen
             {choices.map(|(label, value)| view! {
                 <button type="button" on:click=move |_| set(value)
                     class="seg-item" aria-pressed=move || (on() == value).to_string()
-                >{tr(label)}</button>
+                >{move || tr(label)}</button>
             }).collect_view()}
         </div>
     }
 }
 
 fn notice(key: &'static str, class: &'static str) -> AnyView {
-    view! { <p class=class>{tr(key)}</p> }.into_any()
+    view! { <p class=class>{move || tr(key)}</p> }.into_any()
 }
 
 #[component]
@@ -261,17 +261,17 @@ fn Overclock(parts: Parts) -> impl IntoView {
         <div class="slot">
             <div class="label">
                 <Icon glyph=glyph class="icon"/>
-                {tr(label)}
+                {move || tr(label)}
             </div>
             <SearchableSelect options=Signal::derive(move || lists.with(|l| l[i].clone())) value=selection.ids[i]
                 on_change=Callback::new(move |id| selection.ids[i].set(Some(id))) placeholder="oc_select"
                 on_clear=Callback::new(move |()| selection.ids[i].set(None))/>
             {(name == "ram").then(|| view! {
                 <div class="flex items-center gap-3">
-                    <span class="text-sm text-dim">{tr("oc_sticks")}</span>
-                    <button type="button" class=step aria-label=tr("decrease") on:click=move |_| selection.sticks.set((sticks.get() - 1.0).max(1.0))>"−"</button>
+                    <span class="text-sm text-dim">{move || tr("oc_sticks")}</span>
+                    <button type="button" class=step aria-label=move || tr("decrease") on:click=move |_| selection.sticks.set((sticks.get() - 1.0).max(1.0))>"−"</button>
                     <span class="w-6 text-center font-medium">{move || num_str(sticks.get())}</span>
-                    <button type="button" class=step aria-label=tr("increase") on:click=move |_| selection.sticks.set((sticks.get() + 1.0).min(channels.get()))>"+"</button>
+                    <button type="button" class=step aria-label=move || tr("increase") on:click=move |_| selection.sticks.set((sticks.get() + 1.0).min(channels.get()))>"+"</button>
                 </div>
             })}
         </div>
@@ -308,7 +308,7 @@ fn Overclock(parts: Parts) -> impl IntoView {
     view! {
         <div>
             <div class="page-head">
-                <h2 class="page-title">{tr("tab_overclock")}</h2>
+                <h2 class="page-title">{move || tr("tab_overclock")}</h2>
                 {switch([("oc_free_build", false), ("oc_career", true)], move || selection.mode.get() == Mode::Career,
                     move |career| selection.mode.set(if career { Mode::Career } else { Mode::FreeBuild }))}
                 {switch([("oc_simple", false), ("oc_detailed", true)], move || selection.detailed.get(), move |v| selection.detailed.set(v))}

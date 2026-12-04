@@ -4,7 +4,7 @@ use crate::app::Level;
 use crate::build_card::{BuildCard, Shown};
 use crate::build_maker::{flash, socket_and_brand, strings, CASE_SIZES};
 use crate::icons::{self, Icon};
-use crate::text::{tr, tr_args};
+use crate::text::{say, tr, tr_args};
 use crate::ui::{InputCard, SelectCard, ToggleSwitch};
 use gloo_timers::future::TimeoutFuture;
 use leptos::prelude::*;
@@ -100,7 +100,20 @@ fn title(tier: Tier) -> &'static str {
 #[derive(Clone)]
 enum Answer {
     Builds(Vec<(Tier, Shown)>),
-    Nothing(String, String),
+    TooExpensive(f64),
+    Impossible,
+}
+
+/// The panel for a search that found no build.
+fn nothing(head: (&'static str, Vec<String>), advice: &'static str) -> AnyView {
+    view! {
+        <div class="card text-center py-10" role="status">
+            <Icon glyph=icons::WRENCH class="h-6 w-6 mx-auto mb-3 text-muted"/>
+            <h3 class="font-medium mb-1">{move || say(&head)}</h3>
+            <p class="text-sm text-muted max-w-md mx-auto">{move || tr(advice)}</p>
+        </div>
+    }
+    .into_any()
 }
 
 #[component]
@@ -109,7 +122,7 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     let f = Form::new();
     let answer = RwSignal::new_local(None::<Answer>);
     let searching = RwSignal::new(false);
-    let error = RwSignal::new(String::new());
+    let error = RwSignal::new(None);
 
     let socket_options = Memo::new(move |_| parts.with(|p| p.as_ref().map_or_else(Vec::new, |p| sockets(&p.catalog))));
     let storage_types = Memo::new(move |_| {
@@ -171,8 +184,8 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
             // shortcut: runs on the interface thread; move to a web worker if a search ever freezes the page.
             let found = match search(&page.catalog, &request) {
                 Outcome::Builds(found) => Answer::Builds(found.into_iter().map(|b| (b.tier, b.into())).collect()),
-                Outcome::TooExpensive(price) => Answer::Nothing(tr_args("wr_too_expensive", &[&format_number(price)]), tr("wr_too_expensive_desc")),
-                Outcome::Impossible => Answer::Nothing(tr("wr_impossible"), tr("wr_impossible_desc")),
+                Outcome::TooExpensive(price) => Answer::TooExpensive(price),
+                Outcome::Impossible => Answer::Impossible,
             };
             answer.set(Some(found));
             searching.set(false);
@@ -200,7 +213,7 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     view! {
         <div>
             <div class="page-head">
-                <h2 class="page-title">{tr("tab_will_it_run")}</h2>
+                <h2 class="page-title">{move || tr("tab_will_it_run")}</h2>
             </div>
 
             <div class="bench-form">
@@ -211,19 +224,19 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                 <div class="slot">
                     <label for="wr-program" class="label">
                         <Icon glyph=icons::SEARCH class="icon"/>
-                        {tr("wr_programs")}
+                        {move || tr("wr_programs")}
                     </label>
                     <select id="wr-program" class="field cursor-pointer" on:change=pick_program>
-                        <option value="">{tr("wr_add_program")}</option>
-                        {programs().iter().enumerate().map(|(i, p)| view! { <option value=i.to_string()>{label(p)}</option> }).collect_view()}
+                        <option value="">{move || tr("wr_add_program")}</option>
+                        {programs().iter().enumerate().map(|(i, p)| view! { <option value=i.to_string()>{move || label(p)}</option> }).collect_view()}
                     </select>
                     <ul class="mt-2 space-y-1">
                         {move || f.chosen.get().into_iter().map(|index| {
-                            let name = label(&programs()[index]);
+                            let name = move || label(&programs()[index]);
                             view! {
                                 <li class="flex items-center justify-between gap-2 text-sm">
-                                    <span>{name.clone()}</span>
-                                    <button type="button" class="btn btn-sm" aria-label=tr_args("wr_remove", &[&name])
+                                    <span>{name}</span>
+                                    <button type="button" class="btn btn-sm" aria-label=move || tr_args("wr_remove", &[&name()])
                                         on:click=move |_| f.chosen.update(|c| c.retain(|&i| i != index))>
                                         <Icon glyph=icons::X class="h-4 w-4"/>
                                     </button>
@@ -234,7 +247,7 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                 </div>
 
                 <details class="slot">
-                    <summary class="cursor-pointer text-sm text-dim">{tr("wr_own")}</summary>
+                    <summary class="cursor-pointer text-sm text-dim">{move || tr("wr_own")}</summary>
                     <div class="mt-2">
                         <InputCard glyph=icons::CPU label="wr_cpu_score" value=f.cpu_score/>
                         <InputCard glyph=icons::GPU label="wr_gpu_score" value=f.gpu_score/>
@@ -262,14 +275,14 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                 <div class="slot">
                     <p class="label">
                         <Icon glyph=icons::SLIDERS class="icon"/>
-                        {tr("bm_options")}
+                        {move || tr("bm_options")}
                     </p>
                     <div class="space-y-3">
                         <ToggleSwitch label="bm_cpu_oc" checked=f.cpu_oc/>
                         <ToggleSwitch label="bm_gpu_oc" checked=f.gpu_oc/>
                         <ToggleSwitch label="sli_crossfire" checked=f.sli/>
                         <ToggleSwitch label="wr_water_loop" checked=f.water_loop/>
-                        {move || f.water_loop.get().then(|| view! { <p class="note">{tr("wr_loop_note")}</p> })}
+                        {move || f.water_loop.get().then(|| view! { <p class="note">{move || tr("wr_loop_note")}</p> })}
                     </div>
                 </div>
             </div>
@@ -279,22 +292,17 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                     <Icon glyph=icons::SEARCH class="h-5 w-5"/>
                     {move || tr(if searching.get() { "bm_searching" } else { "wr_find" })}
                 </button>
-                {move || (!error.with(String::is_empty)).then(|| view! {
-                    <div role="alert" class="text-sm text-bad font-medium">{error.get()}</div>
+                {move || error.get().map(|message| view! {
+                    <div role="alert" class="text-sm text-bad font-medium">{move || say(&message)}</div>
                 })}
             </div>
             </div>
 
             <div>
             {move || match answer.get() {
-                None => view! { <p class="empty-panel">{tr(if searching.get() { "bm_searching" } else { "wr_waiting" })}</p> }.into_any(),
-                Some(Answer::Nothing(head, advice)) => view! {
-                    <div class="card text-center py-10" role="status">
-                        <Icon glyph=icons::WRENCH class="h-6 w-6 mx-auto mb-3 text-muted"/>
-                        <h3 class="font-medium mb-1">{head}</h3>
-                        <p class="text-sm text-muted max-w-md mx-auto">{advice}</p>
-                    </div>
-                }.into_any(),
+                None => view! { <p class="empty-panel">{move || tr(if searching.get() { "bm_searching" } else { "wr_waiting" })}</p> }.into_any(),
+                Some(Answer::TooExpensive(price)) => nothing(("wr_too_expensive", vec![format_number(price)]), "wr_too_expensive_desc"),
+                Some(Answer::Impossible) => nothing(("wr_impossible", Vec::new()), "wr_impossible_desc"),
                 Some(Answer::Builds(found)) => view! {
                     <div class="space-y-4">
                         {found.into_iter().map(|(tier, build)| view! { <BuildCard shown=build title=title(tier)/> }).collect_view()}

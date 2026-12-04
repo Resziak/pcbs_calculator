@@ -9,7 +9,7 @@ pub fn CinebenchCard(#[prop(into)] score: Signal<Option<Cinebench>>) -> impl Int
     let figure = |label: &'static str, value: f64| {
         view! {
             <div>
-                <div class="text-sm text-muted">{tr(label)}</div>
+                <div class="text-sm text-muted">{move || tr(label)}</div>
                 <div class="font-mono text-2xl">{format_number(value)}</div>
             </div>
         }

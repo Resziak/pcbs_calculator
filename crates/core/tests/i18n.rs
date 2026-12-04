@@ -1,4 +1,27 @@
-use pcbs_core::i18n::t;
+use pcbs_core::i18n::{t as translate, Lang};
+
+fn t(key: &str, args: &[&str]) -> String {
+    translate(Lang::En, key, args)
+}
+
+#[test]
+fn matches_browser_tags_on_the_primary_subtag() {
+    assert_eq!(Lang::from_tag("pt-BR"), Some(Lang::Pt));
+    assert_eq!(Lang::from_tag("zh_TW"), Some(Lang::Zh));
+    assert_eq!(Lang::from_tag("DE"), Some(Lang::De));
+    assert_eq!(Lang::from_tag(""), None);
+    assert_eq!(Lang::from_tag("ko"), None);
+}
+
+#[test]
+fn every_language_has_a_code_a_name_and_a_direction() {
+    for lang in Lang::ALL {
+        assert_eq!(Lang::from_tag(lang.code()), Some(lang));
+        assert!(!lang.name().is_empty());
+        assert_eq!(lang.rtl(), lang == Lang::Ar);
+    }
+    assert_eq!(translate(Lang::Fr, "wr_remove", &["X"]), "Retirer X");
+}
 
 #[test]
 fn unknown_key_is_returned_and_arguments_are_filled_in() {
@@ -71,13 +94,19 @@ fn every_entry_is_used_and_resolves() {
     let table = std::fs::read_to_string(crates.join("core/src/i18n/data.rs")).unwrap();
     let keys: Vec<&str> = table
         .lines()
-        .filter_map(|l| l.trim().strip_prefix('"')?.split_once("\" =>"))
+        .filter_map(|l| l.trim().strip_prefix('"')?.split_once("\" => ["))
         .map(|(key, _)| key)
         .collect();
     assert!(keys.len() > 100, "only {} keys read", keys.len());
     for key in keys {
         assert!(used.contains(&format!("\"{key}\"")), "{key} is never used");
         assert_ne!(t(key, &[]), key, "{key}");
+        let holes = |text: &str| (0..10).map(|i| text.matches(&format!("{{{i}}}")).count()).collect::<Vec<_>>();
+        for lang in Lang::ALL {
+            let text = translate(lang, key, &[]);
+            assert!(!text.is_empty(), "{key}");
+            assert_eq!(holes(&text), holes(&t(key, &[])), "{key}: {text}");
+        }
     }
 }
 

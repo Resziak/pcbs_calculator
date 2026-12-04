@@ -1,5 +1,5 @@
 use crate::icons::{self, Glyph, Icon};
-use crate::text::tr;
+use crate::text::{rank_name, tr};
 use leptos::prelude::*;
 use pcbs_core::cinebench::Target;
 use pcbs_core::format::format_number;
@@ -18,9 +18,9 @@ fn line(glyph: Glyph, new: bool, text: impl Fn() -> String + Send + Sync + 'stat
     }
 }
 
-/// `label` is the strategy's name in the language used when the search ran.
+/// `label` is the wording key of the strategy's name.
 #[component]
-pub fn UpgradeCard(result: UpgradeResult, label: String) -> impl IntoView {
+pub fn UpgradeCard(result: UpgradeResult, label: &'static str) -> impl IntoView {
     let r = result;
     // "Upgrade to: X" for a swapped part, "Current: X" otherwise.
     let part = move |new: bool, name: String| move || format!("{}: {name}", tr(if new { "bu_upgrade_to" } else { "bu_current_label" }));
@@ -43,11 +43,11 @@ pub fn UpgradeCard(result: UpgradeResult, label: String) -> impl IntoView {
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span class="flex items-center gap-2 text-sm font-medium text-accent-ink">
                     <Icon glyph=icons::ARROW_UP class="icon"/>
-                    {label}
+                    {move || tr(label)}
                 </span>
                 <div class="flex items-center gap-2">
-                    <span class="text-xs text-muted">{tr("bu_upgrade_cost")}":"</span>
-                    <span class="text-lg font-medium text-text">{format!("${}", format_number(r.cost))}</span>
+                    <span class="text-xs text-muted">{move || tr("bu_upgrade_cost")}":"</span>
+                    <span class="text-lg font-medium text-text" dir="auto">{format!("${}", format_number(r.cost))}</span>
                 </div>
             </div>
 
@@ -61,14 +61,14 @@ pub fn UpgradeCard(result: UpgradeResult, label: String) -> impl IntoView {
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                     <div class="flex items-center gap-2">
                         <Icon glyph=icons::TRENDING_UP class="icon"/>
-                        <span class="text-sm text-muted">{tr("bm_3dmark_score")}":"</span>
+                        <span class="text-sm text-muted">{move || tr("bm_3dmark_score")}":"</span>
                         <span class="text-base font-medium text-text">{format_number(r.new_total_score)}</span>
                         <span class="note line-through">{format_number(r.old_total_score)}</span>
                         <span class="text-sm font-medium text-good">{format!("+{}", format_number(r.score_delta))}</span>
                     </div>
                 </div>
                 <span class="badge">
-                    {rank}
+                    {move || rank_name(rank)}
                 </span>
             </div>
         </div>
@@ -77,7 +77,7 @@ pub fn UpgradeCard(result: UpgradeResult, label: String) -> impl IntoView {
 
 /// An upgrade found for a Cinebench target; the targeted score is shown first and bold.
 #[component]
-pub fn CinebenchUpgradeCard(result: CinebenchUpgrade, label: String, target: Target) -> impl IntoView {
+pub fn CinebenchUpgradeCard(result: CinebenchUpgrade, label: &'static str, target: Target) -> impl IntoView {
     let r = result;
     let part = move |new: bool, name: String| move || format!("{}: {name}", tr(if new { "bu_upgrade_to" } else { "bu_current_label" }));
     let cpu_name = format!("{} {}", r.cpu.manufacturer, r.cpu.part_name);
@@ -91,7 +91,7 @@ pub fn CinebenchUpgradeCard(result: CinebenchUpgrade, label: String, target: Tar
     let score = |name: &'static str, old: f64, new: f64, targeted: bool| {
         view! {
             <div class="flex items-center gap-2">
-                <span class="text-sm text-muted">{tr(name)}":"</span>
+                <span class="text-sm text-muted">{move || tr(name)}":"</span>
                 <span class=format!("text-base text-text {}", if targeted { "font-medium" } else { "" })>{format_number(new)}</span>
                 <span class="note line-through">{format_number(old)}</span>
             </div>
@@ -105,11 +105,11 @@ pub fn CinebenchUpgradeCard(result: CinebenchUpgrade, label: String, target: Tar
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span class="flex items-center gap-2 text-sm font-medium text-accent-ink">
                     <Icon glyph=icons::ARROW_UP class="icon"/>
-                    {label}
+                    {move || tr(label)}
                 </span>
                 <div class="flex items-center gap-2">
-                    <span class="text-xs text-muted">{tr("bu_upgrade_cost")}":"</span>
-                    <span class="text-lg font-medium text-text">{format!("${}", format_number(r.cost))}</span>
+                    <span class="text-xs text-muted">{move || tr("bu_upgrade_cost")}":"</span>
+                    <span class="text-lg font-medium text-text" dir="auto">{format!("${}", format_number(r.cost))}</span>
                 </div>
             </div>
 

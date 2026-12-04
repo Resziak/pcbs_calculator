@@ -24,6 +24,7 @@ mod will_it_run;
 
 fn main() {
     console_error_panic_hook::set_once();
+    text::start();
     custom::start();
     leptos::mount::mount_to_body(app::App);
 }

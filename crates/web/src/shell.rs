@@ -5,8 +5,9 @@ use crate::custom;
 use crate::icons::{self, Glyph, Icon};
 use crate::location::use_location;
 use crate::smooth_scroll;
-use crate::text::{tr, tr_args};
+use crate::text::{lang, set_lang, tr, tr_args};
 use leptos::prelude::*;
+use pcbs_core::i18n::Lang;
 use wasm_bindgen::prelude::*;
 
 const TABS: [(&str, &str, Glyph); 6] = [
@@ -60,20 +61,25 @@ fn ActionButtons(on_open_settings: Callback<()>, dark: RwSignal<bool>) -> impl I
     let location = use_location();
     let own = custom::active().is_some();
     view! {
-        <div class="ml-auto flex items-center gap-2 lg:order-last lg:ml-0 lg:mt-auto lg:flex-wrap">
+        <div class="ml-auto flex flex-wrap justify-end items-center gap-2 lg:order-last lg:ml-0 lg:mt-auto lg:flex-wrap">
             {move || level.get().map(|l| view! {
-                <button type="button" on:click=move |_| on_open_settings.run(()) class="btn lg:w-full lg:justify-start" title=tr("change_level")>
+                <button type="button" on:click=move |_| on_open_settings.run(()) class="btn lg:w-full lg:justify-start" title=move || tr("change_level")>
                     <Icon glyph=icons::SETTINGS class="h-4 w-4"/>
                     {move || if l.is_sandbox { tr("sandbox_mode") } else { tr_args("level_badge", &[&l.level.to_string(), &l.percent.to_string()]) }}
                 </button>
             })}
-            <button type="button" on:click=move |_| location.push("/data") class="btn" title=tr("data_title") aria-label=tr("data_title")>
+            <button type="button" on:click=move |_| location.push("/data") class="btn" title=move || tr("data_title") aria-label=move || tr("data_title")>
                 <Icon glyph=icons::HARD_DRIVE class="h-4 w-4"/>
-                {own.then(|| view! { <span class="text-accent-ink">{tr("data_custom_badge")}</span> })}
+                {own.then(|| view! { <span class="text-accent-ink">{move || tr("data_custom_badge")}</span> })}
             </button>
-            <button type="button" on:click=toggle class="btn" title=tr("toggle_dark") aria-label=tr("toggle_dark")>
+            <button type="button" on:click=toggle class="btn" title=move || tr("toggle_dark") aria-label=move || tr("toggle_dark")>
                 {move || if dark.get() { view! { <Icon glyph=icons::SUN class="h-4 w-4"/> } } else { view! { <Icon glyph=icons::MOON class="h-4 w-4"/> } }}
             </button>
+            <select id="language" class="btn cursor-pointer" aria-label=move || tr("language") title=move || tr("language")
+                on:change=move |e| { if let Some(next) = Lang::from_tag(&event_target_value(&e)) { set_lang(next); } }
+            >
+                {Lang::ALL.map(|l| view! { <option value=l.code() selected=l == lang()>{l.name()}</option> })}
+            </select>
             <GitBadge/>
         </div>
     }
@@ -89,7 +95,7 @@ fn NavTabs() -> impl IntoView {
                     aria-pressed=move || location.path.with(|p| active_tab(p) == route).to_string()
                 >
                     <Icon glyph=glyph class="h-4 w-4 shrink-0"/>
-                    {tr(label)}
+                    {move || tr(label)}
                 </button>
             }
         })
@@ -128,7 +134,7 @@ pub fn AppShell(on_open_settings: Callback<()>, children: Children) -> impl Into
             <header class="flex flex-wrap items-center gap-3 border-b border-line bg-surface p-4 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:items-stretch lg:overflow-y-auto lg:border-b-0 lg:border-r">
                 <h1 class="flex items-center gap-2 text-base font-medium lg:px-2 lg:pb-3">
                     <img src="/icon.svg" alt="" class="h-7 w-7"/>
-                    <span class="hidden sm:inline">"PCBS2 " {tr("calculator")}</span>
+                    <span class="hidden sm:inline">"PCBS2 " {move || tr("calculator")}</span>
                     <span class="sm:hidden">"PCBS2"</span>
                 </h1>
                 <ActionButtons on_open_settings=on_open_settings dark=dark/>

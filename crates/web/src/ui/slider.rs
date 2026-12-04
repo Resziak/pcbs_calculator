@@ -1,3 +1,4 @@
+use crate::text::tr;
 use leptos::prelude::*;
 use pcbs_core::js::{num_str, parse_number};
 
@@ -14,7 +15,7 @@ pub fn Slider(min: Option<f64>, max: Option<f64>, #[prop(into)] value: Signal<f6
     view! {
         <input type="range" min=min.map(num_str) max=max.map(num_str) step="1"
             prop:value=move || num_str(local.get().unwrap_or_else(|| value.get()))
-            aria-label="Slider"
+            aria-label=move || tr("slider")
             on:input=move |e| local.set(Some(parse_number(&event_target_value(&e))))
             on:pointerup=move |_| commit()
             on:pointerleave=move |_| commit()

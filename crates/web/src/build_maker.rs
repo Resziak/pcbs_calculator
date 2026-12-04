@@ -4,7 +4,7 @@ use crate::app::Level;
 use crate::build_card::{BuildCard, Shown};
 use crate::custom;
 use crate::icons::{self, Icon};
-use crate::text::{tr, tr_args};
+use crate::text::{say, tr, tr_args, Message};
 use crate::ui::{InputCard, SelectCard, TargetSwitch, ToggleSwitch};
 use gloo_net::http::Request;
 use gloo_timers::future::TimeoutFuture;
@@ -34,15 +34,15 @@ pub fn strings(list: &[&str]) -> Vec<String> {
 }
 
 /// A message under the search button that disappears after a moment.
-pub fn flash(message: RwSignal<String>, key: &str) {
-    flash_text(message, tr(key));
+pub fn flash(message: RwSignal<Message>, key: &'static str) {
+    flash_args(message, key, Vec::new());
 }
 
-pub fn flash_text(message: RwSignal<String>, text: String) {
-    message.set(text);
+pub fn flash_args(message: RwSignal<Message>, key: &'static str, args: Vec<String>) {
+    message.set(Some((key, args)));
     set_timeout(
         move || {
-            let _ = message.try_set(String::new());
+            let _ = message.try_set(None);
         },
         Duration::from_millis(2500),
     );
@@ -197,7 +197,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     let results = RwSignal::new_local(Vec::<Shown>::new());
     let searched = RwSignal::new(false);
     let searching = RwSignal::new(false);
-    let error = RwSignal::new(String::new());
+    let error = RwSignal::new(None);
 
     let storage_types = Memo::new(move |_| {
         let mut types: Vec<String> = parts.with(|p| {
@@ -282,7 +282,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
         view! {
             <button type="button" on:click=move |_| { f.full.set(full); results.set(Vec::new()); searched.set(false); }
                 class="seg-item" aria-pressed=move || (f.full.get() == full).to_string()
-            >{tr(label)}</button>
+            >{move || tr(label)}</button>
         }
     };
     let full = Memo::new(move |_| f.full.get());
@@ -311,7 +311,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     view! {
         <div>
             <div class="page-head">
-                <h2 class="page-title">{tr("tab_build_maker")}</h2>
+                <h2 class="page-title">{move || tr("tab_build_maker")}</h2>
                 <div class="seg">
                     {mode_button(false, "bm_simple")}
                     {mode_button(true, "bm_full_build")}
@@ -327,7 +327,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                 {move || (!full.get()).then(|| view! {
                     <InputCard glyph=icons::INFO label="bm_remaining" value=f.remaining>
                         <div class="note mt-2">
-                            {tr("bm_available")}": "<span class="font-medium text-text">{move || format!("${}", format_number(f.budget.get() - f.remaining.get()))}</span>
+                            {move || tr("bm_available")}": "<span class="font-medium text-text" dir="auto">{move || format!("${}", format_number(f.budget.get() - f.remaining.get()))}</span>
                         </div>
                     </InputCard>
                 })}
@@ -364,7 +364,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                 <div class="slot">
                     <label class="label">
                         <Icon glyph=icons::SLIDERS class="icon"/>
-                        {tr("bm_options")}
+                        {move || tr("bm_options")}
                     </label>
                     <div class="space-y-3">
                         {move || (!for_cinebench.get()).then(|| view! { <ToggleSwitch label="sli_crossfire" checked=f.sli/> })}
@@ -381,14 +381,14 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                     <Icon glyph=icons::SEARCH class="h-5 w-5"/>
                     {move || tr(if searching.get() { "bm_searching" } else { "bm_find" })}
                 </button>
-                {move || (!error.with(String::is_empty)).then(|| view! {
-                    <div role="alert" class="text-sm text-bad font-medium">{error.get()}</div>
+                {move || error.get().map(|message| view! {
+                    <div role="alert" class="text-sm text-bad font-medium">{move || say(&message)}</div>
                 })}
             </div>
             </div>
 
             <div>
-            {move || (!searched.get()).then(|| view! { <p class="empty-panel">{tr(if searching.get() { "bm_searching" } else { "bm_waiting" })}</p> })}
+            {move || (!searched.get()).then(|| view! { <p class="empty-panel">{move || tr(if searching.get() { "bm_searching" } else { "bm_waiting" })}</p> })}
             {move || searched.get().then(|| view! {
                 <div>
                     {move || {
@@ -397,8 +397,8 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                             return view! {
                                 <div class="card text-center py-10">
                                     <Icon glyph=icons::WRENCH class="h-6 w-6 mx-auto mb-3 text-muted"/>
-                                    <h3 class="font-medium mb-1">{tr("bm_no_results")}</h3>
-                                    <p class="text-sm text-muted max-w-md mx-auto">{tr("bm_no_results_desc")}</p>
+                                    <h3 class="font-medium mb-1">{move || tr("bm_no_results")}</h3>
+                                    <p class="text-sm text-muted max-w-md mx-auto">{move || tr("bm_no_results_desc")}</p>
                                 </div>
                             }.into_any();
                         }

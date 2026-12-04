@@ -7,12 +7,13 @@ use pcbs_core::js::{js_max, num_str, parse_number};
 /// A labelled number box that never goes below zero.
 #[component]
 pub fn InputCard(glyph: Glyph, label: &'static str, value: RwSignal<f64>, #[prop(optional)] children: Option<Children>) -> impl IntoView {
-    let id = move || field_id("input", &tr(label));
+    // By key, so it stays put when the language changes.
+    let id = field_id("input", label);
     view! {
         <div class="slot">
-            <label for=id class="label">
+            <label for=id.clone() class="label">
                 <Icon glyph=glyph class="icon"/>
-                {tr(label)}
+                {move || tr(label)}
             </label>
             <input id=id type="number" min="0" value=num_str(value.get_untracked())
                 on:input=move |e| {

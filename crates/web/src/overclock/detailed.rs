@@ -47,17 +47,17 @@ fn controls(
     let button = "btn btn-sm flex-1 text-xs";
     let buttons = report.map(|report| view! {
         <div class="flex gap-1.5 pt-2">
-            <button type="button" class=format!("{button} !text-good") on:click=move |_| { seen.set(String::new()); report.run(Report::Passed); }>{tr("oc_passed")}</button>
-            <button type="button" class=format!("{button} !text-bad") on:click=move |_| { seen.set(String::new()); report.run(Report::Crashed); }>{tr("oc_crashed")}</button>
+            <button type="button" class=format!("{button} !text-good") on:click=move |_| { seen.set(String::new()); report.run(Report::Passed); }>{move || tr("oc_passed")}</button>
+            <button type="button" class=format!("{button} !text-bad") on:click=move |_| { seen.set(String::new()); report.run(Report::Crashed); }>{move || tr("oc_crashed")}</button>
             <button type="button" class=format!("{button} !text-warn")
                 on:click=move |_| {
                     let typed = seen.get_untracked().trim().replace(',', ".").parse().ok();
                     seen.set(String::new());
                     report.run(Report::TooHot(typed));
                 }
-            >{tr("oc_too_hot")}</button>
+            >{move || tr("oc_too_hot")}</button>
         </div>
-        <input type="text" inputmode="decimal" placeholder=tr("oc_temp_seen") aria-label=tr("oc_temp_seen") prop:value=move || seen.get()
+        <input type="text" inputmode="decimal" placeholder=move || tr("oc_temp_seen") aria-label=move || tr("oc_temp_seen") prop:value=move || seen.get()
             on:input=move |e| { if let Some(input) = event_input(&e) { seen.set(input.value()); } }
             class="field"
         />
@@ -72,7 +72,7 @@ fn controls(
         {best}
         <button type="button" on:click=move |_| { tune.set(Tune::new(mode)); store(tune, key); }
             class="note underline underline-offset-2 hover:text-text"
-        >{tr("oc_reset")}</button>
+        >{move || tr("oc_reset")}</button>
     }
 }
 

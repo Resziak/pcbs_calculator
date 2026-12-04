@@ -12,19 +12,20 @@ pub fn SelectCard(
     on_change: Callback<String>,
     #[prop(into)] options: Signal<Vec<String>>,
 ) -> impl IntoView {
-    let id = move || field_id("select", &tr(label));
+    // By key, so it stays put when the language changes.
+    let id = field_id("select", label);
     view! {
         <div class="slot">
-            <label for=id class="label">
+            <label for=id.clone() class="label">
                 <Icon glyph=glyph class="icon"/>
-                {tr(label)}
+                {move || tr(label)}
             </label>
             <div class="relative">
                 <select id=id
                     on:change=move |e| on_change.run(event_target_value(&e))
                     class="field pr-10 appearance-none cursor-pointer"
                 >
-                    <option value="" prop:selected=move || value.with(String::is_empty)>{tr("bm_any")}</option>
+                    <option value="" prop:selected=move || value.with(String::is_empty)>{move || tr("bm_any")}</option>
                     {move || options.get().into_iter().map(|option| {
                         let mine = option.clone();
                         view! { <option value=option.clone() prop:selected=move || value.with(|v| *v == mine)>{option.clone()}</option> }

@@ -1,5 +1,5 @@
 use crate::icons::{self, Glyph, Icon};
-use crate::text::tr;
+use crate::text::{rank_name, tr};
 use leptos::prelude::*;
 use pcbs_core::cinebench::Cinebench;
 use pcbs_core::format::{format_number, format_size_gb};
@@ -175,7 +175,7 @@ pub fn BuildCard(
         <div class="card">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span class="text-xs font-medium text-dim">{heading}</span>
-                <span class="text-xl font-medium text-text">{format!("${}", format_number(build.total_price))}</span>
+                <span class="text-xl font-medium text-text" dir="auto">{format!("${}", format_number(build.total_price))}</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-3">
@@ -198,16 +198,16 @@ pub fn BuildCard(
                         Some(c) => view! {
                             <div class="flex items-center gap-2">
                                 <Icon glyph=icons::TRENDING_UP class="icon"/>
-                                <span class="text-sm text-muted">"Cinebench · "{tr("cb_multi")}":"</span>
+                                <span class="text-sm text-muted">"Cinebench · "{move || tr("cb_multi")}":"</span>
                                 <span class="text-lg font-medium text-text">{format_number(c.multi)}</span>
-                                <span class="text-sm text-muted">{tr("cb_single")}":"</span>
+                                <span class="text-sm text-muted">{move || tr("cb_single")}":"</span>
                                 <span class="text-lg font-medium text-text">{format_number(c.single)}</span>
                             </div>
                         }.into_any(),
                         None => view! {
                             <div class="flex items-center gap-2">
                                 <Icon glyph=icons::TRENDING_UP class="icon"/>
-                                <span class="text-sm text-muted">{tr("bm_3dmark_score")}":"</span>
+                                <span class="text-sm text-muted">{move || tr("bm_3dmark_score")}":"</span>
                                 <span class="text-lg font-medium text-text">{format_number(build.total_score)}</span>
                             </div>
                         }.into_any(),
@@ -219,7 +219,7 @@ pub fn BuildCard(
                 </div>
                 {cinebench.is_none().then(|| view! {
                     <span class="badge">
-                        {rank.clone()}
+                        {move || rank_name(&rank)}
                     </span>
                 })}
             </div>

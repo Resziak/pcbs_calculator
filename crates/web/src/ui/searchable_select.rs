@@ -59,7 +59,7 @@ pub fn SearchableSelect(
                     {move || {
                         let list = filtered();
                         if list.is_empty() {
-                            return view! { <div class="p-3 text-muted text-sm">{tr("no_results")}</div> }.into_any();
+                            return view! { <div class="p-3 text-muted text-sm">{move || tr("no_results")}</div> }.into_any();
                         }
                         list.into_iter().map(|(id, label)| {
                             let mine = id.clone();
