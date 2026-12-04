@@ -59,13 +59,13 @@ pub fn SearchableSelect(
                     {move || {
                         let list = filtered();
                         if list.is_empty() {
-                            return view! { <div class="p-3 text-muted text-sm">{tr("no_results")}</div> }.into_any();
+                            return view! { <div class="p-3 text-muted text-sm">{move || tr("no_results")}</div> }.into_any();
                         }
                         list.into_iter().map(|(id, label)| {
                             let mine = id.clone();
                             view! {
                                 <button type="button"
-                                    class=move || format!("w-full text-left px-3 py-2 text-sm hover:bg-raised transition-colors {}",
+                                    class=move || format!("w-full text-start px-3 py-2 text-sm hover:bg-raised transition-colors {}",
                                         if value.with(|v| v.as_deref() == Some(mine.as_str())) { "bg-raised font-medium text-accent-ink" } else { "" })
                                     on:click=move |_| { on_change.run(id.clone()); open.set(false); search.set(String::new()); }
                                 >

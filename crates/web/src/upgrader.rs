@@ -1,9 +1,9 @@
 //! The build upgrader page.
 use crate::api::{use_parts, Parts};
 use crate::app::Level;
-use crate::build_maker::{flash, flash_text};
+use crate::build_maker::{flash, flash_args};
 use crate::icons::{self, Glyph, Icon};
-use crate::text::{gpu_label, tr, tr_args};
+use crate::text::{gpu_label, rank_name, say, tr, tr_args};
 use crate::ui::{event_input, ClashNotice, InputCard, SearchableSelect, TargetSwitch, ToggleSwitch};
 use crate::upgrade_card::{CinebenchUpgradeCard, UpgradeCard};
 use gloo_timers::future::TimeoutFuture;
@@ -59,7 +59,7 @@ fn box_label(glyph: Glyph, label: &'static str) -> impl IntoView {
     view! {
         <label class="label">
             <Icon glyph=glyph class="icon"/>
-            {tr(label)}
+            {move || tr(label)}
         </label>
     }
 }
@@ -119,14 +119,14 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     let quantity = RwSignal::new(1.0);
     let ram_freq = RwSignal::new(None::<f64>);
     let sli = RwSignal::new(false);
-    let results = RwSignal::new_local(Vec::<(UpgradeResult, String)>::new());
+    let results = RwSignal::new_local(Vec::<(UpgradeResult, &'static str)>::new());
     let searched = RwSignal::new(false);
     let searching = RwSignal::new(false);
-    let error = RwSignal::new(String::new());
+    let error = RwSignal::new(None);
     let met = RwSignal::new(false);
     let counts = RwSignal::new((0usize, 0usize, 0usize));
     let kind = RwSignal::new(Target::default());
-    let cb_results = RwSignal::new_local(Vec::<(CinebenchUpgrade, String)>::new());
+    let cb_results = RwSignal::new_local(Vec::<(CinebenchUpgrade, &'static str)>::new());
     let for_cinebench = Memo::new(move |_| kind.get() != Target::ThreeDMark);
 
     let free = move || js_max(0.0, budget.get() - reserve.get());
@@ -307,7 +307,7 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
         if let Some(first) = clash.with_untracked(|c| c.first().cloned()) {
             searched.set(false);
             results.set(Vec::new());
-            return flash_text(error, tr_args("compat_clash", &[&first]));
+            return flash_args(error, "compat_clash", vec![first.clone()]);
         }
         let reached = if target_kind == Target::ThreeDMark {
             current_score.get_untracked()
@@ -338,7 +338,7 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                     upgrade::search_cinebench(&page.catalog, &request, target_kind)
                         .into_iter()
                         .map(|r| {
-                            let label = tr(strategy_key(r.strategy));
+                            let label = strategy_key(r.strategy);
                             (r, label)
                         })
                         .collect(),
@@ -352,7 +352,7 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                         .results
                         .into_iter()
                         .map(|r| {
-                            let label = tr(strategy_key(r.strategy));
+                            let label = strategy_key(r.strategy);
                             (r, label)
                         })
                         .collect(),
@@ -371,7 +371,7 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     view! {
         <div>
             <div class="page-head">
-                <h2 class="page-title">{tr("tab_build_upgrader")}</h2>
+                <h2 class="page-title">{move || tr("tab_build_upgrader")}</h2>
                 <TargetSwitch value=kind/>
             </div>
 
@@ -401,7 +401,7 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
             <div class="mb-4">
                 <h3 class="card-title mb-3">
                     <Icon glyph=icons::INFO class="icon"/>
-                    {tr("bu_current_system")}
+                    {move || tr("bu_current_system")}
                 </h3>
 
                 <div class="slots numbered">
@@ -453,19 +453,19 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
 
                 {move || (for_cinebench.get() && clash.with(Vec::is_empty)).then(|| current_cb.get()).flatten().map(|s| view! {
                     <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm">
-                        <span class="text-muted">"Cinebench · "{tr("cb_multi")}":"</span>
+                        <span class="text-muted">"Cinebench · "{move || tr("cb_multi")}":"</span>
                         <span class="text-lg font-medium">{format_number(s.multi)}</span>
-                        <span class="text-muted">{tr("cb_single")}":"</span>
+                        <span class="text-muted">{move || tr("cb_single")}":"</span>
                         <span class="text-lg font-medium">{format_number(s.single)}</span>
                     </div>
                 })}
 
                 {move || (has_score.get() && !for_cinebench.get()).then(|| view! {
                     <div class="mt-4 flex items-center justify-center gap-4 text-sm">
-                        <span class="text-muted">{tr("bu_old_score")}":"</span>
+                        <span class="text-muted">{move || tr("bu_old_score")}":"</span>
                         <span class="text-lg font-medium">{move || format_number(current_score.get())}</span>
                         <span class="badge">
-                            {move || get_rank(current_score.get()).name()}
+                            {move || rank_name(get_rank(current_score.get()).name())}
                         </span>
                     </div>
                 })}
@@ -478,14 +478,14 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                     <Icon glyph=icons::SEARCH class="h-5 w-5"/>
                     {move || tr(if searching.get() { "bu_searching" } else { "bu_find" })}
                 </button>
-                {move || (!error.with(String::is_empty)).then(|| view! {
-                    <div role="alert" class="text-sm text-bad font-medium">{error.get()}</div>
+                {move || error.get().map(|message| view! {
+                    <div role="alert" class="text-sm text-bad font-medium">{move || say(&message)}</div>
                 })}
             </div>
             </div>
 
             <div>
-            {move || (!searched.get()).then(|| view! { <p class="empty-panel">{tr(if searching.get() { "bu_searching" } else { "bu_waiting" })}</p> })}
+            {move || (!searched.get()).then(|| view! { <p class="empty-panel">{move || tr(if searching.get() { "bu_searching" } else { "bu_waiting" })}</p> })}
             {move || searched.get().then(|| view! {
                 <div>
                     {move || {
@@ -493,7 +493,7 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                             return view! {
                                 <div class="card text-center py-10">
                                     <Icon glyph=icons::TRENDING_UP class="h-6 w-6 mx-auto mb-3 text-muted"/>
-                                    <h3 class="font-medium text-good mb-1">{tr("bu_already_met")}</h3>
+                                    <h3 class="font-medium text-good mb-1">{move || tr("bu_already_met")}</h3>
                                     <p class="text-sm text-muted">{move || match (kind.get(), current_cb.get()) {
                                         (Target::ThreeDMark, _) => format!("{}: {}", tr("bm_3dmark_score"), format_number(current_score.get())),
                                         (kind, scores) => {
@@ -520,8 +520,8 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                             return view! {
                                 <div class="card text-center py-10">
                                     <Icon glyph=icons::ARROW_UP class="h-6 w-6 mx-auto mb-3 text-muted"/>
-                                    <h3 class="font-medium mb-1">{tr("bu_no_results")}</h3>
-                                    <p class="text-sm text-muted max-w-md mx-auto">{tr("bu_no_results_desc")}</p>
+                                    <h3 class="font-medium mb-1">{move || tr("bu_no_results")}</h3>
+                                    <p class="text-sm text-muted max-w-md mx-auto">{move || tr("bu_no_results_desc")}</p>
                                     {(target_kind == Target::ThreeDMark).then(|| view! {
                                         <p class="note mt-2">{move || { let c = counts.get(); format!("CPU: {} · GPU: {} · RAM: {}", c.0, c.1, c.2) }}</p>
                                     })}
@@ -561,7 +561,7 @@ fn ram_settings(
         let custom = move || ram_freq.get().is_some();
         view! {
             <div class="flex flex-wrap justify-between items-center gap-2">
-                <span class="text-xs text-muted">{tr("frequency_bios")}</span>
+                <span class="text-xs text-muted">{move || tr("frequency_bios")}</span>
                 <div class="relative">
                     <input type="number" min=num_str(default) max=num_str(max) step="100" prop:value=move || num_str(current())
                         on:input=move |e| {
@@ -572,27 +572,27 @@ fn ram_settings(
                             }
                         }
                         class="field-sm w-24"
-                        aria-label=tr("frequency_bios")
+                        aria-label=move || tr("frequency_bios")
                     />
-                    <span class="absolute right-2 top-1/2 -translate-y-1/2 note pointer-events-none select-none">{tr("mhz")}</span>
+                    <span class="absolute right-2 top-1/2 -translate-y-1/2 note pointer-events-none select-none">{move || tr("mhz")}</span>
                 </div>
             </div>
             <div class="seg">
-                <button type="button" on:click=move |_| ram_freq.set(None) class="seg-item" aria-pressed=move || (!custom() && current() == default).to_string()>{tr("default")}</button>
-                <button type="button" on:click=move |_| ram_freq.set(Some(xmp)) class="seg-item" aria-pressed=move || (custom() && current() == xmp).to_string()>{tr("xmp")}</button>
+                <button type="button" on:click=move |_| ram_freq.set(None) class="seg-item" aria-pressed=move || (!custom() && current() == default).to_string()>{move || tr("default")}</button>
+                <button type="button" on:click=move |_| ram_freq.set(Some(xmp)) class="seg-item" aria-pressed=move || (custom() && current() == xmp).to_string()>{move || tr("xmp")}</button>
             </div>
         }
     };
     view! {
         <div class="mt-2 space-y-2">
             <div class="flex items-center gap-3">
-                <span class="text-xs text-muted">{tr("qty")}</span>
-                <button type="button" on:click=move |_| quantity.update(|q| *q = js_max(1.0, *q - 1.0)) class=step aria-label=tr("decrease")>"−"</button>
+                <span class="text-xs text-muted">{move || tr("qty")}</span>
+                <button type="button" on:click=move |_| quantity.update(|q| *q = js_max(1.0, *q - 1.0)) class=step aria-label=move || tr("decrease")>"−"</button>
                 <span class="w-5 text-center font-medium text-sm">{move || num_str(quantity.get())}</span>
                 <button type="button" on:click=move |_| {
                     let limit = current_cpu.with_untracked(|c| max_ram_quantity(c.as_ref()));
                     quantity.update(|q| *q = js_min(limit, *q + 1.0));
-                } class=step aria-label=tr("increase")>"+"</button>
+                } class=step aria-label=move || tr("increase")>"+"</button>
             </div>
             {bios}
         </div>

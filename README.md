@@ -21,6 +21,7 @@ Open source calculator for PC Building Simulator 2. No download needed but can b
 - **Overclock planner:** stable CPU and GPU settings, with predicted temperatures and power draw, for both Free Build and Career mode
 - **Accurate tuning:** RAM XMP and CPU/GPU overclocking that follow the game's own mechanics
 - **Custom and modded parts:** load your own game file or mod part files for newer or modded hardware. Everything stays in your browser
+- **Ten languages:** English, 中文, हिन्दी, Español, Français, العربية, Português, Русский, Deutsch and 日本語, switched from the menu without reloading. Part, program and game names stay as the game has them
 
 ## Requirements
 

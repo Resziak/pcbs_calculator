@@ -3,7 +3,7 @@ use crate::api;
 use crate::browser;
 use crate::custom::{self, Saved};
 use crate::icons::{self, Icon};
-use crate::text::{tr, tr_args};
+use crate::text::{say, tr, tr_args};
 use crate::ui::event_input;
 use gloo_timers::future::TimeoutFuture;
 use leptos::prelude::*;
@@ -22,22 +22,23 @@ fn is_game_file(file: &File) -> bool {
     file.name().eq_ignore_ascii_case("sharedassets0.assets")
 }
 
-async fn bytes(file: &File) -> Result<Vec<u8>, String> {
-    let buffer = JsFuture::from(file.array_buffer())
-        .await
-        .map_err(|_| tr_args("data_unreadable", &[&file.name()]))?;
+/// A failure, kept as wording so it follows a language switch.
+type Failure = (&'static str, Vec<String>);
+
+async fn bytes(file: &File) -> Result<Vec<u8>, Failure> {
+    let buffer = JsFuture::from(file.array_buffer()).await.map_err(|_| ("data_unreadable", vec![file.name()]))?;
     Ok(js_sys::Uint8Array::new(&buffer).to_vec())
 }
 
 /// Builds a dataset from the files and stores it. Nothing changes unless all of it works.
-async fn import(mut files: Vec<File>) -> Result<(), String> {
+async fn import(mut files: Vec<File>) -> Result<(), Failure> {
     // The game file first, then the mods that change it.
     files.sort_by_key(|f| (!is_game_file(f), f.name()));
     let whole_game = files.iter().any(is_game_file);
     let mut data = if whole_game {
         Dataset::default()
     } else {
-        let catalog: Catalog = api::builtin().await?;
+        let catalog: Catalog = api::builtin().await.map_err(|_| ("data_unreadable", vec!["/api/parts".into()]))?;
         Dataset {
             catalog,
             extra: extra::builtin(),
@@ -53,15 +54,37 @@ async fn import(mut files: Vec<File>) -> Result<(), String> {
         }
     }
     if used.is_empty() {
-        return Err(tr("data_nothing"));
+        return Err(("data_nothing", Vec::new()));
     }
     if let Some(list) = data.missing() {
-        return Err(tr_args("data_incomplete", &[list]));
+        return Err(("data_incomplete", vec![list.into()]));
     }
     if custom::store(&Saved { files: used, data }) {
         Ok(())
     } else {
-        Err(tr("data_not_saved"))
+        Err(("data_not_saved", Vec::new()))
+    }
+}
+
+/// The missing list's name is itself translated, at display.
+fn explain((key, mut args): Failure) -> String {
+    if key == "data_incomplete" {
+        args = args.iter().map(|list| tr(part_key(list))).collect();
+    }
+    say(&(key, args))
+}
+
+/// The wording key for a list named by `Dataset::missing`.
+fn part_key(list: &str) -> &'static str {
+    match list {
+        "CPU" => "cpu",
+        "GPU" => "gpu",
+        "RAM" => "ram",
+        "Motherboard" => "oc_motherboard",
+        "PSU" => "oc_psu",
+        "Storage" => "oc_storage",
+        "Case" => "oc_case",
+        _ => "oc_cooler",
     }
 }
 
@@ -84,19 +107,19 @@ fn counts(c: &Catalog) -> String {
 pub fn DataRoute() -> impl IntoView {
     let picked = RwSignal::new_local(Vec::<File>::new());
     let busy = RwSignal::new(false);
-    let error = RwSignal::new(String::new());
+    let error = RwSignal::new(None);
 
     let pick = move |event: web_sys::Event| {
         let Some(input) = event_input(&event) else { return };
         let Some(list) = input.files() else { return };
         picked.update(|all| all.extend((0..list.length()).filter_map(|i| list.get(i))));
-        error.set(String::new());
+        error.set(None);
         // So that picking the same file again is noticed.
         input.set_value("");
     };
     let load = move |_| {
         busy.set(true);
-        error.set(String::new());
+        error.set(None);
         let files = picked.get_untracked();
         spawn_local(async move {
             // Let "Loading..." appear before the work starts.
@@ -104,7 +127,7 @@ pub fn DataRoute() -> impl IntoView {
             match import(files).await {
                 Ok(()) => browser::reload(),
                 Err(message) => {
-                    let _ = error.try_set(message);
+                    let _ = error.try_set(Some(message));
                     let _ = busy.try_set(false);
                 }
             }
@@ -120,38 +143,38 @@ pub fn DataRoute() -> impl IntoView {
     view! {
         <div class="mx-auto max-w-2xl space-y-4">
             <div class="card space-y-2">
-                <h2 class="card-title"><Icon glyph=icons::HARD_DRIVE class="icon"/>{tr("data_title")}</h2>
-                <p class="text-sm">{match &active {
-                    Some(a) => tr_args("data_using_own", &[&a.files.join(", ")]),
-                    None => tr("data_using_builtin"),
-                }}</p>
-                {active.map(|a| view! { <p class="note">{counts(&a.catalog)}</p> })}
-                {own.then(|| view! { <button type="button" class="btn" on:click=reset>{tr("data_reset")}</button> })}
+                <h2 class="card-title"><Icon glyph=icons::HARD_DRIVE class="icon"/>{move || tr("data_title")}</h2>
+                <p class="text-sm">{
+                    let files = active.as_ref().map(|a| a.files.join(", "));
+                    move || files.as_ref().map_or_else(|| tr("data_using_builtin"), |f| tr_args("data_using_own", &[f]))
+                }</p>
+                {active.map(|a| view! { <p class="note">{move || counts(&a.catalog)}</p> })}
+                {own.then(|| view! { <button type="button" class="btn" on:click=reset>{move || tr("data_reset")}</button> })}
             </div>
 
             <div class="card space-y-4">
-                <p class="text-sm text-dim">{tr("data_help_game")}</p>
-                <p class="text-sm text-dim">{tr("data_help_mods")}</p>
-                <p class="note">{tr("data_help_private")}</p>
+                <p class="text-sm text-dim">{move || tr("data_help_game")}</p>
+                <p class="text-sm text-dim">{move || tr("data_help_mods")}</p>
+                <p class="note">{move || tr("data_help_private")}</p>
                 <div>
-                    <label class="label" for="data-files">{tr("data_pick_files")}</label>
+                    <label class="label" for="data-files">{move || tr("data_pick_files")}</label>
                     <input id="data-files" type="file" multiple accept=".assets,.xml,.txt" class="text-sm" on:change=pick/>
                 </div>
                 <div>
-                    <label class="label" for="data-folder">{tr("data_pick_folder")}</label>
+                    <label class="label" for="data-folder">{move || tr("data_pick_folder")}</label>
                     <input id="data-folder" type="file" multiple prop:webkitdirectory=true class="text-sm" on:change=pick/>
                 </div>
                 {move || (!picked.with(Vec::is_empty)).then(|| view! {
                     <div class="inset">
                         <p class="break-words">{picked.with(|files| files.iter().map(File::name).collect::<Vec<_>>().join(", "))}</p>
-                        <button type="button" class="btn btn-sm" on:click=move |_| picked.set(Vec::new())>{tr("data_clear")}</button>
+                        <button type="button" class="btn btn-sm" on:click=move |_| picked.set(Vec::new())>{move || tr("data_clear")}</button>
                     </div>
                 })}
                 <button type="button" class="btn btn-primary" on:click=load disabled=move || busy.get() || picked.with(Vec::is_empty)>
                     {move || tr(if busy.get() { "data_loading" } else { "data_load" })}
                 </button>
-                {move || (!error.with(String::is_empty)).then(|| view! {
-                    <div role="alert" class="text-sm text-bad font-medium">{error.get()}</div>
+                {move || error.get().map(|message| view! {
+                    <div role="alert" class="text-sm text-bad font-medium">{move || explain(message.clone())}</div>
                 })}
             </div>
         </div>

@@ -96,3 +96,116 @@ test("parts data rejects a useless file", async ({ page }) => {
   await page.getByRole("button", { name: "Load parts" }).click();
   await expect(page.getByRole("alert")).toContainText("No parts were found");
 });
+
+test("language switches without reload and is remembered", async ({ page }) => {
+  await page.goto("/calculator");
+  await pickSystem(page);
+  await page.evaluate(() => Object.assign(window, { marker: true }));
+  const language = page.locator("select#language");
+  await language.selectOption("fr");
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await expect(page.getByRole("heading", { name: "Calculateur 3DMark" })).toBeVisible();
+  await expect(page.getByPlaceholder("Choisir un CPU...")).not.toHaveValue("");
+  expect(await page.evaluate(() => "marker" in window)).toBe(true);
+  await language.selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  // Numbers with units keep their order in right-to-left text.
+  await expect(page.getByText(/^\d+ MHz$/).first()).toHaveCSS("direction", "ltr");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await expect(language).toHaveValue("ar");
+});
+
+test("a junk saved language falls back to the browser's", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("pcbs2_lang", "klingon"));
+  await page.goto("/calculator");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+});
+
+test.describe("German browser", () => {
+  test.use({ locale: "de-DE" });
+  test("starts in German", async ({ page }) => {
+    await page.goto("/calculator");
+    await expect(page.getByRole("heading", { name: "3DMark-Rechner" })).toBeVisible();
+  });
+});
+
+// English that must be gone from every page once another language is picked.
+const ENGLISH = /Budget\b|Select|Pick |Find |Upgrade|Manual|Calculator|calculator|Build |Reserve|Current|Options|Allow |Overclock|Motherboard|Storage|Score|score|Language|Level|Sandbox|Parts data|Load parts|Files/;
+
+/** All the words a reader or screen reader gets, minus part and program names. */
+const words = (page: Page) =>
+  page.evaluate(() => {
+    const attrs = [...document.querySelectorAll("[aria-label],[placeholder],[title]")].flatMap((e) =>
+      ["aria-label", "placeholder", "title"].map((a) => e.getAttribute(a) ?? ""),
+    );
+    const copy = document.body.cloneNode(true) as HTMLElement;
+    copy.querySelectorAll("option,script,style").forEach((o) => o.remove());
+    return [copy.textContent, ...attrs].join("\n");
+  });
+
+const TABS = ["/calculator", "/build-maker", "/upgrader", "/will-it-run", "/overclock", "/help", "/data"];
+
+for (const tab of TABS) {
+  test(`${tab} is fully translated after a switch`, async ({ page }) => {
+    await page.goto(tab);
+    await expect(page.locator("main h2").first()).toBeVisible();
+    await page.locator("select#language").selectOption("ru");
+    await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+    expect((await words(page)).split("\n").filter((line) => ENGLISH.test(line))).toEqual([]);
+  });
+}
+
+test("results and typed values survive a switch, messages included", async ({ page }) => {
+  await page.goto("/will-it-run");
+  await page.getByLabel("Budget").fill("100");
+  await page.getByLabel("Programs and games").selectOption({ label: "Colorful Chaos Royale" });
+  await page.getByRole("button", { name: "Find builds" }).click();
+  await expect(page.getByText(/^The cheapest build that runs it costs \$/)).toBeVisible();
+  await page.locator("select#language").selectOption("fr");
+  await expect(page.getByText(/^La config la moins chère/)).toBeVisible();
+  await expect(page.getByLabel("Budget")).toHaveValue("100");
+  await expect(page.getByLabel("Niveau pour Colorful Chaos Royale").locator("option:checked")).toHaveText("Recommandé");
+  await page.getByLabel("Budget").fill("5000");
+  await page.getByRole("button", { name: "Trouver des configs" }).click();
+  await expect(page.getByText("La moins chère qui le fait tourner")).toBeVisible();
+  await page.locator("select#language").selectOption("de");
+  await expect(page.getByText("Günstigster, der es schafft")).toBeVisible();
+
+  await page.goto("/data");
+  await page.getByLabel("Dateien", { exact: true }).setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("nothing here") });
+  await page.getByRole("button", { name: "Teile laden" }).click();
+  await expect(page.getByRole("alert")).toContainText("keine Teile");
+  await page.locator("select#language").selectOption("es");
+  await expect(page.getByRole("alert")).toContainText("No se encontraron piezas");
+});
+
+test("the longest wording fits a phone screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/build-maker");
+  await page.locator("select#language").selectOption("de");
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test("right-to-left layout mirrors without misplacing anything", async ({ page }) => {
+  await page.goto("/calculator");
+  await pickSystem(page);
+  const scoreTitle = page.getByRole("heading", { name: "Estimated 3DMark score" });
+  await expect(scoreTitle).toBeVisible();
+  // Where the score mark sits, from the left of its scale.
+  const mark = () => page.locator("[style*='left']").first().evaluate((e) => e.getBoundingClientRect().x - e.parentElement!.getBoundingClientRect().x);
+  const before = await mark();
+  await page.locator("select#language").selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  expect(Math.abs((await mark()) - before)).toBeLessThan(2);
+  // The tiers must not flip under the mark: the scale reads left to right in every language.
+  await expect(page.locator("[style*='left']").first().locator("..")).toHaveCSS("direction", "ltr");
+  await expect(page.locator(".numbered > .slot").first()).toHaveCSS("padding-right", "56px");
+  await expect(page.locator("header")).toHaveCSS("border-left-width", "1px");
+  await page.locator("main input[type=text]").first().click();
+  await expect(page.locator("[data-lenis-prevent] button").first()).toHaveCSS("text-align", "start");
+  await page.goto("/help");
+  await expect(page.locator("main ul").first()).toHaveCSS("padding-right", "20px");
+});

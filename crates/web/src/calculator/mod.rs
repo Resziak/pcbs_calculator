@@ -41,7 +41,7 @@ fn card_header(glyph: Glyph, title: &'static str, count: impl Fn() -> String + S
         <div class="flex items-center justify-between mb-4">
             <div class="card-title">
                 <Icon glyph=glyph class="icon"/>
-                <h2>{tr(title)}</h2>
+                <h2>{move || tr(title)}</h2>
             </div>
             <span class="note">{count}</span>
         </div>
@@ -50,7 +50,7 @@ fn card_header(glyph: Glyph, title: &'static str, count: impl Fn() -> String + S
 
 fn row(label: &'static str, value: impl Fn() -> String + Send + Sync + 'static) -> impl IntoView {
     view! {
-        <div class="flex justify-between"><span class="text-dim">{tr(label)}</span><span class="font-medium">{value}</span></div>
+        <div class="flex justify-between"><span class="text-dim">{move || tr(label)}</span><span class="font-medium" dir="auto">{value}</span></div>
     }
 }
 
@@ -280,7 +280,7 @@ fn Calculator(parts: Parts) -> impl IntoView {
     });
 
     view! {
-        <div class="page-head"><h2 class="page-title">{tr("tab_calculator")}</h2></div>
+        <div class="page-head"><h2 class="page-title">{move || tr("tab_calculator")}</h2></div>
         <div class="bench">
             <div>
                 <ClashNotice names=clash/>
@@ -342,7 +342,7 @@ fn bounded_input(
 }
 
 fn mhz_suffix() -> impl IntoView {
-    view! { <span class="absolute right-2 top-1/2 -translate-y-1/2 note pointer-events-none select-none">{tr("mhz")}</span> }
+    view! { <span class="absolute right-2 top-1/2 -translate-y-1/2 note pointer-events-none select-none">{move || tr("mhz")}</span> }
 }
 
 fn cpu_details(cpu: Cpu, state: RwSignal<CalculatorState>) -> impl IntoView {
@@ -360,23 +360,23 @@ fn cpu_details(cpu: Cpu, state: RwSignal<CalculatorState>) -> impl IntoView {
         view! {
             <div class="pt-2 border-t border-line space-y-2">
                 <div class="flex flex-wrap justify-between items-center gap-2">
-                    <span class="text-dim">{tr("cpu_frequency")}</span>
+                    <span class="text-dim">{move || tr("cpu_frequency")}</span>
                     <div class="flex items-center gap-1.5">
-                        <button type="button" on:click=move |_| step(-25.0) class=button aria-label=tr("cpu_oc_decrease")>"−25"</button>
+                        <button type="button" on:click=move |_| step(-25.0) class=button aria-label=move || tr("cpu_oc_decrease")>"−25"</button>
                         <div class="relative">
                             {bounded_input(base, max, "25", current, move |v| state.update(|s| s.cpu_freq = v),
                                 "field-sm w-24",
                                 "cpu_frequency")}
                             {mhz_suffix()}
                         </div>
-                        <button type="button" on:click=move |_| step(25.0) class=button aria-label=tr("cpu_oc_increase")>"+25"</button>
+                        <button type="button" on:click=move |_| step(25.0) class=button aria-label=move || tr("cpu_oc_increase")>"+25"</button>
                     </div>
                 </div>
                 <button type="button" on:click=move |_| state.update(|s| s.cpu_freq = 0.0)
                     class="btn btn-sm w-full text-xs" aria-pressed=move || (!state.with(|s| truthy(s.cpu_freq))).to_string()
-                >{tr("default")}</button>
+                >{move || tr("default")}</button>
                 <div class="flex justify-between note">
-                    <span>{move || format!("{} {}", num_str(base), tr("mhz"))}</span><span>{move || format!("{} {}", num_str(max), tr("mhz"))}</span>
+                    <span dir="auto">{move || format!("{} {}", num_str(base), tr("mhz"))}</span><span dir="auto">{move || format!("{} {}", num_str(max), tr("mhz"))}</span>
                 </div>
             </div>
         }
@@ -387,7 +387,7 @@ fn cpu_details(cpu: Cpu, state: RwSignal<CalculatorState>) -> impl IntoView {
             {row("cores", move || cores.clone())}
             {row("frequency", mhz(cpu.frequency.text()))}
             {overclock}
-            {cpu.can_overclock.truthy().then(|| view! { <div class="text-good font-medium text-xs">{tr("overclockable")}</div> })}
+            {cpu.can_overclock.truthy().then(|| view! { <div class="text-good font-medium text-xs">{move || tr("overclockable")}</div> })}
         </div>
     }
 }
@@ -424,14 +424,14 @@ fn gpu_details(gpu: Gpu, state: RwSignal<CalculatorState>) -> impl IntoView {
         };
         view! {
             <div class="flex justify-between items-center">
-                <span class="text-dim">{tr(label)}</span>
-                <span class="font-medium">{shown}</span>
+                <span class="text-dim">{move || tr(label)}</span>
+                <span class="font-medium" dir="auto">{shown}</span>
             </div>
             <Slider min=base_value max=max.opt() value=Signal::derive(move || or(state.with(get), fallback))
                 on_change=Callback::new(move |v| state.update(|s| set(s, v)))
                 class="w-full cursor-pointer"/>
             <div class="flex justify-between note">
-                <span>{mhz(base_text)}</span><span>{mhz(max_text)}</span>
+                <span dir="auto">{mhz(base_text)}</span><span dir="auto">{mhz(max_text)}</span>
             </div>
         }
     };
@@ -455,7 +455,7 @@ fn gpu_details(gpu: Gpu, state: RwSignal<CalculatorState>) -> impl IntoView {
                 <div class="flex items-center justify-between pt-2 border-t border-line">
                     <span class="flex items-center gap-2 text-dim">
                         <span class="badge bg-surface">"SLI"</span>
-                        {tr("gpu_qty")}
+                        {move || tr("gpu_qty")}
                     </span>
                     <div class="seg">
                         {quantity_button(1.0, "1x")}
@@ -491,7 +491,7 @@ fn ram_details(ram: Ram, selected_cpu: Memo<Option<Cpu>>, state: RwSignal<Calcul
         let set = move |v: Option<f64>| state.update(|s| s.effective_ram_freq = v);
         view! {
             <div class="flex flex-wrap justify-between items-center gap-2">
-                <span class="text-dim">{tr("frequency_bios")}</span>
+                <span class="text-dim">{move || tr("frequency_bios")}</span>
                 <div class="relative">
                     {bounded_input(default, max, "100", current, move |v| set(Some(v)),
                         "field-sm w-24",
@@ -500,8 +500,8 @@ fn ram_details(ram: Ram, selected_cpu: Memo<Option<Cpu>>, state: RwSignal<Calcul
                 </div>
             </div>
             <div class="seg">
-                <button type="button" on:click=move |_| set(None) class="seg-item" aria-pressed=move || (!custom() && current() == default).to_string()>{tr("default")}</button>
-                <button type="button" on:click=move |_| set(Some(xmp)) class="seg-item" aria-pressed=move || (custom() && current() == xmp).to_string()>{tr("xmp")}</button>
+                <button type="button" on:click=move |_| set(None) class="seg-item" aria-pressed=move || (!custom() && current() == default).to_string()>{move || tr("default")}</button>
+                <button type="button" on:click=move |_| set(Some(xmp)) class="seg-item" aria-pressed=move || (custom() && current() == xmp).to_string()>{move || tr("xmp")}</button>
             </div>
             {move || (custom() && current() != xmp).then(|| view! {
                 <div class="text-xs text-warn">
@@ -518,14 +518,14 @@ fn ram_details(ram: Ram, selected_cpu: Memo<Option<Cpu>>, state: RwSignal<Calcul
 
     view! {
         <div class="flex items-center gap-3 mb-3">
-            <span class="text-sm text-dim">{tr("qty")}</span>
+            <span class="text-sm text-dim">{move || tr("qty")}</span>
             <button type="button" on:click=move |_| state.update(|s| s.ram_quantity = js_max(1.0, or(s.ram_quantity, 1.0) - 1.0))
-                class=quantity_button aria-label=tr("decrease")>"−"</button>
+                class=quantity_button aria-label=move || tr("decrease")>"−"</button>
             <span class="w-6 text-center font-medium">{move || num_str(state.with(|s| or(s.ram_quantity, 1.0)))}</span>
             <button type="button" on:click=move |_| {
                 let limit = selected_cpu.with_untracked(|c| max_ram_quantity(c.as_ref()));
                 state.update(|s| s.ram_quantity = js_min(limit, or(s.ram_quantity, 1.0) + 1.0));
-            } class=quantity_button aria-label=tr("increase")>"+"</button>
+            } class=quantity_button aria-label=move || tr("increase")>"+"</button>
         </div>
         <div class="inset">
             {row("total", total)}

@@ -31,6 +31,11 @@ pub fn reload() {
     }
 }
 
+/// The browser's preferred language tag.
+pub fn language() -> Option<String> {
+    window()?.navigator().language()
+}
+
 pub fn matches(query: &str) -> bool {
     window().and_then(|w| w.match_media(query).ok().flatten()).is_some_and(|m| m.matches())
 }

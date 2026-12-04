@@ -13,7 +13,7 @@ fn card(glyph: Glyph, title: &'static str, body: impl IntoView + 'static) -> imp
         <div class="card space-y-2 text-sm">
             <div class="card-title mb-3">
                 <Icon glyph=glyph class="icon"/>
-                <h2>{tr(title)}</h2>
+                <h2>{move || tr(title)}</h2>
             </div>
             {body}
         </div>
@@ -23,15 +23,15 @@ fn card(glyph: Glyph, title: &'static str, body: impl IntoView + 'static) -> imp
 fn row(label: &'static str, value: impl Fn() -> String + Send + Sync + 'static) -> impl IntoView {
     view! {
         <div class="flex justify-between gap-2">
-            <span class="text-dim">{tr(label)}</span>
-            <span class="font-medium">{value}</span>
+            <span class="text-dim">{move || tr(label)}</span>
+            <span class="font-medium" dir="auto">{value}</span>
         </div>
     }
 }
 
 fn note(key: &'static str, warn: bool) -> impl IntoView {
     let colour = if warn { "text-warn" } else { "text-muted" };
-    view! { <div class=format!("text-xs {colour}")>{tr(key)}</div> }
+    view! { <div class=format!("text-xs {colour}")>{move || tr(key)}</div> }
 }
 
 fn mhz(value: f64) -> String {
@@ -121,28 +121,28 @@ pub fn power_card(watts: f64, psu_watts: f64, low: bool) -> impl IntoView {
 
 /// Stock beside the suggested settings.
 pub fn score_card(stock: (Score, Option<Cinebench>), tuned: (Score, Option<Cinebench>)) -> impl IntoView {
-    let line = |label: &'static str, before: f64, after: f64| {
+    let line = |label: &'static str, key: &'static str, before: f64, after: f64| {
         view! {
             <div class="flex justify-between gap-2">
-                <span class="text-dim">{label}</span>
-                <span class="font-medium">{format!("{} → {}", format_number(before), format_number(after))}</span>
+                <span class="text-dim">{move || if key.is_empty() { label.to_string() } else { format!("{label} · {}", tr(key)) }}</span>
+                <span class="font-medium" dir="auto">{format!("{} → {}", format_number(before), format_number(after))}</span>
             </div>
         }
     };
     let cinebench = stock.1.zip(tuned.1).map(|(a, b)| {
         view! {
-            {line("Cinebench multi", a.multi, b.multi)}
-            {line("Cinebench single", a.single, b.single)}
+            {line("Cinebench", "cb_multi", a.multi, b.multi)}
+            {line("Cinebench", "cb_single", a.single, b.single)}
         }
     });
     card(
         icons::TRENDING_UP,
         "oc_scores",
         view! {
-            <div class="text-xs text-muted">{tr("oc_scores_note")}</div>
-            {line("Time Spy", stock.0.total, tuned.0.total)}
-            {line("Time Spy CPU", stock.0.cpu, tuned.0.cpu)}
-            {line("Time Spy GPU", stock.0.gpu, tuned.0.gpu)}
+            <div class="text-xs text-muted">{move || tr("oc_scores_note")}</div>
+            {line("Time Spy", "", stock.0.total, tuned.0.total)}
+            {line("Time Spy CPU", "", stock.0.cpu, tuned.0.cpu)}
+            {line("Time Spy GPU", "", stock.0.gpu, tuned.0.gpu)}
             {cinebench}
         },
     )

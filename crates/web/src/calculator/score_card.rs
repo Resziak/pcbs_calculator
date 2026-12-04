@@ -1,4 +1,4 @@
-use crate::text::{tr, tr_args};
+use crate::text::{rank_name, tr, tr_args};
 use leptos::prelude::*;
 use pcbs_core::format::format_number;
 use pcbs_core::scoring::TIERS;
@@ -19,14 +19,14 @@ fn tier_scale(score: Option<(f64, Rank)>) -> impl IntoView {
                 <div style=format!("width: {width}%")>
                     <div class=format!("h-1.5 border-r-2 border-surface {}", if current { "bg-accent" } else { "bg-raised" })></div>
                     <div class=format!("mt-2 truncate text-xs {}", if current { "font-medium text-accent-ink" } else { "text-muted" })>
-                        {rank.name()}
+                        {move || rank_name(rank.name())}
                     </div>
                 </div>
             }
         })
         .collect_view();
     view! {
-        <div class="relative">
+        <div class="relative" dir="ltr">
             <div class="flex">{tiers}</div>
             {score.map(|(total, _)| view! {
                 <div class="absolute -top-1 h-3.5 w-0.5 -translate-x-1/2 rounded-full bg-text"
@@ -39,7 +39,7 @@ fn tier_scale(score: Option<(f64, Rank)>) -> impl IntoView {
 fn part_score(label: &'static str, value: f64) -> impl IntoView {
     view! {
         <div>
-            <div class="text-sm text-muted">{tr(label)}</div>
+            <div class="text-sm text-muted">{move || tr(label)}</div>
             <div class="font-mono text-2xl">{format_number(value)}</div>
         </div>
     }
@@ -85,9 +85,9 @@ pub fn ScoreCard(
         <div class="card overflow-hidden !p-0">
             <div class="p-5">
                 <div class="flex items-center justify-between gap-4 mb-4">
-                    <h2 class="card-title">{tr("score_title")}</h2>
+                    <h2 class="card-title">{move || tr("score_title")}</h2>
                     {move || of(mode.get()).map(|_| view! {
-                        <button type="button" on:click=move |_| on_reset.run(()) class="btn btn-sm">{tr("reset")}</button>
+                        <button type="button" on:click=move |_| on_reset.run(()) class="btn btn-sm">{move || tr("reset")}</button>
                     })}
                 </div>
                 {move || match of(mode.get()) {
@@ -95,7 +95,7 @@ pub fn ScoreCard(
                         <div class="space-y-5">
                             <div>
                                 <div class="font-mono text-6xl font-medium tracking-tight leading-none">{format_number(s.total)}</div>
-                                <div class="mt-2 text-sm text-dim">{move || tr_args("rank_performance", &[s.rank.name()])}</div>
+                                <div class="mt-2 text-sm text-dim">{move || tr_args("rank_performance", &[&rank_name(s.rank.name())])}</div>
                             </div>
                             <div class="flex gap-8">
                                 {move || (!gpu_only.get()).then(|| part_score("cpu_score", s.cpu))}
@@ -107,7 +107,7 @@ pub fn ScoreCard(
                     None => view! {
                         <div class="space-y-5">
                             <div class="font-mono text-6xl leading-none text-muted" aria-hidden="true">"—"</div>
-                            <p class="text-sm text-muted">{tr("no_selection_desc")}</p>
+                            <p class="text-sm text-muted">{move || tr("no_selection_desc")}</p>
                             {tier_scale(None)}
                         </div>
                     }.into_any(),
