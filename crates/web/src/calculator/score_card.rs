@@ -26,7 +26,7 @@ fn tier_scale(score: Option<(f64, Rank)>) -> impl IntoView {
         })
         .collect_view();
     view! {
-        <div class="relative">
+        <div class="relative" dir="ltr">
             <div class="flex">{tiers}</div>
             {score.map(|(total, _)| view! {
                 <div class="absolute -top-1 h-3.5 w-0.5 -translate-x-1/2 rounded-full bg-text"

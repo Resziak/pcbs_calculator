@@ -181,3 +181,24 @@ test("the longest wording fits a phone screen", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test("right-to-left layout mirrors without misplacing anything", async ({ page }) => {
+  await page.goto("/calculator");
+  await pickSystem(page);
+  const scoreTitle = page.getByRole("heading", { name: "Estimated 3DMark score" });
+  await expect(scoreTitle).toBeVisible();
+  // Where the score mark sits, from the left of its scale.
+  const mark = () => page.locator("[style*='left']").first().evaluate((e) => e.getBoundingClientRect().x - e.parentElement!.getBoundingClientRect().x);
+  const before = await mark();
+  await page.locator("select#language").selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  expect(Math.abs((await mark()) - before)).toBeLessThan(2);
+  // The tiers must not flip under the mark: the scale reads left to right in every language.
+  await expect(page.locator("[style*='left']").first().locator("..")).toHaveCSS("direction", "ltr");
+  await expect(page.locator(".numbered > .slot").first()).toHaveCSS("padding-right", "56px");
+  await expect(page.locator("header")).toHaveCSS("border-left-width", "1px");
+  await page.locator("main input[type=text]").first().click();
+  await expect(page.locator("[data-lenis-prevent] button").first()).toHaveCSS("text-align", "start");
+  await page.goto("/help");
+  await expect(page.locator("main ul").first()).toHaveCSS("padding-right", "20px");
+});

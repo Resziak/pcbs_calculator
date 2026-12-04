@@ -23,7 +23,7 @@ pub fn HelpRoute() -> impl IntoView {
                 {SECTIONS.map(|(title, steps)| view! {
                     <section class="slot">
                         <h3 class="mb-2 font-medium">{move || tr(title)}</h3>
-                        <ul class="list-disc space-y-1 pl-5 text-sm text-dim">
+                        <ul class="list-disc space-y-1 ps-5 text-sm text-dim">
                             {steps.iter().map(|&step| view! { <li>{move || tr(step)}</li> }).collect_view()}
                         </ul>
                     </section>

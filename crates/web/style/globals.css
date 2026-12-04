@@ -86,8 +86,8 @@
   .slots { @apply rounded-xl border border-line bg-surface; counter-reset: slot; }
   .slot { @apply relative border-t border-line p-4; }
   .slot:first-child { @apply border-t-0; }
-  .numbered > .slot { @apply pl-14; counter-increment: slot; }
-  .numbered > .slot::before { content: counter(slot, decimal-leading-zero); @apply absolute left-4 top-4 font-mono text-sm text-muted; }
+  .numbered > .slot { @apply ps-14; counter-increment: slot; }
+  .numbered > .slot::before { content: counter(slot, decimal-leading-zero); @apply absolute start-4 top-4 font-mono text-sm text-muted; }
   .numbered > .slot:has(input[type="text"]:not(:placeholder-shown))::before { @apply font-medium text-accent-ink; }
   .card-title { @apply flex items-center gap-2 text-base font-medium; }
   .label { @apply flex items-center gap-2 text-sm text-dim mb-2; }

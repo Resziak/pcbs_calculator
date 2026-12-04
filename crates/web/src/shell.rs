@@ -131,7 +131,7 @@ pub fn AppShell(on_open_settings: Callback<()>, children: Children) -> impl Into
 
     view! {
         <div class="min-h-screen lg:flex">
-            <header class="flex flex-wrap items-center gap-3 border-b border-line bg-surface p-4 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:items-stretch lg:overflow-y-auto lg:border-b-0 lg:border-r">
+            <header class="flex flex-wrap items-center gap-3 border-b border-line bg-surface p-4 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:items-stretch lg:overflow-y-auto lg:border-b-0 lg:border-e">
                 <h1 class="flex items-center gap-2 text-base font-medium lg:px-2 lg:pb-3">
                     <img src="/icon.svg" alt="" class="h-7 w-7"/>
                     <span class="hidden sm:inline">"PCBS2 " {move || tr("calculator")}</span>
