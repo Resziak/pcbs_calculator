@@ -1,5 +1,6 @@
 //! What the calculator page has selected, and how it is kept in the address.
-use crate::js::{num_str, parse_number, truthy};
+use crate::compat::MAX_STICKS;
+use crate::js::{js_min, num_str, parse_number, truthy};
 use crate::types::{Catalog, TestMode};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -61,7 +62,7 @@ pub fn from_query(query: &[(String, String)], catalog: &Catalog) -> CalculatorSt
         s.gpu_mem_freq = parse_number(v);
     }
     if let Some(v) = get("ramQty") {
-        s.ram_quantity = parse_number(v);
+        s.ram_quantity = js_min(parse_number(v), MAX_STICKS);
     }
     if let Some(v) = get("ramFreq") {
         s.effective_ram_freq = Some(parse_number(v));

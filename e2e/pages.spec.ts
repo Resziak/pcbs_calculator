@@ -25,6 +25,13 @@ async function pickFirst(page: Page, placeholder: string, nth = 0) {
   await expect(input).not.toHaveValue("");
 }
 
+/** Presses the stick counter's + past the limit. */
+async function expectEightSticks(page: Page) {
+  const more = page.getByRole("button", { name: "Increase", exact: true });
+  for (let i = 0; i < 9; i++) await more.click();
+  await expect(more.locator("xpath=preceding-sibling::span[1]")).toHaveText("8");
+}
+
 async function pickSystem(page: Page) {
   await pickFirst(page, "Select CPU...");
   await pickFirst(page, "Select GPU...");
@@ -35,6 +42,7 @@ test("calculator shows a score", async ({ page }) => {
   await page.goto("/calculator");
   await pickSystem(page);
   await expect(page.getByText("CPU score", { exact: true }).locator("xpath=following-sibling::div")).toHaveText(/^[\d,.]+$/);
+  await expectEightSticks(page);
 });
 
 test("build maker finds builds", async ({ page }) => {
@@ -71,6 +79,7 @@ test("upgrader rates the current system", async ({ page }) => {
   await page.goto("/upgrader");
   await pickSystem(page);
   await expect(page.getByText("Current score:").locator("xpath=following-sibling::span[1]")).toHaveText(/^[\d,.]+$/);
+  await expectEightSticks(page);
 });
 
 test("overclock gives settings once every part is picked", async ({ page }) => {
@@ -82,6 +91,7 @@ test("overclock gives settings once every part is picked", async ({ page }) => {
   for (let i = 0; i < 8; i++) await pickFirst(page, "Select...", i);
   await expect(waiting).toBeHidden();
   await expect(page.getByText(/^Estimated draw: \d+ W of \d+ W$/)).toBeVisible();
+  await expectEightSticks(page);
 });
 
 test("the menu opens the manual", async ({ page }) => {
@@ -220,4 +230,46 @@ test("right-to-left layout mirrors without misplacing anything", async ({ page }
   await expect(page.locator("[data-lenis-prevent] button").first()).toHaveCSS("text-align", "start");
   await page.goto("/help");
   await expect(page.locator("main ul").first()).toHaveCSS("padding-right", "20px");
+});
+
+test("reset puts the open tab back to its start", async ({ page }) => {
+  const reset = page.locator("header").getByRole("button", { name: "Reset", exact: true });
+
+  await page.goto("/calculator");
+  await pickSystem(page);
+  await reset.click();
+  await expect(page.getByPlaceholder("Select CPU...", { exact: true })).toHaveValue("");
+  await expect(page).toHaveURL(/\/calculator$/);
+
+  await page.goto("/upgrader");
+  await page.getByLabel("Budget", { exact: true }).fill("900");
+  await pickSystem(page);
+  await reset.click();
+  await expect(page.getByLabel("Budget", { exact: true })).toHaveValue("0");
+  await expect(page.getByPlaceholder("Select GPU...", { exact: true })).toHaveValue("");
+
+  await page.goto("/build-maker");
+  await page.getByLabel("Budget").fill("3000");
+  await page.getByRole("button", { name: "Find best build" }).click();
+  await expect(page.getByText("Best match")).toBeVisible();
+  await reset.click();
+  await expect(page.getByLabel("Budget")).toHaveValue("0");
+  await expect(page.getByText("Best match")).toBeHidden();
+
+  await page.goto("/will-it-run");
+  await page.getByLabel("Programs and games").selectOption({ label: "Colorful Chaos Royale" });
+  await reset.click();
+  await expect(page.getByLabel("Level for Colorful Chaos Royale")).toHaveCount(0);
+
+  await page.goto("/overclock");
+  const pickers = page.getByPlaceholder("Select...", { exact: true });
+  await pickFirst(page, "Select...");
+  await page.evaluate(() => localStorage.setItem("other", "kept"));
+  await reset.click();
+  await expect(pickers.first()).toHaveValue("");
+  await page.reload();
+  await expect(pickers.first()).toHaveValue("");
+
+  await page.goto("/help");
+  await expect(reset).toHaveCount(0);
 });

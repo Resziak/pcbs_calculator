@@ -16,6 +16,29 @@ fn mode_name(mode: Mode) -> &'static str {
     }
 }
 
+fn cpu_tune_key(parts: &Chosen, mode: Mode) -> String {
+    format!(
+        "pcbs2_oc_tune_cpu_{}_{}_{}_{}_{}",
+        mode_name(mode),
+        parts.motherboard.id,
+        parts.cpu.id,
+        parts.cooler.id,
+        parts.case.id
+    )
+}
+
+fn gpu_tune_key(parts: &Chosen, mode: Mode) -> String {
+    format!("pcbs2_oc_tune_gpu_{}_{}_{}", mode_name(mode), parts.gpu.id, parts.case.id)
+}
+
+/// Drops the saved tuning of these parts, in both modes.
+pub fn forget(parts: &Chosen) {
+    for mode in [Mode::FreeBuild, Mode::Career] {
+        browser::remove(&cpu_tune_key(parts, mode));
+        browser::remove(&gpu_tune_key(parts, mode));
+    }
+}
+
 /// A tuning state kept under `key`.
 fn saved(key: String, mode: Mode) -> (RwSignal<Tune>, StoredValue<String>) {
     let tune = RwSignal::new(Tune::load(browser::load(&key).as_deref(), mode));
@@ -77,15 +100,8 @@ fn controls(
 }
 
 pub fn view(parts: Chosen, mode: Mode, sticks: f64, preset: Preset, seen: [RwSignal<String>; 2]) -> AnyView {
-    let name = mode_name(mode);
-    let (cpu_tune, cpu_key) = saved(
-        format!(
-            "pcbs2_oc_tune_cpu_{name}_{}_{}_{}_{}",
-            parts.motherboard.id, parts.cpu.id, parts.cooler.id, parts.case.id
-        ),
-        mode,
-    );
-    let (gpu_tune, gpu_key) = saved(format!("pcbs2_oc_tune_gpu_{name}_{}_{}", parts.gpu.id, parts.case.id), mode);
+    let (cpu_tune, cpu_key) = saved(cpu_tune_key(&parts, mode), mode);
+    let (gpu_tune, gpu_key) = saved(gpu_tune_key(&parts, mode), mode);
 
     let cpu_spec = rig_cpu(&parts.rig(mode, sticks));
     let gpu_spec = GpuSpec::from_part(&parts.gpu);

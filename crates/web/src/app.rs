@@ -19,6 +19,21 @@ use pcbs_core::settings::parse_level;
 pub struct Level(pub Signal<Option<LevelSettings>>);
 
 // The name predates the removal of the first game; kept so saved settings survive.
+/// Fired by the side menu's reset button.
+#[derive(Clone, Copy)]
+pub struct Reset(pub Trigger);
+
+/// Runs `clear` on every press of the reset button, as long as the page is open.
+pub fn on_reset(clear: impl Fn() + 'static) {
+    let reset = expect_context::<Reset>().0;
+    Effect::new(move |previous: Option<()>| {
+        reset.track();
+        if previous.is_some() {
+            untrack(&clear);
+        }
+    });
+}
+
 const LEVEL_KEY: &str = "pcbs2_level_pcbs2";
 
 #[component]
@@ -31,6 +46,7 @@ pub fn App() -> impl IntoView {
     let level = RwSignal::new(saved);
     let show = RwSignal::new(saved.is_none());
     provide_context(Level(level.into()));
+    provide_context(Reset(Trigger::new()));
 
     let on_save = Callback::new(move |(lvl, percent, is_sandbox): (f64, f64, bool)| {
         let settings = LevelSettings {

@@ -1,6 +1,6 @@
 //! The Will It Run page: complete computers for the software a customer wants.
 use crate::api::{use_parts, Parts};
-use crate::app::Level;
+use crate::app::{on_reset, Level};
 use crate::build_card::{BuildCard, Shown};
 use crate::build_maker::{flash, socket_and_brand, strings, CASE_SIZES};
 use crate::icons::{self, Icon};
@@ -67,6 +67,19 @@ impl Form {
         }
     }
 
+    fn clear(self) {
+        for number in [self.budget, self.cpu_score, self.gpu_score, self.vram, self.ram, self.storage] {
+            number.set(0.0);
+        }
+        self.chosen.set(Vec::new());
+        for text in [self.socket, self.cpu_brand, self.gpu_brand, self.mobo_size, self.storage_type] {
+            text.set(String::new());
+        }
+        for flag in [self.cpu_oc, self.gpu_oc, self.sli, self.water_loop] {
+            flag.set(false);
+        }
+    }
+
     /// The typed needs and every picked program together.
     fn needs(self) -> Needs {
         let typed = Needs {
@@ -127,6 +140,7 @@ fn WillItRun(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     let answer = RwSignal::new_local(None::<Answer>);
     let searching = RwSignal::new(false);
     let error = RwSignal::new(None);
+    on_reset(move || f.clear());
 
     let socket_options = Memo::new(move |_| parts.with(|p| p.as_ref().map_or_else(Vec::new, |p| sockets(&p.catalog))));
     let storage_types = Memo::new(move |_| {

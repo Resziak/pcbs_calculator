@@ -1,5 +1,5 @@
 //! The side menu around every page (a top bar on narrow screens).
-use crate::app::Level;
+use crate::app::{Level, Reset};
 use crate::browser;
 use crate::custom;
 use crate::icons::{self, Glyph, Icon};
@@ -60,8 +60,17 @@ fn ActionButtons(on_open_settings: Callback<()>, dark: RwSignal<bool>) -> impl I
     };
     let location = use_location();
     let own = custom::active().is_some();
+    let reset = expect_context::<Reset>().0;
+    // Help and data have nothing to reset.
+    let has_entries = Memo::new(move |_| location.path.with(|p| !matches!(active_tab(p), "" | "/help")));
     view! {
         <div class="ml-auto flex flex-wrap justify-end items-center gap-2 lg:order-last lg:ml-0 lg:mt-auto lg:flex-wrap">
+            {move || has_entries.get().then(|| view! {
+                <button type="button" on:click=move |_| reset.notify() class="btn lg:w-full lg:justify-start">
+                    <Icon glyph=icons::ROTATE_CCW class="h-4 w-4"/>
+                    {move || tr("reset")}
+                </button>
+            })}
             {move || level.get().map(|l| view! {
                 <button type="button" on:click=move |_| on_open_settings.run(()) class="btn lg:w-full lg:justify-start" title=move || tr("change_level")>
                     <Icon glyph=icons::SETTINGS class="h-4 w-4"/>
