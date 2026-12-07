@@ -9,7 +9,7 @@ use crate::icons::{self, Glyph, Icon};
 use crate::text::tr;
 use crate::ui::{ClashNotice, SearchableSelect};
 use leptos::prelude::*;
-use pcbs_core::compat::{clash_names, offered, Part, Picks};
+use pcbs_core::compat::{clash_names, offered, Part, Picks, MAX_STICKS};
 use pcbs_core::js::{num_str, Js};
 use pcbs_core::overclock::preset::{preset, scores, Rig};
 use pcbs_core::overclock::rules::Mode;
@@ -49,7 +49,7 @@ impl Selection {
         let saved: Value = browser::load(SAVED).and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
         Selection {
             ids: PICKERS.map(|(name, ..)| RwSignal::new(saved[name].as_str().map(String::from))),
-            sticks: RwSignal::new(saved["sticks"].as_f64().filter(|n| (1.0..=8.0).contains(n)).unwrap_or(2.0)),
+            sticks: RwSignal::new(saved["sticks"].as_f64().filter(|n| (1.0..=MAX_STICKS).contains(n)).unwrap_or(2.0)),
             mode: RwSignal::new(if saved["career"] == true { Mode::Career } else { Mode::FreeBuild }),
             detailed: RwSignal::new(saved["detailed"] == true),
         }
@@ -222,14 +222,7 @@ fn Overclock(parts: Parts) -> impl IntoView {
     let selection = Selection::load();
     Effect::new(move |_| selection.save());
 
-    let channels = Memo::new(move |_| {
-        let id = selection.ids[1].get();
-        catalog
-            .with_value(|c| c.cpus.iter().find(|p| Some(&p.id) == id.as_ref()).and_then(|p| p.max_memory_channels.opt()))
-            .unwrap_or(2.0)
-            .max(1.0)
-    });
-    let sticks = Memo::new(move |_| selection.sticks.get().min(channels.get()));
+    let sticks = selection.sticks;
     // Only the career is limited by level.
     let limit = Memo::new(move |_| if selection.mode.get() == Mode::Career { level.get() } else { None });
     let ids = move || -> [Option<String>; 8] { std::array::from_fn(|i| selection.ids[i].get()) };
@@ -282,7 +275,7 @@ fn Overclock(parts: Parts) -> impl IntoView {
                     <span class="text-sm text-dim">{move || tr("oc_sticks")}</span>
                     <button type="button" class=step aria-label=move || tr("decrease") on:click=move |_| selection.sticks.set((sticks.get() - 1.0).max(1.0))>"−"</button>
                     <span class="w-6 text-center font-medium">{move || num_str(sticks.get())}</span>
-                    <button type="button" class=step aria-label=move || tr("increase") on:click=move |_| selection.sticks.set((sticks.get() + 1.0).min(channels.get()))>"+"</button>
+                    <button type="button" class=step aria-label=move || tr("increase") on:click=move |_| selection.sticks.set((sticks.get() + 1.0).min(MAX_STICKS))>"+"</button>
                 </div>
             })}
         </div>

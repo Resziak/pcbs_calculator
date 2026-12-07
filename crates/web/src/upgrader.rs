@@ -10,7 +10,7 @@ use gloo_timers::future::TimeoutFuture;
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 use pcbs_core::cinebench::Target;
-use pcbs_core::compat::{clash_names, offered, Part, Picks};
+use pcbs_core::compat::{clash_names, offered, Part, Picks, MAX_STICKS};
 use pcbs_core::format::format_number;
 use pcbs_core::js::{js_max, js_min, num_str, parse_number, Js};
 use pcbs_core::rules::{available, supports_sli};
@@ -36,10 +36,6 @@ fn strategy_key(strategy: Strategy) -> &'static str {
         Strategy::GpuRam => "bu_gpu_ram_upgrade",
         Strategy::All => "bu_all_upgrade",
     }
-}
-
-fn max_ram_quantity(cpu: Option<&Cpu>) -> f64 {
-    cpu.map_or(2.0, |c| c.max_memory_channels.opt().unwrap_or(2.0)) * 2.0
 }
 
 /// The chosen part of the current game's list.
@@ -289,9 +285,7 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     });
 
     let pick_cpu = Callback::new(move |id: String| {
-        let limit = parts.with_untracked(|p| max_ram_quantity(p.as_ref().and_then(|p| p.catalog.cpus.iter().find(|c| c.id == id))));
         cpu.set(Some(id));
-        quantity.update(|q| *q = js_min(*q, limit));
     });
     let pick_gpu = Callback::new(move |id: String| {
         let single = parts.with_untracked(|p| {
@@ -558,7 +552,7 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     }
 }
 
-/// Quantity and BIOS speed of the current RAM; rebuilt when the CPU changes its limits.
+/// Quantity and BIOS speed of the current RAM; rebuilt when the CPU changes its default speed.
 fn ram_settings(
     ram: Ram,
     current_cpu: Memo<Option<Cpu>>,
@@ -603,10 +597,7 @@ fn ram_settings(
                 <span class="text-xs text-muted">{move || tr("qty")}</span>
                 <button type="button" on:click=move |_| quantity.update(|q| *q = js_max(1.0, *q - 1.0)) class=step aria-label=move || tr("decrease")>"−"</button>
                 <span class="w-5 text-center font-medium text-sm">{move || num_str(quantity.get())}</span>
-                <button type="button" on:click=move |_| {
-                    let limit = current_cpu.with_untracked(|c| max_ram_quantity(c.as_ref()));
-                    quantity.update(|q| *q = js_min(limit, *q + 1.0));
-                } class=step aria-label=move || tr("increase")>"+"</button>
+                <button type="button" on:click=move |_| quantity.update(|q| *q = js_min(MAX_STICKS, *q + 1.0)) class=step aria-label=move || tr("increase")>"+"</button>
             </div>
             {bios}
         </div>
