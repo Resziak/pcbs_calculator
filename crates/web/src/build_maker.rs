@@ -148,7 +148,15 @@ impl Form {
         for text in [self.socket, self.cpu_brand, self.gpu_brand, self.mobo_size, self.storage_type] {
             text.set(String::new());
         }
-        for flag in [self.sli, self.cpu_oc, self.gpu_oc] {
+        for flag in [
+            self.sli,
+            self.cpu_oc,
+            self.gpu_oc,
+            self.water_cpu,
+            self.water_gpu,
+            self.water_ram,
+            self.water_mobo,
+        ] {
             flag.set(false);
         }
     }
