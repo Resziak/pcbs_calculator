@@ -104,6 +104,10 @@ struct Form {
     mobo_size: RwSignal<String>,
     storage_type: RwSignal<String>,
     kind: RwSignal<Target>,
+    water_cpu: RwSignal<bool>,
+    water_gpu: RwSignal<bool>,
+    water_ram: RwSignal<bool>,
+    water_mobo: RwSignal<bool>,
 }
 
 impl Form {
@@ -128,6 +132,10 @@ impl Form {
             mobo_size: text(),
             storage_type: text(),
             kind: RwSignal::new(Target::default()),
+            water_cpu: flag(),
+            water_gpu: flag(),
+            water_ram: flag(),
+            water_mobo: flag(),
         }
     }
 
@@ -165,6 +173,10 @@ impl Form {
             "levelPercent": level.map_or(0.0, |l| l.percent),
             "levelSandbox": level.is_some_and(|l| l.is_sandbox),
             "target": self.kind.get_untracked().as_str(),
+            "waterCpu": self.water_cpu.get_untracked(),
+            "waterGpu": self.water_gpu.get_untracked(),
+            "waterRam": self.water_ram.get_untracked(),
+            "waterMobo": self.water_mobo.get_untracked(),
         })
     }
 }
@@ -294,7 +306,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
         for text in [f.socket, f.cpu_brand, f.gpu_brand, f.mobo_size, f.storage_type] {
             text.track();
         }
-        for flag in [f.full, f.sli, f.cpu_oc, f.gpu_oc] {
+        for flag in [f.full, f.sli, f.cpu_oc, f.gpu_oc, f.water_cpu, f.water_gpu, f.water_ram, f.water_mobo] {
             flag.track();
         }
         f.kind.track();
@@ -370,6 +382,13 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                         {move || (!for_cinebench.get()).then(|| view! { <ToggleSwitch label="sli_crossfire" checked=f.sli/> })}
                         <ToggleSwitch label="bm_cpu_oc" checked=f.cpu_oc/>
                         {move || (!for_cinebench.get()).then(|| view! { <ToggleSwitch label="bm_gpu_oc" checked=f.gpu_oc/> })}
+                        {move || full.get().then(|| view! {
+                            <ToggleSwitch label="bm_water_cpu" checked=f.water_cpu/>
+                            <ToggleSwitch label="bm_water_gpu" checked=f.water_gpu/>
+                            <ToggleSwitch label="bm_water_ram" checked=f.water_ram/>
+                            <ToggleSwitch label="bm_water_mobo" checked=f.water_mobo/>
+                            <p class="note">{move || tr("bm_water_note")}</p>
+                        })}
                     </div>
                 </div>
             </div>

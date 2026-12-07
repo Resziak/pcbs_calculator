@@ -4,7 +4,8 @@ use pcbs_core::compat::{clashes, Part, Picks};
 use pcbs_core::rules::LevelSettings;
 use pcbs_core::scoring::{estimate_cpu_score, estimate_gpu_score};
 use pcbs_core::types::{Catalog, TestMode};
-use pcbs_core::will_it_run::{loop_parts, programs, search, Found, Needs, Outcome, Request, Tier};
+use pcbs_core::water::loop_parts;
+use pcbs_core::will_it_run::{programs, search, Found, Needs, Outcome, Request, Tier};
 
 fn needs(cpu_score: f64, gpu_score: f64, vram_gb: f64, ram_gb: f64, storage_gb: f64) -> Needs {
     Needs {
@@ -58,7 +59,7 @@ fn check(c: &Catalog, r: &Request, f: &Found) {
     .with(Part::Case(case));
     if !r.water_loop {
         picks = picks.with(Part::Cooler(by_id(&c.coolers, &b.cooler.id, |p| &p.id)));
-        assert!(!gpu.needs_loop() && f.loop_parts.is_empty());
+        assert!(!gpu.needs_loop() && f.build.loop_parts.is_empty());
     }
     assert!(clashes(&picks).is_empty(), "{:?} {b:?}", clashes(&picks));
 
@@ -78,7 +79,7 @@ fn check(c: &Catalog, r: &Request, f: &Found) {
         + b.psu.price.num()
         + b.case.price.num()
         + b.storage.price.num()
-        + f.loop_parts.iter().map(|p| p.price.num()).sum::<f64>();
+        + f.build.loop_parts.iter().map(|p| p.price.num()).sum::<f64>();
     assert_eq!(parts, b.total_price, "{b:?}");
     assert!(b.total_price <= r.budget, "{b:?}");
 }
@@ -227,8 +228,8 @@ fn a_water_loop_is_priced_and_its_radiator_fits() {
         check(&c, &r, &f);
         let all = loop_parts();
         assert!(all.cpu_blocks.iter().any(|p| p.id == f.build.cooler.id));
-        let [radiator, pump, coolant] = &f.loop_parts[..] else {
-            panic!("{:?}", f.loop_parts)
+        let [radiator, pump, coolant] = &f.build.loop_parts[..] else {
+            panic!("{:?}", f.build.loop_parts)
         };
         assert!(all.pumps.iter().any(|p| p.id == pump.id) && all.coolants.iter().any(|p| p.id == coolant.id));
         let size = all.radiators.iter().find(|p| p.id == radiator.id).unwrap().size.num() as u32;

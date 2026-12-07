@@ -7,6 +7,7 @@ use crate::overclock::preset::processor_watts;
 use crate::rules::{available, supports_sli, LevelSettings};
 use crate::scoring::{combine, estimate_cpu_score, estimate_gpu_score};
 use crate::types::*;
+use crate::water::{self, loop_parts};
 use indexmap::IndexMap;
 use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
@@ -49,21 +50,6 @@ pub fn programs() -> &'static [Program] {
     PROGRAMS.get_or_init(|| serde_json::from_str(include_str!("software.json")).expect("software.json"))
 }
 
-/// Custom loop parts from the game; the records reuse the cooler's fields.
-#[derive(Debug, Deserialize)]
-pub struct LoopParts {
-    pub cpu_blocks: Vec<Cooler>,
-    /// `size` is the whole length in mm.
-    pub radiators: Vec<Cooler>,
-    pub pumps: Vec<Cooler>,
-    pub coolants: Vec<Cooler>,
-}
-
-pub fn loop_parts() -> &'static LoopParts {
-    static PARTS: OnceLock<LoopParts> = OnceLock::new();
-    PARTS.get_or_init(|| serde_json::from_str(include_str!("loop.json")).expect("loop.json"))
-}
-
 #[derive(Debug, Clone, Default)]
 pub struct Request {
     pub budget: f64,
@@ -92,8 +78,6 @@ pub enum Tier {
 pub struct Found {
     pub tier: Tier,
     pub build: Build,
-    /// Radiator, pump and coolant; the CPU block is the build's cooler.
-    pub loop_parts: Vec<PartSummary>,
 }
 
 #[derive(Debug, Clone)]
@@ -236,18 +220,7 @@ impl<'a> Search<'a> {
         if r.water_loop {
             let cheapest = |list: &'static [Cooler]| by_price(shop!(list).collect(), |c: &Cooler| &c.price).first().copied();
             pump = Some((cheapest(&loops.pumps)?, cheapest(&loops.coolants)?));
-            let sorted = by_price(shop!(loops.radiators).collect(), |c: &Cooler| &c.price);
-            // shortcut: the cheapest radiator that fits; its cooling power is not weighed against the heat.
-            let found: IndexMap<String, &Cooler> = cases
-                .iter()
-                .filter_map(|case| {
-                    let known = extra::case(&case.id);
-                    let fits_case = |rad: &Cooler| {
-                        known.is_none_or(|k| !k.excluded.contains(&rad.id) && (k.radiators.is_empty() || k.radiators.contains(&(rad.size.num() as u32))))
-                    };
-                    Some((case.id.clone(), sorted.iter().copied().find(|rad| fits_case(rad))?))
-                })
-                .collect();
+            let found = water::radiators(&cases, |p| p.price.num() > 0.0 && open(&p.level, &p.percent_through));
             cases.retain(|c| found.contains_key(&c.id));
             radiators = Some(found);
         }
@@ -325,6 +298,8 @@ impl<'a> Search<'a> {
             cases: &self.cases,
             psus: &self.psus,
             drives: &self.drives,
+            radiators: self.radiators.as_ref(),
+            board_blocks: None,
         };
         // A hungry build needs a dearer supply; this spares trying every board for one that cannot be paid.
         let supply = self.psus.iter().find(|p| p.wattage.num() >= watts + 100.0)?;
@@ -346,18 +321,26 @@ impl<'a> Search<'a> {
             let Some(rest) = shelves.complete(with_chosen, board, watts + 100.0, under - with_board) else {
                 continue;
             };
-            let radiator = self.radiators.as_ref().map_or(0.0, |r| r[&rest.case.id].price.num());
-            let price = with_board + rest.price() + radiator;
+            let price = with_board + rest.price();
             if price <= limit && best.as_ref().is_none_or(|b| price < b.0) {
                 under = price;
                 best = Some((price, board, rest));
             }
         }
-        let (price, board, Rest { cooler, psu, case, drive }) = best?;
+        let (
+            price,
+            board,
+            Rest {
+                cooler,
+                psu,
+                case,
+                drive,
+                radiator,
+            },
+        ) = best?;
         let score = combine(memory.score, card.score);
-        let loop_parts = match (&self.radiators, self.pump) {
-            (Some(radiators), Some((pump, coolant))) => {
-                let radiator = radiators[&case.id];
+        let loop_parts = match (radiator, self.pump) {
+            (Some(radiator), Some((pump, coolant))) => {
                 vec![summary!(radiator), summary!(pump), summary!(coolant)]
             }
             _ => Vec::new(),
@@ -382,8 +365,8 @@ impl<'a> Search<'a> {
                 rank: score.rank.name().into(),
                 total_tdp: watts,
                 cinebench: None,
+                loop_parts,
             },
-            loop_parts,
         })
     }
 
