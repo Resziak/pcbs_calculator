@@ -3,6 +3,7 @@ mod cinebench_card;
 mod score_card;
 
 use crate::api::{use_parts, Parts};
+use crate::app::on_reset;
 use crate::app::Level;
 use crate::icons::{self, Glyph, Icon};
 use crate::location::{encode, pairs, use_location};
@@ -77,6 +78,15 @@ fn Calculator(parts: Parts) -> impl IntoView {
 
     let state = RwSignal::new(from_query(&pairs(&location.query.get_untracked()), &catalog_arc));
     let change = move |f: &dyn Fn(&mut CalculatorState)| state.update(|s| f(s));
+    // The test mode is a view choice, so it stays.
+    on_reset(move || {
+        state.update(|s| {
+            *s = CalculatorState {
+                test_mode: s.test_mode,
+                ..Default::default()
+            }
+        })
+    });
 
     // The address follows the selection, 300 ms after the last change.
     let timer = StoredValue::new(None::<TimeoutHandle>);

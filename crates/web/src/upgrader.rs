@@ -1,6 +1,6 @@
 //! The build upgrader page.
 use crate::api::{use_parts, Parts};
-use crate::app::Level;
+use crate::app::{on_reset, Level};
 use crate::build_maker::{flash, flash_args};
 use crate::icons::{self, Glyph, Icon};
 use crate::text::{gpu_label, rank_name, say, tr, tr_args};
@@ -128,6 +128,20 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     let kind = RwSignal::new(Target::default());
     let cb_results = RwSignal::new_local(Vec::<(CinebenchUpgrade, &'static str)>::new());
     let for_cinebench = Memo::new(move |_| kind.get() != Target::ThreeDMark);
+
+    // The target switch is a view choice, so it stays.
+    on_reset(move || {
+        for number in [budget, reserve, target] {
+            number.set(0.0);
+        }
+        offset.set(500.0);
+        for pick in [case, cpu, gpu, ram, mobo] {
+            pick.set(None);
+        }
+        quantity.set(1.0);
+        ram_freq.set(None);
+        sli.set(false);
+    });
 
     let free = move || js_max(0.0, budget.get() - reserve.get());
 

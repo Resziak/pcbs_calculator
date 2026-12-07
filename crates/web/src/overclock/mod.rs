@@ -3,7 +3,7 @@ mod detailed;
 mod result;
 
 use crate::api::{use_parts, Parts};
-use crate::app::Level;
+use crate::app::{on_reset, Level};
 use crate::browser;
 use crate::icons::{self, Glyph, Icon};
 use crate::text::tr;
@@ -254,6 +254,17 @@ fn Overclock(parts: Parts) -> impl IntoView {
         for typed in seen {
             typed.set(String::new());
         }
+    });
+
+    // The mode and view switches stay.
+    on_reset(move || {
+        if let Some(parts) = picked.get_untracked() {
+            detailed::forget(&parts);
+        }
+        for id in selection.ids {
+            id.set(None);
+        }
+        selection.sticks.set(2.0);
     });
 
     let step = "btn btn-sm";

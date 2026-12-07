@@ -1,6 +1,6 @@
 //! The build maker page.
 use crate::api::{use_parts, Parts};
-use crate::app::Level;
+use crate::app::{on_reset, Level};
 use crate::build_card::{BuildCard, Shown};
 use crate::custom;
 use crate::icons::{self, Icon};
@@ -131,6 +131,20 @@ impl Form {
         }
     }
 
+    /// Back to a new form, keeping the mode and target switches.
+    fn clear(self) {
+        for number in [self.budget, self.remaining, self.target, self.min_ram, self.min_storage] {
+            number.set(0.0);
+        }
+        self.offset.set(1000.0);
+        for text in [self.socket, self.cpu_brand, self.gpu_brand, self.mobo_size, self.storage_type] {
+            text.set(String::new());
+        }
+        for flag in [self.sli, self.cpu_oc, self.gpu_oc] {
+            flag.set(false);
+        }
+    }
+
     fn simple_request(self, level: Option<LevelSettings>) -> SimpleRequest {
         SimpleRequest {
             level_settings: level,
@@ -198,6 +212,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
     let searched = RwSignal::new(false);
     let searching = RwSignal::new(false);
     let error = RwSignal::new(None);
+    on_reset(move || f.clear());
 
     let storage_types = Memo::new(move |_| {
         let mut types: Vec<String> = parts.with(|p| {
