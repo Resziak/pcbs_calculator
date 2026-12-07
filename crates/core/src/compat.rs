@@ -5,6 +5,9 @@ use crate::overclock::rules::{board_power, ram_power, storage_power};
 use crate::rules::supports_sli;
 use crate::types::*;
 
+/// Most RAM sticks any picker offers, whatever the board or CPU.
+pub const MAX_STICKS: f64 = 8.0;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Slot {
     Cpu,

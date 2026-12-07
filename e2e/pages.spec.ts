@@ -25,6 +25,13 @@ async function pickFirst(page: Page, placeholder: string, nth = 0) {
   await expect(input).not.toHaveValue("");
 }
 
+/** Presses the stick counter's + past the limit. */
+async function expectEightSticks(page: Page) {
+  const more = page.getByRole("button", { name: "Increase", exact: true });
+  for (let i = 0; i < 9; i++) await more.click();
+  await expect(more.locator("xpath=preceding-sibling::span[1]")).toHaveText("8");
+}
+
 async function pickSystem(page: Page) {
   await pickFirst(page, "Select CPU...");
   await pickFirst(page, "Select GPU...");
@@ -35,6 +42,7 @@ test("calculator shows a score", async ({ page }) => {
   await page.goto("/calculator");
   await pickSystem(page);
   await expect(page.getByText("CPU score", { exact: true }).locator("xpath=following-sibling::div")).toHaveText(/^[\d,.]+$/);
+  await expectEightSticks(page);
 });
 
 test("build maker finds builds", async ({ page }) => {
@@ -71,6 +79,7 @@ test("upgrader rates the current system", async ({ page }) => {
   await page.goto("/upgrader");
   await pickSystem(page);
   await expect(page.getByText("Current score:").locator("xpath=following-sibling::span[1]")).toHaveText(/^[\d,.]+$/);
+  await expectEightSticks(page);
 });
 
 test("overclock gives settings once every part is picked", async ({ page }) => {
@@ -82,6 +91,7 @@ test("overclock gives settings once every part is picked", async ({ page }) => {
   for (let i = 0; i < 8; i++) await pickFirst(page, "Select...", i);
   await expect(waiting).toBeHidden();
   await expect(page.getByText(/^Estimated draw: \d+ W of \d+ W$/)).toBeVisible();
+  await expectEightSticks(page);
 });
 
 test("the menu opens the manual", async ({ page }) => {

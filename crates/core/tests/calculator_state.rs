@@ -43,4 +43,6 @@ fn a_full_address_survives_a_round_trip() {
     assert_eq!(state.test_mode, TestMode::PortRoyal);
     assert_eq!(state.effective_ram_freq, Some(6400.0));
     assert_eq!(joined(&state), query);
+    assert_eq!(from_query(&pairs("ramQty=8"), &c).ram_quantity, 8.0);
+    assert_eq!(from_query(&pairs("ramQty=99"), &c).ram_quantity, 8.0);
 }

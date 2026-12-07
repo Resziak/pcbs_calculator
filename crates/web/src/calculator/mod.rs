@@ -12,7 +12,7 @@ use cinebench_card::CinebenchCard;
 use leptos::prelude::*;
 use pcbs_core::calculator_state::{from_query, to_query, CalculatorState};
 use pcbs_core::cinebench;
-use pcbs_core::compat::{clash_names, offered, Part, Picks};
+use pcbs_core::compat::{clash_names, offered, Part, Picks, MAX_STICKS};
 use pcbs_core::js::{js_max, js_min, num_str, or, parse_number, truthy, Js};
 use pcbs_core::rules::{available, supports_sli};
 use pcbs_core::scoring::*;
@@ -30,10 +30,6 @@ pub fn CalculatorRoute() -> impl IntoView {
 /// `x ?? fallback` as a number.
 fn number_or(x: &Js, fallback: f64) -> f64 {
     x.opt().unwrap_or(fallback)
-}
-
-fn max_ram_quantity(cpu: Option<&Cpu>) -> f64 {
-    cpu.map_or(2.0, |c| number_or(&c.max_memory_channels, 2.0)) * 2.0
 }
 
 fn card_header(glyph: Glyph, title: &'static str, count: impl Fn() -> String + Send + Sync + 'static) -> impl IntoView {
@@ -156,9 +152,9 @@ fn Calculator(parts: Parts) -> impl IntoView {
         if cpu == previous.cpu && gpu == previous.gpu && ram == previous.ram {
             return;
         }
-        let (frequency, limit) = catalog.with_value(|c| {
+        let frequency = catalog.with_value(|c| {
             let found = cpu.as_ref().and_then(|id| c.cpus.iter().find(|p| &p.id == id));
-            (found.map_or(0.0, |p| number_or(&p.frequency, 0.0)), max_ram_quantity(found))
+            found.map_or(0.0, |p| number_or(&p.frequency, 0.0))
         });
         state.update(|s| {
             s.cpu = cpu;
@@ -166,7 +162,6 @@ fn Calculator(parts: Parts) -> impl IntoView {
             s.ram = ram;
             s.cpu_freq = frequency;
             s.effective_ram_freq = None;
-            s.ram_quantity = js_min(or(s.ram_quantity, 0.0), limit);
         });
     });
 
@@ -226,14 +221,10 @@ fn Calculator(parts: Parts) -> impl IntoView {
     let total_rams = catalog_arc.rams.len();
 
     let pick_cpu = Callback::new(move |id: String| {
-        let (frequency, limit) = catalog.with_value(|c| {
-            let found = c.cpus.iter().find(|p| p.id == id);
-            (found.map_or(0.0, |p| number_or(&p.frequency, 0.0)), max_ram_quantity(found))
-        });
+        let frequency = catalog.with_value(|c| c.cpus.iter().find(|p| p.id == id).map_or(0.0, |p| number_or(&p.frequency, 0.0)));
         change(&|s| {
             s.cpu = Some(id.clone());
             s.cpu_freq = frequency;
-            s.ram_quantity = js_min(or(s.ram_quantity, 1.0), limit);
         });
     });
     let pick_gpu = Callback::new(move |id: String| {
@@ -522,10 +513,8 @@ fn ram_details(ram: Ram, selected_cpu: Memo<Option<Cpu>>, state: RwSignal<Calcul
             <button type="button" on:click=move |_| state.update(|s| s.ram_quantity = js_max(1.0, or(s.ram_quantity, 1.0) - 1.0))
                 class=quantity_button aria-label=move || tr("decrease")>"−"</button>
             <span class="w-6 text-center font-medium">{move || num_str(state.with(|s| or(s.ram_quantity, 1.0)))}</span>
-            <button type="button" on:click=move |_| {
-                let limit = selected_cpu.with_untracked(|c| max_ram_quantity(c.as_ref()));
-                state.update(|s| s.ram_quantity = js_min(limit, or(s.ram_quantity, 1.0) + 1.0));
-            } class=quantity_button aria-label=move || tr("increase")>"+"</button>
+            <button type="button" on:click=move |_| state.update(|s| s.ram_quantity = js_min(MAX_STICKS, or(s.ram_quantity, 1.0) + 1.0))
+                class=quantity_button aria-label=move || tr("increase")>"+"</button>
         </div>
         <div class="inset">
             {row("total", total)}
