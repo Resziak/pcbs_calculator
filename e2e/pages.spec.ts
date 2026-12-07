@@ -221,3 +221,45 @@ test("right-to-left layout mirrors without misplacing anything", async ({ page }
   await page.goto("/help");
   await expect(page.locator("main ul").first()).toHaveCSS("padding-right", "20px");
 });
+
+test("reset puts the open tab back to its start", async ({ page }) => {
+  const reset = page.locator("header").getByRole("button", { name: "Reset", exact: true });
+
+  await page.goto("/calculator");
+  await pickSystem(page);
+  await reset.click();
+  await expect(page.getByPlaceholder("Select CPU...", { exact: true })).toHaveValue("");
+  await expect(page).toHaveURL(/\/calculator$/);
+
+  await page.goto("/upgrader");
+  await page.getByLabel("Budget", { exact: true }).fill("900");
+  await pickSystem(page);
+  await reset.click();
+  await expect(page.getByLabel("Budget", { exact: true })).toHaveValue("0");
+  await expect(page.getByPlaceholder("Select GPU...", { exact: true })).toHaveValue("");
+
+  await page.goto("/build-maker");
+  await page.getByLabel("Budget").fill("3000");
+  await page.getByRole("button", { name: "Find best build" }).click();
+  await expect(page.getByText("Best match")).toBeVisible();
+  await reset.click();
+  await expect(page.getByLabel("Budget")).toHaveValue("0");
+  await expect(page.getByText("Best match")).toBeHidden();
+
+  await page.goto("/will-it-run");
+  await page.getByLabel("Programs and games").selectOption({ label: "Colorful Chaos Royale" });
+  await reset.click();
+  await expect(page.getByLabel("Level for Colorful Chaos Royale")).toHaveCount(0);
+
+  await page.goto("/overclock");
+  const pickers = page.getByPlaceholder("Select...", { exact: true });
+  await pickFirst(page, "Select...");
+  await page.evaluate(() => localStorage.setItem("other", "kept"));
+  await reset.click();
+  await expect(pickers.first()).toHaveValue("");
+  await page.reload();
+  await expect(pickers.first()).toHaveValue("");
+
+  await page.goto("/help");
+  await expect(reset).toHaveCount(0);
+});
