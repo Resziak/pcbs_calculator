@@ -33,7 +33,7 @@ struct Rest {
     psu: PartSummary,
     storage: PartSummary,
     case: PartSummary,
-    /// Radiator, pump and coolant of a custom water loop.
+    /// Blocks, radiator, pump and coolant of a custom water loop.
     loop_parts: Vec<PartSummary>,
 }
 
@@ -45,7 +45,7 @@ impl From<Build> for Shown {
             psu: b.psu,
             storage: b.storage,
             case: b.case,
-            loop_parts: Vec::new(),
+            loop_parts: b.loop_parts,
         };
         Shown {
             cpu: b.cpu,
@@ -67,11 +67,7 @@ impl From<Build> for Shown {
 
 impl From<Found> for Shown {
     fn from(f: Found) -> Self {
-        let mut shown = Shown::from(f.build);
-        if let Some(rest) = &mut shown.rest {
-            rest.loop_parts = f.loop_parts;
-        }
-        shown
+        Shown::from(f.build)
     }
 }
 

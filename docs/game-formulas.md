@@ -69,8 +69,8 @@ CARGO_DOCKER_ARGS="-v /path/to/PCBS2_Data:/game:ro" scripts/cargo.sh \
   cargo run -p pcbs_core --example regenerate -- /game/sharedassets0.assets
 ```
 
-Water-cooled graphics cards are offered in the calculator only: they need a custom loop,
-which the app does not model.
+Water-cooled graphics cards need a custom loop: besides the calculator, they are offered only
+where a loop is asked for.
 
 ## Will It Run
 
@@ -81,5 +81,10 @@ Several programs: the highest of each need, disk space added up.
 
 `crates/core/src/loop.json` holds the custom loop parts sold in the shop (`Water Cooling` and
 `Water Coolants` tables); a radiator's size is its fan size times its slots. A loop build is a CPU
-block, radiator, pump/reservoir and coolant; a graphics block comes only with the pre-blocked
-cards. Tubing and fittings are not priced, and radiator cooling power is not weighed.
+block, radiator, pump/reservoir and coolant; in Will It Run a graphics block comes only with the
+pre-blocked cards. Tubing and fittings are not priced, and radiator cooling power is not weighed.
+
+Build maker can also block air cards, boards and memory. `crates/core/src/blocks.json` is taken from
+the "Can WaterCool" and "Pre Watercooled" columns of the `GPU`, `Motherboard` and `RAM` tables.
+Not checked in game: that the "CPU VRM Waterblock" also cools the CPU, that a pre-watercooled board
+still takes a CPU block, and that memory needs no separate heatsink with its block.

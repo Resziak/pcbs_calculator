@@ -19,4 +19,5 @@ pub mod settings;
 pub mod simple_build;
 pub mod types;
 pub mod upgrade;
+pub mod water;
 pub mod will_it_run;
