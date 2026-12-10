@@ -122,6 +122,7 @@ fn used_keys_exist() {
         "data_title",
         "data_help_game",
         "data_not_saved",
+        "classic_ui",
     ];
     for key in OC_KEYS.into_iter().chain(more) {
         assert_ne!(t(key, &[]), key, "{key}");

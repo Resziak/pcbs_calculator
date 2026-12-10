@@ -462,16 +462,16 @@ fn Upgrader(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                 {move || (for_cinebench.get() && clash.with(Vec::is_empty)).then(|| current_cb.get()).flatten().map(|s| view! {
                     <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm">
                         <span class="text-muted">"Cinebench · "{move || tr("cb_multi")}":"</span>
-                        <span class="text-lg font-medium">{format_number(s.multi)}</span>
+                        <span class="text-lg font-medium spec-val">{format_number(s.multi)}</span>
                         <span class="text-muted">{move || tr("cb_single")}":"</span>
-                        <span class="text-lg font-medium">{format_number(s.single)}</span>
+                        <span class="text-lg font-medium spec-val">{format_number(s.single)}</span>
                     </div>
                 })}
 
                 {move || (has_score.get() && !for_cinebench.get()).then(|| view! {
                     <div class="mt-4 flex items-center justify-center gap-4 text-sm">
                         <span class="text-muted">{move || tr("bu_old_score")}":"</span>
-                        <span class="text-lg font-medium">{move || format_number(current_score.get())}</span>
+                        <span class="text-lg font-medium spec-val">{move || format_number(current_score.get())}</span>
                         <span class="badge">
                             {move || rank_name(get_rank(current_score.get()).name())}
                         </span>

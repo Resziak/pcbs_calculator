@@ -39,12 +39,12 @@ pub fn LevelSettingsModal(
                         <div>
                             <label for="level-slider" class="flex justify-between text-sm text-dim mb-2">
                                 <span>{move || tr("level")}</span>
-                                <span class="text-text font-medium text-lg">{move || level.get().to_string()}</span>
+                                <span class="text-text font-medium text-lg spec-val">{move || level.get().to_string()}</span>
                             </label>
                             <input id="level-slider" type="range" min="1" max=move || max_level.get().to_string() prop:value=move || level.get().to_string()
                                 on:input=move |e| level.set(pcbs_core::js::parse_number(&event_target_value(&e)))
                                 class=slider aria-label=move || tr("level")/>
-                            <div class="flex justify-between note mt-1">
+                            <div class="flex justify-between note mt-1 spec-val">
                                 <span>"1"</span>
                                 <span>{move || max_level.get()}</span>
                             </div>
@@ -53,12 +53,12 @@ pub fn LevelSettingsModal(
                         <div>
                             <label for="percent-slider" class="flex justify-between text-sm text-dim mb-2">
                                 <span>{move || tr("progress_through")}</span>
-                                <span class="text-text font-medium text-lg">{move || format!("{}%", percent.get())}</span>
+                                <span class="text-text font-medium text-lg spec-val">{move || format!("{}%", percent.get())}</span>
                             </label>
                             <input id="percent-slider" type="range" min="0" max="100" prop:value=move || percent.get().to_string()
                                 on:input=move |e| percent.set(pcbs_core::js::parse_number(&event_target_value(&e)))
                                 class=slider aria-label=move || tr("progress_through")/>
-                            <div class="flex justify-between note mt-1">
+                            <div class="flex justify-between note mt-1 spec-val">
                                 <span>"0%"</span>
                                 <span>"100%"</span>
                             </div>

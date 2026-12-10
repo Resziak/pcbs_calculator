@@ -107,11 +107,11 @@ impl From<SimpleBuild> for Shown {
 
 fn line(glyph: Glyph, title: String, detail: Option<AnyView>) -> impl IntoView {
     view! {
-        <div class="flex items-center gap-2 text-sm">
+        <div class="bom-cell">
             <Icon glyph=glyph class="icon"/>
-            <div>
-                <div class="font-medium text-text">{title}</div>
-                {detail.map(|d| view! { <div class="text-xs text-muted">{d}</div> })}
+            <div class="min-w-0">
+                <div class="font-medium text-text break-words">{title}</div>
+                {detail.map(|d| view! { <div class="text-xs text-muted spec-val">{d}</div> })}
             </div>
         </div>
     }
@@ -171,7 +171,7 @@ pub fn BuildCard(
         <div class="card">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span class="text-xs font-medium text-dim">{heading}</span>
-                <span class="text-xl font-medium text-text" dir="auto">{format!("${}", format_number(build.total_price))}</span>
+                <span class="text-xl font-medium text-text spec-val" dir="auto">{format!("${}", format_number(build.total_price))}</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-3">
@@ -195,20 +195,20 @@ pub fn BuildCard(
                             <div class="flex items-center gap-2">
                                 <Icon glyph=icons::TRENDING_UP class="icon"/>
                                 <span class="text-sm text-muted">"Cinebench · "{move || tr("cb_multi")}":"</span>
-                                <span class="text-lg font-medium text-text">{format_number(c.multi)}</span>
+                                <span class="text-lg font-medium text-text spec-val">{format_number(c.multi)}</span>
                                 <span class="text-sm text-muted">{move || tr("cb_single")}":"</span>
-                                <span class="text-lg font-medium text-text">{format_number(c.single)}</span>
+                                <span class="text-lg font-medium text-text spec-val">{format_number(c.single)}</span>
                             </div>
                         }.into_any(),
                         None => view! {
                             <div class="flex items-center gap-2">
                                 <Icon glyph=icons::TRENDING_UP class="icon"/>
                                 <span class="text-sm text-muted">{move || tr("bm_3dmark_score")}":"</span>
-                                <span class="text-lg font-medium text-text">{format_number(build.total_score)}</span>
+                                <span class="text-lg font-medium text-text spec-val">{format_number(build.total_score)}</span>
                             </div>
                         }.into_any(),
                     }}
-                    <div class="flex items-center gap-1.5 text-sm text-muted">
+                    <div class="flex items-center gap-1.5 text-sm text-muted spec-val">
                         <Icon glyph=icons::ZAP class="icon"/>
                         <span>{format!("{}W", num_str(build.total_tdp))}</span>
                     </div>

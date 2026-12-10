@@ -362,7 +362,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                 {move || (!full.get()).then(|| view! {
                     <InputCard glyph=icons::INFO label="bm_remaining" value=f.remaining>
                         <div class="note mt-2">
-                            {move || tr("bm_available")}": "<span class="font-medium text-text" dir="auto">{move || format!("${}", format_number(f.budget.get() - f.remaining.get()))}</span>
+                            {move || tr("bm_available")}": "<span class="font-medium text-text spec-val" dir="auto">{move || format!("${}", format_number(f.budget.get() - f.remaining.get()))}</span>
                         </div>
                     </InputCard>
                 })}
