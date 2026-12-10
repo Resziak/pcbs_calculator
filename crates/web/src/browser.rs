@@ -54,6 +54,12 @@ pub fn set_dark_class(dark: bool) {
     }
 }
 
+pub fn set_classic_class(classic: bool) {
+    if let Some(r) = root() {
+        let _ = r.class_list().toggle_with_force("classic", classic);
+    }
+}
+
 fn get(target: &JsValue, name: &str) -> Option<JsValue> {
     Reflect::get(target, &name.into()).ok().filter(|v| !v.is_undefined())
 }

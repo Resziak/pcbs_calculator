@@ -3,8 +3,96 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* One graphite ramp and one circuit-board green accent; .dark swaps the values, so markup needs no dark: variants. */
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-cyrillic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-cyrillic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Precision Hardware Lab: bead-blasted anodized silver (light) and matte obsidian-carbon (dark), with Safety Orange signal accent. */
 :root {
+  --bg: #e8e8e4;
+  --surface: #f5f5f2;
+  --raised: #eaeae6;
+  --on: #ffffff;
+  --line: rgb(20 22 26 / 0.12);
+  --line-strong: rgb(20 22 26 / 0.24);
+  --text: #14161a;
+  --dim: #454a54;
+  --muted: #59606d;
+  --accent: #ff5500;
+  --on-accent: #0b0c0e;
+  --accent-ink: #c23d00;
+  --good: #0f7b4c;
+  --warn: #9a4a00;
+  --bad: #b91c1c;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0d0e11;
+  --surface: #15171b;
+  --raised: #1d2026;
+  --on: #262a32;
+  --line: rgb(242 242 238 / 0.10);
+  --line-strong: rgb(242 242 238 / 0.20);
+  --text: #f2f2ee;
+  --dim: #a9afb9;
+  --muted: #8b919e;
+  --accent: #ff5500;
+  --on-accent: #0b0c0e;
+  --accent-ink: #ff6b24;
+  --good: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  color-scheme: dark;
+}
+
+/* Verbatim Classic UI palette (restored when html.classic is set). */
+:root.classic {
   --bg: #f4f4f2;
   --surface: #ffffff;
   --raised: #eeeeeb;
@@ -22,7 +110,7 @@
   --bad: #b3261e;
   color-scheme: light;
 }
-.dark {
+:root.classic.dark {
   --bg: #121212;
   --surface: #1a1a1a;
   --raised: #242424;
@@ -55,10 +143,35 @@
   --color-good: var(--good);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.classic .lab-only {
+  display: none !important;
+}
+html:not(.classic) .classic-only {
+  display: none !important;
 }
 
 @layer base {
-  body { @apply bg-bg text-text antialiased tabular-nums; }
+  body {
+    @apply bg-bg text-text antialiased tabular-nums;
+    font-family: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  .classic body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .classic .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  input, textarea {
+    caret-color: var(--accent-ink);
+  }
   :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
   /* Chrome ignores ::-webkit-scrollbar once the standard properties are set, so only Firefox gets those. */
   ::-webkit-scrollbar { width: 12px; height: 12px; }
@@ -68,12 +181,60 @@
   @supports not selector(::-webkit-scrollbar) {
     * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
   }
-  /* Drawn by hand: the browser's own track turns near-black beside a light accent. */
+  /* Classic round-thumb range input */
   input[type="range"] { appearance: none; height: 1rem; background: transparent; }
   input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line-strong); }
   input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line-strong); }
   input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--accent); }
   input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--accent); }
+
+  /* Precision Hardware Lab stepped ruler track + machined rectangular slider thumb */
+  html:not(.classic) input[type="range"] {
+    height: 1.5rem;
+  }
+  html:not(.classic) input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 1px;
+    background:
+      linear-gradient(to right, var(--accent) var(--pct, 0%), transparent var(--pct, 0%)),
+      repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 10px),
+      var(--bg);
+  }
+  html:not(.classic)[dir="rtl"] input[type="range"]::-webkit-slider-runnable-track {
+    background:
+      linear-gradient(to left, var(--accent) var(--pct, 0%), transparent var(--pct, 0%)),
+      repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 10px),
+      var(--bg);
+  }
+  html:not(.classic) input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 1px;
+    background:
+      linear-gradient(to right, var(--accent) var(--pct, 0%), transparent var(--pct, 0%)),
+      repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 10px),
+      var(--bg);
+  }
+  html:not(.classic)[dir="rtl"] input[type="range"]::-moz-range-track {
+    background:
+      linear-gradient(to left, var(--accent) var(--pct, 0%), transparent var(--pct, 0%)),
+      repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 10px),
+      var(--bg);
+  }
+  html:not(.classic) input[type="range"]::-webkit-slider-thumb {
+    width: 10px;
+    height: 20px;
+    margin-top: -7px;
+    border-radius: 2px;
+    background: var(--accent);
+    border: 1px solid var(--on-accent);
+  }
+  html:not(.classic) input[type="range"]::-moz-range-thumb {
+    width: 10px;
+    height: 20px;
+    border-radius: 2px;
+    background: var(--accent);
+    border: 1px solid var(--on-accent);
+  }
 }
 
 @layer components {
@@ -127,6 +288,99 @@
   .switch::after { content: ""; @apply absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform; }
   .switch[aria-checked="true"] { @apply bg-accent; }
   .switch[aria-checked="true"]::after { @apply translate-x-4; }
+
+  /* Compact switch indicator inside the Classic UI sidebar button. */
+  .mini-switch { @apply relative h-4 w-7 shrink-0 rounded-full bg-line-strong transition-colors; }
+  .mini-switch::after { content: ""; @apply absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-white transition-transform; }
+  [aria-checked="true"] .mini-switch { @apply bg-accent; }
+  [aria-checked="true"] .mini-switch::after { @apply translate-x-3; }
+
+  /* Shared structural helpers that behave neutrally in Classic and upgrade in Precision Lab. */
+  .subscore-grid { @apply flex gap-8; }
+  .subscore-cell { @apply min-w-0; }
+  .bom-cell { @apply flex items-center gap-2 text-sm; }
+
+  /* Precision Hardware Lab component overrides (disabled when html.classic is set). */
+  html:not(.classic) .card,
+  html:not(.classic) .slots {
+    border-radius: 6px;
+    background-image:
+      linear-gradient(to right, var(--line-strong) 8px, transparent 8px),
+      linear-gradient(to bottom, var(--line-strong) 8px, transparent 8px),
+      linear-gradient(to left, var(--line-strong) 8px, transparent 8px),
+      linear-gradient(to bottom, var(--line-strong) 8px, transparent 8px),
+      linear-gradient(to right, var(--line-strong) 8px, transparent 8px),
+      linear-gradient(to top, var(--line-strong) 8px, transparent 8px),
+      linear-gradient(to left, var(--line-strong) 8px, transparent 8px),
+      linear-gradient(to top, var(--line-strong) 8px, transparent 8px);
+    background-size: 8px 1px, 1px 8px, 8px 1px, 1px 8px, 8px 1px, 1px 8px, 8px 1px, 1px 8px;
+    background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+    background-repeat: no-repeat;
+  }
+  html:not(.classic) .empty-panel {
+    border-radius: 6px;
+  }
+  html:not(.classic) .page-head {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1rem;
+  }
+  html:not(.classic) .page-title {
+    letter-spacing: -0.02em;
+  }
+  html:not(.classic) .nav-item {
+    border-radius: 4px;
+    border-inline-start: 3px solid transparent;
+  }
+  html:not(.classic) .nav-item[aria-pressed="true"] {
+    border-inline-start-color: var(--accent);
+  }
+  html:not(.classic) .btn,
+  html:not(.classic) .field,
+  html:not(.classic) .seg,
+  html:not(.classic) .inset,
+  html:not(.classic) .badge {
+    border-radius: 4px;
+  }
+  html:not(.classic) .seg-item,
+  html:not(.classic) .field-sm {
+    border-radius: 3px;
+  }
+  html:not(.classic) .inset {
+    border: 1px solid var(--line);
+  }
+  html:not(.classic) .badge {
+    border: 1px solid var(--line);
+    font-family: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+  html:not(.classic) .switch {
+    border-radius: 4px;
+  }
+  html:not(.classic) .switch::after {
+    border-radius: 2px;
+  }
+  html:not(.classic) .mini-switch {
+    border-radius: 3px;
+  }
+  html:not(.classic) .mini-switch::after {
+    border-radius: 1.5px;
+  }
+  html:not(.classic) .subscore-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  html:not(.classic) .subscore-cell {
+    background-color: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.75rem;
+  }
+  html:not(.classic) .bom-cell {
+    background-color: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.625rem 0.75rem;
+  }
 }
 
 @media (min-width: 80rem) {
