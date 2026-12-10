@@ -4,14 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="nejZwYSCcE6fOSXxXYMGhzxS9bawPjRTzqABoR7Osl8" />
-  <title>PCBS2 3DMark Calculator</title>
-  <meta name="description" content="Calculate estimated 3DMark scores for PCBS2 builds">
+  <title>PCBS2 Calculator: 3DMark scores, build maker and overclock tools</title>
+  <meta name="description" content="Free PC Building Simulator 2 calculator. Estimate 3DMark scores, find the best build for your budget, plan upgrades, check if a build runs a game and tune overclocks.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pcbs2calc.jfra.eu/calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PCBS2 Calculator">
+  <meta property="og:title" content="PCBS2 Calculator: 3DMark scores, build maker and overclock tools">
+  <meta property="og:description" content="Free PC Building Simulator 2 calculator. Estimate 3DMark scores, find the best build for your budget, plan upgrades and tune overclocks.">
+  <meta property="og:url" content="https://pcbs2calc.jfra.eu/calculator">
+  <meta property="og:image" content="https://pcbs2calc.jfra.eu/icon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PCBS2 Calculator: 3DMark scores, build maker and overclock tools">
+  <meta name="twitter:description" content="Free PC Building Simulator 2 calculator. Estimate 3DMark scores, find the best build for your budget, plan upgrades and tune overclocks.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PCBS2 Calculator","url":"https://pcbs2calc.jfra.eu/calculator","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires WebAssembly","description":"Calculator for PC Building Simulator 2: estimated 3DMark scores, build maker, upgrader, game requirements check and overclocking.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <link id="favicon" rel="icon" href="/icon.svg" sizes="any" type="image/svg+xml">
   <link data-trunk rel="rust" data-wasm-opt="z" data-wasm-opt-params="--enable-bulk-memory --enable-bulk-memory-opt --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types --enable-multivalue">
   <link data-trunk rel="tailwind-css" href="style/globals.css">
   <link data-trunk rel="copy-file" href="icon.svg">
+  <link data-trunk rel="copy-file" href="robots.txt">
+  <link data-trunk rel="copy-file" href="sitemap.xml">
   <link data-trunk rel="copy-file" href="icon-classic.svg">
   <link data-trunk rel="copy-dir" href="fonts">
 </head>
-<body></body>
+<body>
+  <!-- Plain text for crawlers and visitors without WebAssembly; the app removes it on start. -->
+  <main id="seo-content">
+    <h1>PCBS2 Calculator</h1>
+    <p>A free calculator for PC Building Simulator 2. Pick your parts and see the estimated 3DMark score, temperatures and overclock results before you spend any in-game money.</p>
+    <ul>
+      <li><a href="/calculator">Calculator</a>: estimated 3DMark scores for a CPU, GPU, RAM, cooler, case and power supply combination.</li>
+      <li><a href="/build-maker">Build maker</a>: finds the best-scoring build for your budget and player level.</li>
+      <li><a href="/upgrader">Upgrader</a>: shows which single upgrade gains the most score.</li>
+      <li><a href="/will-it-run">Will it run</a>: checks whether a build meets a game's requirements.</li>
+      <li><a href="/overclock">Overclock</a>: plan CPU and GPU overclocks and check the temperatures.</li>
+      <li><a href="/data">Data</a>: the full part lists with their stats.</li>
+      <li><a href="/help">Help</a>: how each tool works.</li>
+    </ul>
+    <noscript><p>This tool needs JavaScript and WebAssembly to run.</p></noscript>
+  </main>
+</body>
 </html>

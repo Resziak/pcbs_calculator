@@ -68,6 +68,11 @@ pub fn App() -> impl IntoView {
 
     // A memo, so that a change of query alone does not rebuild the page.
     let path = Memo::new(move |_| location.path.get());
+    Effect::new(move |_| {
+        let page = path.get();
+        let known = ["/build-maker", "/upgrader", "/will-it-run", "/overclock", "/data", "/help"];
+        browser::set_canonical(known.iter().find(|&&k| k == page).unwrap_or(&"/calculator"));
+    });
     view! {
         {move || show.get().then(|| {
             let current = level.get_untracked();
