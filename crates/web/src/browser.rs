@@ -25,6 +25,23 @@ pub fn remove(key: &str) {
     }
 }
 
+/// Drops the plain intro text of `index.html`; the app shows its own once it starts.
+pub fn remove_seo_content() {
+    if let Some(element) = window().and_then(|w| w.document()).and_then(|d| d.get_element_by_id("seo-content")) {
+        element.remove();
+    }
+}
+
+/// Points the canonical link at the page being shown, since every address serves the same HTML.
+pub fn set_canonical(path: &str) {
+    let link = window()
+        .and_then(|w| w.document())
+        .and_then(|d| d.query_selector("link[rel=canonical]").ok().flatten());
+    if let Some(link) = link {
+        let _ = link.set_attribute("href", &format!("https://pcbs2calc.jfra.eu{path}"));
+    }
+}
+
 pub fn reload() {
     if let Some(w) = window() {
         let _ = w.location().reload();
