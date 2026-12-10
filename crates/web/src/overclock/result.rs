@@ -24,7 +24,23 @@ fn row(label: &'static str, value: impl Fn() -> String + Send + Sync + 'static) 
     view! {
         <div class="flex justify-between gap-2">
             <span class="text-dim">{move || tr(label)}</span>
-            <span class="font-medium" dir="auto">{value}</span>
+            <span class="font-medium spec-val" dir="auto">{value}</span>
+        </div>
+    }
+}
+
+fn thermal_bar(temp: f64) -> impl IntoView {
+    let pct = temp.clamp(0.0, 100.0);
+    let tone = if temp > 88.0 {
+        "bg-bad"
+    } else if temp >= 75.0 {
+        "bg-warn"
+    } else {
+        "bg-good"
+    };
+    view! {
+        <div class="lab-only h-1.5 rounded-[2px] bg-raised overflow-hidden border border-line" aria-hidden="true">
+            <div class=format!("h-full {tone}") style=format!("width: {pct:.1}%")></div>
         </div>
     }
 }
@@ -66,6 +82,7 @@ pub fn cpu_card(setting: Option<CpuSetting>, checked: bool, extra: impl IntoView
             {row("oc_clock", move || mhz(s.mhz))}
             {row("oc_voltage", move || format!("{:.2} V", s.voltage))}
             {row("oc_temp", move || degrees(s.temp))}
+            {thermal_bar(s.temp)}
             {limit_note(s.limit)}
             {checked_note(checked)}
             {extra}
@@ -83,6 +100,7 @@ pub fn gpu_card(setting: Option<GpuSetting>, checked: bool, extra: impl IntoView
             {row("mem_clock", move || mhz(s.mem))}
             {row("oc_voltage", move || format!("{}%", num_str(s.voltage)))}
             {row("oc_temp", move || degrees(s.temp))}
+            {thermal_bar(s.temp)}
             {limit_note(s.limit)}
             {checked_note(checked)}
             {extra}
@@ -109,11 +127,21 @@ pub fn ram_card(ram: RamSetting) -> impl IntoView {
 }
 
 pub fn power_card(watts: f64, psu_watts: f64, low: bool) -> impl IntoView {
+    let pct = if psu_watts > 0.0 {
+        (watts / psu_watts * 100.0).clamp(0.0, 100.0)
+    } else {
+        0.0
+    };
+    let fill = if low { "bg-warn" } else { "bg-accent" };
     card(
         icons::ZAP,
         "oc_psu",
         view! {
-            <div class="font-medium">{move || tr_args("oc_power", &[&num_str(watts.round()), &num_str(psu_watts)])}</div>
+            <div class="font-medium spec-val">{move || tr_args("oc_power", &[&num_str(watts.round()), &num_str(psu_watts)])}</div>
+            <div class="lab-only relative h-2 rounded-[2px] bg-raised border border-line overflow-hidden" aria-hidden="true">
+                <div class=format!("h-full {fill}") style=format!("width: {pct:.1}%")></div>
+                <div class="psu-limit-mark"></div>
+            </div>
             {low.then(|| note("oc_power_low", true))}
         },
     )
@@ -125,7 +153,7 @@ pub fn score_card(stock: (Score, Option<Cinebench>), tuned: (Score, Option<Cineb
         view! {
             <div class="flex justify-between gap-2">
                 <span class="text-dim">{move || if key.is_empty() { label.to_string() } else { format!("{label} · {}", tr(key)) }}</span>
-                <span class="font-medium" dir="auto">{format!("{} → {}", format_number(before), format_number(after))}</span>
+                <span class="font-medium spec-val" dir="auto">{format!("{} → {}", format_number(before), format_number(after))}</span>
             </div>
         }
     };

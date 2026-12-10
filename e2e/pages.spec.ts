@@ -273,3 +273,24 @@ test("reset puts the open tab back to its start", async ({ page }) => {
   await page.goto("/help");
   await expect(reset).toHaveCount(0);
 });
+
+test("defaults to the redesigned UI and switches to classic mode and back", async ({ page }) => {
+  await page.goto("/calculator");
+  await expect(page.locator("html")).not.toHaveClass(/\bclassic\b/);
+  await expect(page.locator("#favicon")).toHaveAttribute("href", "/icon.svg");
+  const toggle = page.locator("header").getByRole("switch", { name: "Classic UI" });
+  await expect(toggle).toHaveAttribute("aria-checked", "false");
+  await toggle.click();
+  await expect(page.locator("html")).toHaveClass(/\bclassic\b/);
+  await expect(page.locator("#favicon")).toHaveAttribute("href", "/icon-classic.svg");
+  await expect(toggle).toHaveAttribute("aria-checked", "true");
+  expect(await page.evaluate(() => localStorage.getItem("pcbs2_classic"))).toBe("true");
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/\bclassic\b/);
+  await expect(page.locator("#favicon")).toHaveAttribute("href", "/icon-classic.svg");
+  await expect(toggle).toHaveAttribute("aria-checked", "true");
+  await toggle.click();
+  await expect(page.locator("html")).not.toHaveClass(/\bclassic\b/);
+  await expect(page.locator("#favicon")).toHaveAttribute("href", "/icon.svg");
+  expect(await page.evaluate(() => localStorage.getItem("pcbs2_classic"))).toBe("false");
+});

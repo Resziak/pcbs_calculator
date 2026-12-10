@@ -1,4 +1,4 @@
-use pcbs_core::settings::parse_level;
+use pcbs_core::settings::{parse_classic, parse_level};
 
 #[test]
 fn corrupt_saved_level_is_ignored() {
@@ -15,4 +15,12 @@ fn saved_level_round_trips_unchanged() {
     assert!(level.is_sandbox);
     assert_eq!(serde_json::to_string(&level).unwrap(), text);
     assert!(!parse_level(Some("{\"level\":1,\"percent\":0}")).unwrap().is_sandbox);
+}
+
+#[test]
+fn saved_classic_defaults_to_modern_and_parses_true() {
+    assert!(!parse_classic(None));
+    assert!(!parse_classic(Some("false")));
+    assert!(!parse_classic(Some("garbage")));
+    assert!(parse_classic(Some("true")));
 }

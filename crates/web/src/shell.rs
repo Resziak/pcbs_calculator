@@ -8,7 +8,11 @@ use crate::smooth_scroll;
 use crate::text::{lang, set_lang, tr, tr_args};
 use leptos::prelude::*;
 use pcbs_core::i18n::Lang;
+use pcbs_core::settings::parse_classic;
 use wasm_bindgen::prelude::*;
+
+#[derive(Clone, Copy)]
+pub struct ClassicUi(pub RwSignal<bool>);
 
 const TABS: [(&str, &str, Glyph); 6] = [
     ("/calculator", "tab_calculator", icons::CALCULATOR),
@@ -49,6 +53,7 @@ fn GitBadge() -> impl IntoView {
 #[component]
 fn ActionButtons(on_open_settings: Callback<()>, dark: RwSignal<bool>) -> impl IntoView {
     let level = expect_context::<Level>().0;
+    let classic = expect_context::<ClassicUi>().0;
     let toggle = move |event: web_sys::MouseEvent| {
         let next = !browser::root().is_some_and(|r| r.class_list().contains("dark"));
         let button = event.current_target().and_then(|t| t.dyn_into::<web_sys::Element>().ok());
@@ -56,6 +61,15 @@ fn ActionButtons(on_open_settings: Callback<()>, dark: RwSignal<bool>) -> impl I
             browser::set_dark_class(next);
             browser::save("pcbs2_dark", &next.to_string());
             dark.set(next);
+        });
+    };
+    let toggle_classic = move |event: web_sys::MouseEvent| {
+        let next = !browser::root().is_some_and(|r| r.class_list().contains("classic"));
+        let button = event.current_target().and_then(|t| t.dyn_into::<web_sys::Element>().ok());
+        browser::reveal_from(button, move || {
+            browser::set_classic_class(next);
+            browser::save("pcbs2_classic", &next.to_string());
+            classic.set(next);
         });
     };
     let location = use_location();
@@ -77,6 +91,15 @@ fn ActionButtons(on_open_settings: Callback<()>, dark: RwSignal<bool>) -> impl I
                     {move || if l.is_sandbox { tr("sandbox_mode") } else { tr_args("level_badge", &[&l.level.to_string(), &l.percent.to_string()]) }}
                 </button>
             })}
+            <button type="button" role="switch"
+                aria-checked=move || classic.get().to_string()
+                on:click=toggle_classic
+                class="btn lg:w-full lg:justify-between"
+                title=move || tr("classic_ui")
+            >
+                <span class="truncate">{move || tr("classic_ui")}</span>
+                <span aria-hidden="true" class="mini-switch"></span>
+            </button>
             <select id="language" class="btn cursor-pointer lg:w-full" aria-label=move || tr("language") title=move || tr("language")
                 on:change=move |e| { if let Some(next) = Lang::from_tag(&event_target_value(&e)) { set_lang(next); } }
             >
@@ -133,16 +156,25 @@ fn use_dark_mode() -> RwSignal<bool> {
     dark
 }
 
+fn use_classic_mode() -> RwSignal<bool> {
+    let start = parse_classic(browser::load("pcbs2_classic").as_deref());
+    browser::set_classic_class(start);
+    RwSignal::new(start)
+}
+
 #[component]
 pub fn AppShell(on_open_settings: Callback<()>, children: Children) -> impl IntoView {
     let dark = use_dark_mode();
+    let classic = use_classic_mode();
+    provide_context(ClassicUi(classic));
     smooth_scroll::start();
 
     view! {
         <div class="min-h-screen lg:flex">
             <header class="flex flex-wrap items-center gap-3 border-b border-line bg-surface p-4 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:items-stretch lg:overflow-y-auto lg:border-b-0 lg:border-e">
-                <h1 class="flex items-center gap-2 text-base font-medium lg:px-2 lg:pb-3">
-                    <img src="/icon.svg" alt="" class="h-7 w-7"/>
+                <h1 class="flex items-center gap-2.5 text-base font-medium lg:px-2 lg:pb-3">
+                    <img src="/icon.svg" alt="" class="lab-only h-7 w-7 shrink-0"/>
+                    <img src="/icon-classic.svg" alt="" class="classic-only h-7 w-7"/>
                     <span class="hidden sm:inline">"PCBS2 " {move || tr("calculator")}</span>
                     <span class="sm:hidden">"PCBS2"</span>
                 </h1>

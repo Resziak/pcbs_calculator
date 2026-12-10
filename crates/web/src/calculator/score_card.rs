@@ -17,8 +17,8 @@ fn tier_scale(score: Option<(f64, Rank)>) -> impl IntoView {
             let current = score.is_some_and(|s| s.1 == rank);
             view! {
                 <div style=format!("width: {width}%")>
-                    <div class=format!("h-1.5 border-r-2 border-surface {}", if current { "bg-accent" } else { "bg-raised" })></div>
-                    <div class=format!("mt-2 truncate text-xs {}", if current { "font-medium text-accent-ink" } else { "text-muted" })>
+                    <div class=format!("tier-bar h-1.5 border-r-2 border-surface {}", if current { "bg-accent" } else { "bg-raised" })></div>
+                    <div class=format!("tier-label mt-2 truncate text-xs {}", if current { "tier-label-active font-medium text-accent-ink" } else { "text-muted" })>
                         {move || rank_name(rank.name())}
                     </div>
                 </div>
@@ -38,7 +38,7 @@ fn tier_scale(score: Option<(f64, Rank)>) -> impl IntoView {
 
 fn part_score(label: &'static str, value: f64) -> impl IntoView {
     view! {
-        <div>
+        <div class="subscore-cell">
             <div class="text-sm text-muted">{move || tr(label)}</div>
             <div class="font-mono text-2xl">{format_number(value)}</div>
         </div>
@@ -74,10 +74,13 @@ pub fn ScoreCard(
     let benchmarks = TestMode::ALL.map(|m| {
         view! {
             <button type="button" on:click=move |_| on_mode.run(m) aria-pressed=move || (mode.get() == m).to_string()
-                class="flex w-full items-center justify-between gap-3 border-t border-line px-5 py-3 text-sm text-dim transition-colors hover:bg-raised aria-pressed:bg-raised aria-pressed:text-text aria-pressed:shadow-[inset_2px_0_0_var(--accent)]"
+                class="bench-row flex w-full items-center justify-between gap-3 border-t border-line px-5 py-3 text-sm text-dim transition-colors hover:bg-raised aria-pressed:bg-raised aria-pressed:text-text"
             >
                 <span>{benchmark_name(m)}</span>
-                <span class="font-mono">{move || of(m).map_or_else(|| "—".to_string(), |s| format_number(s.total))}</span>
+                <span class="flex items-center gap-2 font-mono">
+                    <span aria-hidden="true" class="lab-only bench-dot h-1.5 w-1.5 rounded-full"></span>
+                    <span>{move || of(m).map_or_else(|| "—".to_string(), |s| format_number(s.total))}</span>
+                </span>
             </button>
         }
     });
@@ -94,10 +97,13 @@ pub fn ScoreCard(
                     Some(s) => view! {
                         <div class="space-y-5">
                             <div>
-                                <div class="font-mono text-6xl font-medium tracking-tight leading-none">{format_number(s.total)}</div>
+                                <div class="flex items-baseline gap-2">
+                                    <div class="font-mono text-6xl font-medium tracking-tight leading-none">{format_number(s.total)}</div>
+                                    <span class="lab-only font-mono text-xs text-muted">{move || tr("bm_pts")}</span>
+                                </div>
                                 <div class="mt-2 text-sm text-dim">{move || tr_args("rank_performance", &[&rank_name(s.rank.name())])}</div>
                             </div>
-                            <div class="flex gap-8">
+                            <div class="subscore-grid">
                                 {move || (!gpu_only.get()).then(|| part_score("cpu_score", s.cpu))}
                                 {part_score("gpu_score", s.gpu)}
                             </div>

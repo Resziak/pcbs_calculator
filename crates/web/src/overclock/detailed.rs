@@ -87,7 +87,7 @@ fn controls(
     });
     let best = tune.with_untracked(|t| t.best).map(|best| {
         view! {
-            <div class="text-xs font-medium text-good">{move || tr_args("oc_best", &[&best_text(best)])}</div>
+            <div class="text-xs font-medium text-good spec-val">{move || tr_args("oc_best", &[&best_text(best)])}</div>
         }
     });
     view! {
