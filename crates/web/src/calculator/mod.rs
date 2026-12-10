@@ -40,14 +40,17 @@ fn card_header(glyph: Glyph, title: &'static str, count: impl Fn() -> String + S
                 <Icon glyph=glyph class="icon"/>
                 <h2>{move || tr(title)}</h2>
             </div>
-            <span class="note">{count}</span>
+            <div class="flex items-center gap-2">
+                <span aria-hidden="true" class="lab-only slot-led h-2 w-2 rounded-full"></span>
+                <span class="note spec-val">{count}</span>
+            </div>
         </div>
     }
 }
 
 fn row(label: &'static str, value: impl Fn() -> String + Send + Sync + 'static) -> impl IntoView {
     view! {
-        <div class="flex justify-between"><span class="text-dim">{move || tr(label)}</span><span class="font-medium" dir="auto">{value}</span></div>
+        <div class="flex justify-between"><span class="text-dim">{move || tr(label)}</span><span class="font-medium spec-val" dir="auto">{value}</span></div>
     }
 }
 
@@ -426,7 +429,7 @@ fn gpu_details(gpu: Gpu, state: RwSignal<CalculatorState>) -> impl IntoView {
         view! {
             <div class="flex justify-between items-center">
                 <span class="text-dim">{move || tr(label)}</span>
-                <span class="font-medium" dir="auto">{shown}</span>
+                <span class="font-medium spec-val" dir="auto">{shown}</span>
             </div>
             <Slider min=base_value max=max.opt() value=Signal::derive(move || or(state.with(get), fallback))
                 on_change=Callback::new(move |v| state.update(|s| set(s, v)))
@@ -522,7 +525,7 @@ fn ram_details(ram: Ram, selected_cpu: Memo<Option<Cpu>>, state: RwSignal<Calcul
             <span class="text-sm text-dim">{move || tr("qty")}</span>
             <button type="button" on:click=move |_| state.update(|s| s.ram_quantity = js_max(1.0, or(s.ram_quantity, 1.0) - 1.0))
                 class=quantity_button aria-label=move || tr("decrease")>"−"</button>
-            <span class="w-6 text-center font-medium">{move || num_str(state.with(|s| or(s.ram_quantity, 1.0)))}</span>
+            <span class="w-6 text-center font-medium spec-val">{move || num_str(state.with(|s| or(s.ram_quantity, 1.0)))}</span>
             <button type="button" on:click=move |_| state.update(|s| s.ram_quantity = js_min(MAX_STICKS, or(s.ram_quantity, 1.0) + 1.0))
                 class=quantity_button aria-label=move || tr("increase")>"+"</button>
         </div>
