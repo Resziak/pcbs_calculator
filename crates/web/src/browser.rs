@@ -58,6 +58,9 @@ pub fn set_classic_class(classic: bool) {
     if let Some(r) = root() {
         let _ = r.class_list().toggle_with_force("classic", classic);
     }
+    if let Some(link) = document().and_then(|d| d.get_element_by_id("favicon")) {
+        let _ = link.set_attribute("href", if classic { "/icon-classic.svg" } else { "/icon.svg" });
+    }
 }
 
 fn get(target: &JsValue, name: &str) -> Option<JsValue> {

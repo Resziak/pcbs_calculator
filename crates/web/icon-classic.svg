@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#3ecf7a"/>
+  <!-- A processor (the build) holding score bars (the benchmark). -->
+  <g stroke="#03180c" stroke-width="4" stroke-linecap="round" fill="none">
+    <rect x="16" y="16" width="32" height="32" rx="6"/>
+    <path d="M25 9v6M39 9v6M25 49v6M39 49v6M9 25h6M9 39h6M49 25h6M49 39h6"/>
+    <path d="M25 40v-6M32 40V29M39 40V24"/>
+  </g>
+</svg>

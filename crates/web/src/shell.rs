@@ -173,13 +173,8 @@ pub fn AppShell(on_open_settings: Callback<()>, children: Children) -> impl Into
         <div class="min-h-screen lg:flex">
             <header class="flex flex-wrap items-center gap-3 border-b border-line bg-surface p-4 lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:flex-col lg:items-stretch lg:overflow-y-auto lg:border-b-0 lg:border-e">
                 <h1 class="flex items-center gap-2.5 text-base font-medium lg:px-2 lg:pb-3">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                        class="lab-only h-6 w-6 shrink-0 text-accent-ink" aria-hidden="true">
-                        <rect x="4" y="4" width="16" height="16" rx="2"/>
-                        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/>
-                        <path d="M12 8v8M8 12h8"/>
-                    </svg>
-                    <img src="/icon.svg" alt="" class="classic-only h-7 w-7"/>
+                    <img src="/icon.svg" alt="" class="lab-only h-7 w-7 shrink-0"/>
+                    <img src="/icon-classic.svg" alt="" class="classic-only h-7 w-7"/>
                     <span class="hidden sm:inline">"PCBS2 " {move || tr("calculator")}</span>
                     <span class="sm:hidden">"PCBS2"</span>
                 </h1>
