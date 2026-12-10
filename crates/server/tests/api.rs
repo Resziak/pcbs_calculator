@@ -122,3 +122,17 @@ async fn pages() {
     let (_, headers, _) = call(&app, "GET", "/app-1a2b.js", "").await;
     assert!(headers[header::CACHE_CONTROL].to_str().unwrap().contains("immutable"));
 }
+
+#[test]
+fn crawler_files_list_every_page_and_the_sitemap() {
+    let web = Path::new(env!("CARGO_MANIFEST_DIR")).join("../web");
+    let robots = std::fs::read_to_string(web.join("robots.txt")).unwrap();
+    assert!(robots.contains("Sitemap: https://pcbs2calc.jfra.eu/sitemap.xml"));
+    let sitemap = std::fs::read_to_string(web.join("sitemap.xml")).unwrap();
+    let index = std::fs::read_to_string(web.join("index.html")).unwrap();
+    for page in ["calculator", "build-maker", "upgrader", "will-it-run", "overclock", "data", "help"] {
+        assert!(sitemap.contains(&format!("<loc>https://pcbs2calc.jfra.eu/{page}</loc>")), "{page}");
+        // Visitors without WebAssembly and crawlers get a link to each page.
+        assert!(index.contains(&format!("href=\"/{page}\"")), "{page}");
+    }
+}
