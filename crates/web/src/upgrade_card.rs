@@ -8,11 +8,13 @@ use pcbs_core::upgrade::{CinebenchUpgrade, UpgradeResult};
 
 fn line(glyph: Glyph, new: bool, text: impl Fn() -> String + Send + Sync + 'static) -> impl IntoView {
     let tone = if new { "text-good" } else { "text-text" };
+    let cell = if new { "bom-cell bom-cell-new" } else { "bom-cell" };
     view! {
-        <div class="flex items-center gap-2 text-sm">
+        <div class=cell>
             <Icon glyph=glyph class="icon"/>
-            <div>
-                <div class=format!("font-medium {tone}")>{text}</div>
+            <div class="min-w-0 flex items-center gap-2">
+                {new.then(|| view! { <span aria-hidden="true" class="lab-only h-1.5 w-1.5 shrink-0 rounded-full bg-good"></span> })}
+                <div class=format!("font-medium break-words {tone}")>{text}</div>
             </div>
         </div>
     }
@@ -47,7 +49,7 @@ pub fn UpgradeCard(result: UpgradeResult, label: &'static str) -> impl IntoView 
                 </span>
                 <div class="flex items-center gap-2">
                     <span class="text-xs text-muted">{move || tr("bu_upgrade_cost")}":"</span>
-                    <span class="text-lg font-medium text-text" dir="auto">{format!("${}", format_number(r.cost))}</span>
+                    <span class="text-lg font-medium text-text spec-val" dir="auto">{format!("${}", format_number(r.cost))}</span>
                 </div>
             </div>
 
@@ -62,9 +64,9 @@ pub fn UpgradeCard(result: UpgradeResult, label: &'static str) -> impl IntoView 
                     <div class="flex items-center gap-2">
                         <Icon glyph=icons::TRENDING_UP class="icon"/>
                         <span class="text-sm text-muted">{move || tr("bm_3dmark_score")}":"</span>
-                        <span class="text-base font-medium text-text">{format_number(r.new_total_score)}</span>
-                        <span class="note line-through">{format_number(r.old_total_score)}</span>
-                        <span class="text-sm font-medium text-good">{format!("+{}", format_number(r.score_delta))}</span>
+                        <span class="text-base font-medium text-text spec-val">{format_number(r.new_total_score)}</span>
+                        <span class="note line-through spec-val">{format_number(r.old_total_score)}</span>
+                        <span class="text-sm font-medium text-good spec-val">{format!("+{}", format_number(r.score_delta))}</span>
                     </div>
                 </div>
                 <span class="badge">
@@ -92,8 +94,8 @@ pub fn CinebenchUpgradeCard(result: CinebenchUpgrade, label: &'static str, targe
         view! {
             <div class="flex items-center gap-2">
                 <span class="text-sm text-muted">{move || tr(name)}":"</span>
-                <span class=format!("text-base text-text {}", if targeted { "font-medium" } else { "" })>{format_number(new)}</span>
-                <span class="note line-through">{format_number(old)}</span>
+                <span class=format!("text-base text-text spec-val {}", if targeted { "font-medium" } else { "" })>{format_number(new)}</span>
+                <span class="note line-through spec-val">{format_number(old)}</span>
             </div>
         }
     };
@@ -109,7 +111,7 @@ pub fn CinebenchUpgradeCard(result: CinebenchUpgrade, label: &'static str, targe
                 </span>
                 <div class="flex items-center gap-2">
                     <span class="text-xs text-muted">{move || tr("bu_upgrade_cost")}":"</span>
-                    <span class="text-lg font-medium text-text" dir="auto">{format!("${}", format_number(r.cost))}</span>
+                    <span class="text-lg font-medium text-text spec-val" dir="auto">{format!("${}", format_number(r.cost))}</span>
                 </div>
             </div>
 
@@ -123,7 +125,7 @@ pub fn CinebenchUpgradeCard(result: CinebenchUpgrade, label: &'static str, targe
                 <span class="text-sm text-muted">"Cinebench"</span>
                 {multi}
                 {single}
-                <span class="text-sm font-medium text-good">{delta}</span>
+                <span class="text-sm font-medium text-good spec-val">{delta}</span>
             </div>
         </div>
     }
