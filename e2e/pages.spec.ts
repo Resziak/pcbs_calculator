@@ -42,6 +42,8 @@ test("calculator shows a score", async ({ page }) => {
   await page.goto("/calculator");
   await pickSystem(page);
   await expect(page.getByText("CPU score", { exact: true }).locator("xpath=following-sibling::div")).toHaveText(/^[\d,.]+$/);
+  // The current rank is an accent chip: its text must not be accent too.
+  await expect(page.locator(".tier-label-active")).toHaveCSS("color", "rgb(11, 12, 14)");
   await expectEightSticks(page);
 });
 

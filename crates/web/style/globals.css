@@ -301,6 +301,8 @@ html:not(.classic) .classic-only {
   .bom-cell { @apply flex items-center gap-2 text-sm; }
   .cb-card { @apply flex flex-wrap items-center justify-between gap-4; }
   .cb-list { @apply flex gap-8; }
+  /* Set here, not as a utility: a utility would beat the accent chip below and hide the text. */
+  .tier-label-active { @apply text-accent-ink; }
   .classic .bench-row[aria-pressed="true"] { @apply shadow-[inset_2px_0_0_var(--accent)]; }
 
   /* Precision Hardware Lab component overrides (disabled when html.classic is set). */

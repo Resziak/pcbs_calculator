@@ -18,7 +18,7 @@ fn tier_scale(score: Option<(f64, Rank)>) -> impl IntoView {
             view! {
                 <div style=format!("width: {width}%")>
                     <div class=format!("tier-bar h-1.5 border-r-2 border-surface {}", if current { "bg-accent" } else { "bg-raised" })></div>
-                    <div class=format!("tier-label mt-2 truncate text-xs {}", if current { "tier-label-active font-medium text-accent-ink" } else { "text-muted" })>
+                    <div class=format!("tier-label mt-2 truncate text-xs {}", if current { "tier-label-active font-medium" } else { "text-muted" })>
                         {move || rank_name(rank.name())}
                     </div>
                 </div>
