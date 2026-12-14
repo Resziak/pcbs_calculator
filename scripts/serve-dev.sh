@@ -12,6 +12,6 @@ trap stop EXIT
 trap 'exit 130' INT TERM
 scripts/cargo.sh cargo build -p server -p seed
 scripts/cargo.sh target/debug/seed target/parts.db >/dev/null
-CARGO_DOCKER_ARGS="-d --network host --name pcbs-dev-api -e SQLITE_PATH=/work/target/parts.db -e PORT=$api" scripts/cargo.sh target/debug/server >/dev/null
+CARGO_DOCKER_ARGS="-d --network host --name pcbs-dev-api -e SQLITE_PATH=/work/target/parts.db -e PORT=$api -e FEEDBACK_PATH=/work/target/feedback.jsonl" scripts/cargo.sh target/debug/server >/dev/null
 CARGO_DOCKER_ARGS="--init --network host --name pcbs-dev-web" scripts/cargo.sh trunk serve --config crates/web/Trunk.toml \
   --address 127.0.0.1 --port "$port" --proxy-backend "http://127.0.0.1:$api/api/" --watch /work/crates/web --watch /work/crates/core

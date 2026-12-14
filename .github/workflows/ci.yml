@@ -75,6 +75,7 @@ jobs:
           tags: pcbs-calculator:local
           cache-from: type=gha
           cache-to: ${{ github.ref == 'refs/heads/main' && 'type=gha,mode=max' || '' }}
+      - run: mkdir feedback && sudo chown 10001 feedback
       - run: docker compose up -d --no-build
       - run: scripts/smoke.sh
       - name: Browser tests

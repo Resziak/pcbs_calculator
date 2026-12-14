@@ -296,3 +296,14 @@ test("defaults to the redesigned UI and switches to classic mode and back", asyn
   await expect(page.locator("#favicon")).toHaveAttribute("href", "/icon.svg");
   expect(await page.evaluate(() => localStorage.getItem("pcbs2_classic"))).toBe("false");
 });
+
+test("a feedback message is sent", async ({ page }) => {
+  await page.goto("/calculator");
+  await page.getByRole("button", { name: "Feedback", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Your message").fill("Sent by the browser tests");
+  await dialog.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(dialog.getByRole("status")).toHaveText("Thank you, your message was sent.");
+  await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(dialog).toBeHidden();
+});
