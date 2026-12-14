@@ -1,4 +1,5 @@
 pub mod db;
+mod feedback;
 
 use axum::body::{Body, Bytes};
 use axum::extract::{DefaultBodyLimit, Query, Request, State};
@@ -80,16 +81,23 @@ async fn cache_headers(request: Request, next: Next) -> Response {
     response
 }
 
-pub fn router(store: Arc<Store>, web_dir: PathBuf) -> Router {
+/// Without a `feedback` file the app cannot send reports.
+pub fn router(store: Arc<Store>, web_dir: PathBuf, feedback: Option<PathBuf>) -> Router {
     let index = ServeFile::new(web_dir.join("index.html")).precompressed_br().precompressed_gzip();
     let files = ServeDir::new(web_dir).precompressed_br().precompressed_gzip().fallback(index);
+    let inbox = feedback.map_or_else(Router::new, |path| {
+        Router::new()
+            .route("/api/feedback", post(feedback::receive))
+            .with_state(feedback::Inbox::new(path))
+    });
     let api = Router::new()
         .route("/api/parts", get(parts))
         .route("/api/build-maker", post(build_maker))
         .route("/api/{*rest}", any(|| async { StatusCode::NOT_FOUND }))
+        .with_state(store)
+        .merge(inbox)
         .layer(DefaultBodyLimit::max(MAX_BODY))
-        .layer(CompressionLayer::new())
-        .with_state(store);
+        .layer(CompressionLayer::new());
     let pages = Router::new()
         .route("/", get(|| async { Redirect::temporary("/calculator") }))
         .fallback_service(files)

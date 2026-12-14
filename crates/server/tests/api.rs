@@ -25,7 +25,8 @@ fn app() -> (tempfile::TempDir, Router, Arc<Store>) {
     std::fs::write(web.join("index.html"), "<!doctype html><title>t</title>").unwrap();
     std::fs::write(web.join("app-1a2b.js"), "1").unwrap();
     let store = Arc::new(Store::open(&db).unwrap());
-    (tmp, server::router(store.clone(), web), store)
+    let feedback = tmp.path().join("feedback.jsonl");
+    (tmp, server::router(store.clone(), web, Some(feedback)), store)
 }
 
 async fn call(app: &Router, method: &str, uri: &str, body: &str) -> (StatusCode, axum::http::HeaderMap, Vec<u8>) {
@@ -135,4 +136,72 @@ fn crawler_files_list_every_page_and_the_sitemap() {
         // Visitors without WebAssembly and crawlers get a link to each page.
         assert!(index.contains(&format!("href=\"/{page}\"")), "{page}");
     }
+}
+
+fn report(message: &str) -> Value {
+    json!({"kind": "bug", "message": message, "contact": "", "page": "/calculator", "lang": "en", "version": "1.0.0", "website": ""})
+}
+
+async fn send(app: &Router, report: &Value) -> StatusCode {
+    call(app, "POST", "/api/feedback", &report.to_string()).await.0
+}
+
+fn saved(tmp: &tempfile::TempDir) -> Vec<Value> {
+    let text = std::fs::read_to_string(tmp.path().join("feedback.jsonl")).unwrap_or_default();
+    text.lines().map(|line| serde_json::from_str(line).unwrap()).collect()
+}
+
+#[tokio::test]
+async fn a_report_is_kept_as_one_line() {
+    let (tmp, app, _) = app();
+    assert_eq!(send(&app, &report("  first\nsecond  ")).await, StatusCode::NO_CONTENT);
+    let lines = saved(&tmp);
+    assert_eq!(lines.len(), 1);
+    assert_eq!(lines[0]["message"], "first\nsecond");
+    assert_eq!(lines[0]["kind"], "bug");
+    assert_eq!(lines[0]["page"], "/calculator");
+    assert!(lines[0]["time"].as_u64().unwrap() > 0);
+    assert!(lines[0].get("website").is_none());
+}
+
+#[tokio::test]
+async fn bad_reports_and_bots_leave_nothing() {
+    let (tmp, app, _) = app();
+    let mut unknown = report("x");
+    unknown["kind"] = json!("praise");
+    let mut long_contact = report("x");
+    long_contact["contact"] = json!("c".repeat(201));
+    let mut long_page = report("x");
+    long_page["page"] = json!("p".repeat(101));
+    for bad in [report("   "), report(&"x".repeat(2001)), unknown, long_contact, long_page, json!({})] {
+        assert_eq!(send(&app, &bad).await, StatusCode::BAD_REQUEST, "{bad}");
+    }
+    let mut bot = report("buy now");
+    bot["website"] = json!("http://spam.example");
+    assert_eq!(send(&app, &bot).await, StatusCode::NO_CONTENT);
+    assert!(saved(&tmp).is_empty());
+}
+
+#[tokio::test]
+async fn reports_are_capped_per_minute_and_by_file_size() {
+    let (tmp, router, _) = app();
+    for _ in 0..20 {
+        assert_eq!(send(&router, &report("again")).await, StatusCode::NO_CONTENT);
+    }
+    assert_eq!(send(&router, &report("again")).await, StatusCode::TOO_MANY_REQUESTS);
+    assert_eq!(saved(&tmp).len(), 20);
+
+    let (tmp, router, _) = app();
+    std::fs::write(tmp.path().join("feedback.jsonl"), vec![b'x'; 5 * 1024 * 1024]).unwrap();
+    assert_eq!(send(&router, &report("full")).await, StatusCode::SERVICE_UNAVAILABLE);
+}
+
+#[tokio::test]
+async fn feedback_is_off_without_a_file_and_says_when_it_cannot_write() {
+    let (tmp, _, store) = app();
+    let web = tmp.path().join("web");
+    let off = server::router(store.clone(), web.clone(), None);
+    assert_eq!(send(&off, &report("x")).await, StatusCode::NOT_FOUND);
+    let broken = server::router(store, web, Some(tmp.path().join("missing/feedback.jsonl")));
+    assert_eq!(send(&broken, &report("x")).await, StatusCode::INTERNAL_SERVER_ERROR);
 }

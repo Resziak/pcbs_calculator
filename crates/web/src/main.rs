@@ -9,6 +9,7 @@ mod build_maker;
 mod calculator;
 mod custom;
 mod data;
+mod feedback;
 mod help;
 mod icons;
 mod level_modal;

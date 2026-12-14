@@ -2,6 +2,7 @@
 use crate::app::{Level, Reset};
 use crate::browser;
 use crate::custom;
+use crate::feedback::FeedbackModal;
 use crate::icons::{self, Glyph, Icon};
 use crate::location::use_location;
 use crate::smooth_scroll;
@@ -51,7 +52,7 @@ fn GitBadge() -> impl IntoView {
 }
 
 #[component]
-fn ActionButtons(on_open_settings: Callback<()>, dark: RwSignal<bool>) -> impl IntoView {
+fn ActionButtons(on_open_settings: Callback<()>, dark: RwSignal<bool>, feedback: RwSignal<bool>) -> impl IntoView {
     let level = expect_context::<Level>().0;
     let classic = expect_context::<ClassicUi>().0;
     let toggle = move |event: web_sys::MouseEvent| {
@@ -99,6 +100,10 @@ fn ActionButtons(on_open_settings: Callback<()>, dark: RwSignal<bool>) -> impl I
             >
                 <span class="truncate">{move || tr("classic_ui")}</span>
                 <span aria-hidden="true" class="mini-switch"></span>
+            </button>
+            <button type="button" on:click=move |_| feedback.set(true) class="btn lg:w-full lg:justify-start" title=move || tr("feedback") aria-label=move || tr("feedback")>
+                <Icon glyph=icons::MESSAGE class="h-4 w-4"/>
+                <span class="hidden lg:inline">{move || tr("feedback")}</span>
             </button>
             <select id="language" class="btn cursor-pointer lg:w-full" aria-label=move || tr("language") title=move || tr("language")
                 on:change=move |e| { if let Some(next) = Lang::from_tag(&event_target_value(&e)) { set_lang(next); } }
@@ -168,6 +173,7 @@ pub fn AppShell(on_open_settings: Callback<()>, children: Children) -> impl Into
     let classic = use_classic_mode();
     provide_context(ClassicUi(classic));
     smooth_scroll::start();
+    let feedback = RwSignal::new(false);
 
     view! {
         <div class="min-h-screen lg:flex">
@@ -178,7 +184,7 @@ pub fn AppShell(on_open_settings: Callback<()>, children: Children) -> impl Into
                     <span class="hidden sm:inline">"PCBS2 " {move || tr("calculator")}</span>
                     <span class="sm:hidden">"PCBS2"</span>
                 </h1>
-                <ActionButtons on_open_settings=on_open_settings dark=dark/>
+                <ActionButtons on_open_settings=on_open_settings dark=dark feedback=feedback/>
                 <nav class="grid w-full grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
                     <NavTabs/>
                 </nav>
@@ -187,6 +193,7 @@ pub fn AppShell(on_open_settings: Callback<()>, children: Children) -> impl Into
             <main class="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
                 <div class="mx-auto max-w-[100rem]">{children()}</div>
             </main>
+            {move || feedback.get().then(|| view! { <FeedbackModal on_close=Callback::new(move |()| feedback.set(false))/> })}
         </div>
     }
 }

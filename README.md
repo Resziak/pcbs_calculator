@@ -45,6 +45,22 @@ cp docker-compose.override.example.yml docker-compose.override.yml
 
 Open http://localhost:3100. It is reachable from this machine only and restarts with Docker until you run `docker compose down`.
 
+**Feedback:** the **Feedback** button saves each bug report or idea as one line in `feedback/feedback.jsonl`, which git ignores. Create the folder once, before starting the app, so that it can write there:
+
+```bash
+mkdir -p feedback && sudo chown 10001 feedback
+```
+
+For a push notification per report through [ntfy](https://ntfy.sh), put this in `.env` (also ignored by git) and run `docker compose up -d` again:
+
+```bash
+COMPOSE_PROFILES=notify
+NTFY_URL=https://ntfy.sh/your-long-random-topic
+# NTFY_TOKEN=only-if-your-ntfy-server-needs-one
+```
+
+Anyone who knows a topic on ntfy.sh can read it, and the report text passes through that server. Use a long random name, or run your own ntfy server.
+
 **Parts data** lives in `data/pcbs2/` as JSON, generated from the game's own files. [docs/game-formulas.md](docs/game-formulas.md) says how to regenerate it and which formulas have been checked. After changing it, run `docker compose up -d --build` again. To load newer or modded parts without rebuilding, use the **Parts data** page (see the Manual); a game update that changes the score or overclock formulas still needs a new version of the app.
 
 ## Development

@@ -12,7 +12,7 @@ wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
 web-sys = { version = "0.3", features = [
   "Window", "Document", "Element", "HtmlElement", "HtmlInputElement", "HtmlSelectElement", "Node", "DomTokenList",
-  "Storage", "Navigator", "History", "Location", "MediaQueryList", "UrlSearchParams", "Event", "EventTarget",
+  "Storage", "Navigator", "History", "Location", "MediaQueryList", "UrlSearchParams", "Event", "EventTarget", "SubmitEvent",
   "File", "FileList", "Blob", "MouseEvent", "WheelEvent", "PointerEvent", "DomRect", "AddEventListenerOptions",
 ] }
 gloo-net = { version = "0.8", default-features = false, features = ["http"] }

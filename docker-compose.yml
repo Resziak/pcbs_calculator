@@ -10,3 +10,26 @@ services:
     security_opt: ["no-new-privileges:true"]
     mem_limit: 256m
     pids_limit: 64
+    environment:
+      FEEDBACK_PATH: /app/feedback/feedback.jsonl
+    # Reports from the app. The folder must be writable by user 10001, see the README.
+    volumes:
+      - ./feedback:/app/feedback
+
+  # Push notification for each report. Off unless .env asks for it, see the README.
+  feedback-notify:
+    image: curlimages/curl:8.17.0
+    profiles: [notify]
+    entrypoint: ["/bin/sh", "/feedback-notify.sh"]
+    environment:
+      NTFY_URL: ${NTFY_URL:-}
+      NTFY_TOKEN: ${NTFY_TOKEN:-}
+    volumes:
+      - ./feedback:/feedback:ro
+      - ./scripts/feedback-notify.sh:/feedback-notify.sh:ro
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 32m
+    pids_limit: 16
