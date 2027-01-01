@@ -1,5 +1,5 @@
 # Toolchain; scripts/cargo.sh uses this stage on its own.
-FROM rust:1.100-alpine AS toolchain
+FROM rust:1.101-alpine AS toolchain
 RUN apk add --no-cache musl-dev curl brotli libstdc++ libgcc \
  && rustup target add wasm32-unknown-unknown \
  && rustup component add clippy rustfmt \
