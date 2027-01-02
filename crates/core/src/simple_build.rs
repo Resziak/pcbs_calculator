@@ -1,6 +1,7 @@
 //! The "simple" build search (CPU, GPU and RAM only) run in the browser.
 use crate::cinebench::{self, Cinebench, Target};
 use crate::compat::{fits, Part, Picks};
+use crate::js::Js;
 use crate::overclock::preset::processor_watts;
 use crate::rules::{available, supports_sli, LevelSettings};
 use crate::scoring::{combine, estimate_cpu_score, estimate_gpu_score};
@@ -8,6 +9,7 @@ use crate::types::*;
 use indexmap::IndexMap;
 use serde::Deserialize;
 use std::cmp::Ordering;
+use std::collections::HashSet;
 
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
@@ -23,6 +25,8 @@ pub struct SimpleRequest {
     pub min_ram_gb: f64,
     /// "cb_multi" or "cb_single"; anything else means 3DMark.
     pub target: String,
+    /// The cheapest builds that reach the 3DMark target, not the strongest. Cinebench builds always are.
+    pub cheapest: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -59,20 +63,40 @@ pub fn search(catalog: &Catalog, r: &SimpleRequest) -> Vec<SimpleBuild> {
         return cinebench_builds(catalog, r, budget);
     }
     let settings = r.level_settings;
+    // How much of the budget one part may take. The cheapest build must not depend on the budget.
+    let share = |usual: f64| if r.cheapest { 1.0 } else { usual };
+    // A mod part without a price would always be the cheapest.
+    let priced = |price: &Js| !r.cheapest || price.num() > 0.0;
     let cpus: Vec<&Cpu> = catalog
         .cpus
         .iter()
-        .filter(|c| !(c.price.num() > budget * 0.6) && !(r.cpu_oc && !c.can_overclock.truthy()) && available(&c.level, &c.percent_through, settings))
+        .filter(|c| {
+            priced(&c.price)
+                && !(c.price.num() > budget * share(0.6))
+                && !(r.cpu_oc && !c.can_overclock.truthy())
+                && available(&c.level, &c.percent_through, settings)
+        })
         .collect();
     let gpus: Vec<&Gpu> = catalog
         .gpus
         .iter()
-        .filter(|g| !g.needs_loop() && !(r.use_sli && !supports_sli(g)) && !(g.price.num() > budget * 0.6) && available(&g.level, &g.percent_through, settings))
+        .filter(|g| {
+            !g.needs_loop()
+                && !(r.use_sli && !supports_sli(g))
+                && priced(&g.price)
+                && !(g.price.num() > budget * share(0.6))
+                && available(&g.level, &g.percent_through, settings)
+        })
         .collect();
     let rams: Vec<&Ram> = catalog
         .rams
         .iter()
-        .filter(|m| !(m.total_size_gb.num() < r.min_ram_gb) && !(m.price.num() > budget * 0.2) && available(&m.level, &m.percent_through, settings))
+        .filter(|m| {
+            !(m.total_size_gb.num() < r.min_ram_gb)
+                && priced(&m.price)
+                && !(m.price.num() > budget * share(0.2))
+                && available(&m.level, &m.percent_through, settings)
+        })
         .collect();
 
     let gpu_qty = if r.use_sli { 2.0 } else { 1.0 };
@@ -83,7 +107,7 @@ pub fn search(catalog: &Catalog, r: &SimpleRequest) -> Vec<SimpleBuild> {
         .map(|g| (g.price.num() * gpu_qty, estimate_gpu_score(g, gpu_qty, r.gpu_oc, TestMode::Standard)))
         .collect();
     let ram_prices: Vec<f64> = rams.iter().map(|m| m.price.num() * ram_qty).collect();
-    // One entry per CPU and GPU pair: the RAM giving the highest score.
+    // One entry per CPU and GPU pair: the RAM giving the highest score, or the lowest price.
     let mut found: IndexMap<(&str, &str), Found> = IndexMap::new();
     for &cpu in &cpus {
         let cpu_price = cpu.price.num();
@@ -103,7 +127,10 @@ pub fn search(catalog: &Catalog, r: &SimpleRequest) -> Vec<SimpleBuild> {
                 if score.total < r.target_score || (r.score_offset > 0.0 && score.total > r.target_score + r.score_offset) {
                     continue;
                 }
-                if best.as_ref().is_none_or(|e| score.total > e.score.total) {
+                if best
+                    .as_ref()
+                    .is_none_or(|e| if r.cheapest { price < e.price } else { score.total > e.score.total })
+                {
                     best = Some(Found { cpu, gpu, ram, price, score });
                 }
             }
@@ -113,7 +140,18 @@ pub fn search(catalog: &Catalog, r: &SimpleRequest) -> Vec<SimpleBuild> {
         }
     }
 
-    diverse(found.into_values().collect(), 10)
+    let mut found: Vec<Found> = found.into_values().collect();
+    let chosen = if r.cheapest {
+        // One build for each CPU, as for a Cinebench target.
+        found.sort_by(|a, b| a.price.total_cmp(&b.price));
+        let mut used = HashSet::new();
+        found.retain(|f| used.insert(f.cpu.id.as_str()));
+        found.truncate(10);
+        found
+    } else {
+        diverse(found, 10)
+    };
+    chosen
         .into_iter()
         .map(|f| SimpleBuild {
             cpu: f.cpu.clone(),

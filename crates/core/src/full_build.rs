@@ -39,6 +39,8 @@ pub struct FullRequest {
     pub water_gpu: Js,
     pub water_ram: Js,
     pub water_mobo: Js,
+    /// The cheapest builds that reach the 3DMark target, not the strongest. Cinebench builds always are.
+    pub cheapest: Js,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -351,6 +353,129 @@ fn cinebench_builds(
     FullResponse { builds }
 }
 
+/// A build with a 3DMark score, as the API sends it.
+fn three_d_build(
+    (cpu, gpu, ram, mb): (&Cpu, &Gpu, &Ram, &Motherboard),
+    rest: Rest,
+    gpu_qty: f64,
+    total_price: f64,
+    score: Score,
+    watts: f64,
+    water: &Water,
+) -> Build {
+    Build {
+        cpu: summary!(cpu),
+        gpu: summary!(gpu),
+        ram: summary!(ram, total_size_gb, frequency),
+        ram_qty: 2.0,
+        gpu_qty,
+        motherboard: summary!(mb, motherboard_size),
+        cooler: summary!(rest.cooler),
+        psu: summary!(rest.psu, wattage),
+        case: summary!(rest.case),
+        storage: summary!(rest.drive, size_gb),
+        total_price,
+        loop_parts: water.parts(gpu, gpu_qty, mb, rest.radiator),
+        cpu_score: score.cpu,
+        gpu_score: score.gpu,
+        total_score: score.total,
+        rank: score.rank.name().into(),
+        total_tdp: watts,
+        cinebench: None,
+    }
+}
+
+/// The cheapest build for each CPU that reaches the 3DMark target, the cheapest five first.
+// shortcut: cooler and supply are taken cheapest first, not weighed against the case they need;
+// try every pair in `Shelves::complete` if a cheaper build is ever reported.
+fn cheapest_builds(
+    budget: f64,
+    (target, offset): (f64, f64),
+    o: &Options,
+    mode: TestMode,
+    candidates: Candidates,
+    shelves: &Shelves,
+    water: &Water,
+) -> FullResponse {
+    const SHOWN: usize = 5;
+    let ram_qty = 2.0;
+    let mut gpus: Vec<(&Gpu, f64, f64)> = candidates
+        .gpus
+        .into_iter()
+        .filter(|g| g.price.num() > 0.0)
+        .map(|g| (g, water.card_price(g) * o.gpu_qty, estimate_gpu_score(g, o.gpu_qty, o.gpu_oc, mode)))
+        .collect();
+    gpus.sort_by(|a, b| a.1.total_cmp(&b.1));
+    let rams = cheapest_first(candidates.rams.into_iter().filter(|r| r.price.num() > 0.0).collect(), |r: &Ram| &r.price);
+    let cpus = cheapest_first(candidates.cpus.into_iter().filter(|c| c.price.num() > 0.0).collect(), |c: &Cpu| &c.price);
+    let (Some(ram), Some(psu), Some(drive)) = (rams.first(), shelves.psus.first(), shelves.drives.first()) else {
+        return FullResponse::default();
+    };
+    let least_rest = ram.price.num() * ram_qty + psu.price.num() + drive.price.num();
+
+    let mut builds: Vec<Build> = Vec::new();
+    for cpu in cpus {
+        let Some(mbs) = candidates.boards.get(&key(&cpu.cpu_socket)) else { continue };
+        let mbs = cheapest_first(mbs.iter().copied().filter(|m| m.price.num() > 0.0).collect(), |m: &Motherboard| &m.price);
+        let Some(least_mb) = mbs.first().map(|m| m.price.num()) else { continue };
+        let memory: Vec<(&Ram, f64)> = rams
+            .iter()
+            .filter(|ram| fits(&Picks::default().with(Part::Cpu(cpu)).with(Part::Ram(ram))))
+            .map(|&ram| (ram, estimate_cpu_score(cpu, ram, ram_qty, o.cpu_oc, mode)))
+            .collect();
+        // Dearer than this cannot be shown.
+        let mut limit = if builds.len() < SHOWN { budget } else { builds[SHOWN - 1].total_price };
+        let mut best: Option<Build> = None;
+        for &(gpu, gpu_price, gpu_score) in &gpus {
+            if cpu.price.num() + gpu_price + least_mb + least_rest > limit {
+                break;
+            }
+            let watts = processor_watts(cpu, gpu, o.gpu_qty, o.cpu_oc, o.gpu_oc);
+            // Dearer memory of the same kind changes nothing but the price.
+            let mut tried = Vec::new();
+            for &(ram, cpu_score) in &memory {
+                let score = combine(cpu_score, gpu_score);
+                let ddr = extra::ram_ddr(&ram.id).map(|d| d as u8);
+                if score.total < target || (offset > 0.0 && score.total > target + offset) || tried.contains(&ddr) {
+                    continue;
+                }
+                tried.push(ddr);
+                let chosen = Picks {
+                    gpu_qty: o.gpu_qty,
+                    sticks: ram_qty,
+                    ..Picks::default()
+                }
+                .with(Part::Cpu(cpu))
+                .with(Part::Gpu(gpu))
+                .with(Part::Ram(ram));
+                for &mb in &mbs {
+                    let core = cpu.price.num() + gpu_price + ram.price.num() * ram_qty + mb.price.num();
+                    if core > limit {
+                        break;
+                    }
+                    let core = core + water.price(mb);
+                    let chosen = chosen.with(Part::Motherboard(mb));
+                    if core > limit || !fits(&chosen) {
+                        continue;
+                    }
+                    let Some(rest) = shelves.complete(chosen, mb, watts + 100.0, limit - core) else {
+                        continue;
+                    };
+                    let total_price = core + rest.price();
+                    if best.as_ref().is_none_or(|b| total_price < b.total_price) {
+                        limit = total_price;
+                        best = Some(three_d_build((cpu, gpu, ram, mb), rest, o.gpu_qty, total_price, score, watts, water));
+                    }
+                }
+            }
+        }
+        builds.extend(best);
+        builds.sort_by(|a, b| a.total_price.total_cmp(&b.total_price));
+        builds.truncate(SHOWN);
+    }
+    FullResponse { builds }
+}
+
 pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
     let or_default = |v: &Js, d: f64| if v.is_missing() { d } else { v.num() };
     let budget = or_default(&request.budget, 0.0);
@@ -369,6 +494,9 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
     let target_kind = Target::parse(&request.target.text());
     let for_cinebench = target_kind != Target::ThreeDMark;
     let use_sli = request.use_sli.truthy() && !for_cinebench;
+    let cheapest = request.cheapest.truthy() && !for_cinebench;
+    // How much of the budget one part may take. The cheapest build must not depend on the budget.
+    let share = |usual: f64| if cheapest { 1.0 } else { usual };
     let o = Options {
         cpu_oc: request.cpu_oc.truthy(),
         gpu_oc: request.gpu_oc.truthy() && !for_cinebench,
@@ -426,7 +554,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
         .filter(|c| {
             !wanted(&request.socket, &c.cpu_socket)
                 && !(request.cpu_brand.truthy() && request.cpu_brand.as_str() != Some(c.manufacturer.as_str()))
-                && !(c.price.num() > budget * if for_cinebench { 1.0 } else { 0.35 })
+                && !(c.price.num() > budget * if for_cinebench { 1.0 } else { share(0.35) })
                 && !(o.cpu_oc && !c.can_overclock.truthy())
                 && !locked(&c.level, &c.percent_through)
         })
@@ -448,7 +576,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
                 !g.needs_loop()
             }) && (chip.is_empty() || g.chipset.text().to_lowercase().contains(&chip.to_lowercase()))
                 && !(use_sli && !supports_sli(g))
-                && !(g.price.num() > budget * 0.40)
+                && !(g.price.num() > budget * share(0.40))
                 && !locked(&g.level, &g.percent_through)
         })
         .collect();
@@ -457,7 +585,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
         .iter()
         .filter(|r| {
             !(r.total_size_gb.num() < min_ram)
-                && !(r.price.num() * 2.0 > budget * 0.10)
+                && !(r.price.num() * 2.0 > budget * share(0.10))
                 && !locked(&r.level, &r.percent_through)
                 && (!water_ram || blocks().ram.contains(&r.id))
         })
@@ -466,7 +594,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
         !wanted(&request.socket, &m.cpu_socket)
             && !wanted(&request.mobo_size, &m.motherboard_size)
             // So few boards take water, all dear ones, that the usual share would rule them out.
-            && !(m.price.num() > budget * if water_mobo { 1.0 } else { 0.18 })
+            && !(m.price.num() > budget * if water_mobo { 1.0 } else { share(0.18) })
             && (!water_mobo || takes_water(&m.id))
             && !(o.cpu_oc && !m.can_overclock.truthy())
             && !locked(&m.level, &m.percent_through)
@@ -476,7 +604,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
         catalog
             .psus
             .iter()
-            .filter(|p| in_range(&p.price, 0.12) && !locked(&p.level, &p.percent_through))
+            .filter(|p| in_range(&p.price, share(0.12)) && !locked(&p.level, &p.percent_through))
             .collect(),
         |p: &Psu| &p.price,
     );
@@ -487,7 +615,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
             .filter(|s| {
                 !wanted(&request.storage_type, &s.kind)
                     && !(request.min_storage_gb.truthy() && s.size_gb.num() < request.min_storage_gb.num())
-                    && !(s.price.num() > budget * 0.08)
+                    && !(s.price.num() > budget * share(0.08))
                     && !locked(&s.level, &s.percent_through)
             })
             .collect(),
@@ -496,17 +624,17 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
     let case_candidates: Vec<&Case> = catalog
         .cases
         .iter()
-        .filter(|c| in_range(&c.price, 0.12) && !locked(&c.level, &c.percent_through))
+        .filter(|c| in_range(&c.price, share(0.12)) && !locked(&c.level, &c.percent_through))
         .collect();
     // In a loop the CPU block stands where the cooler would.
-    let (cooling, share): (&[Cooler], f64) = if water_cpu {
+    let (cooling, cooling_share): (&[Cooler], f64) = if water_cpu {
         (&loop_parts().cpu_blocks, 1.0)
     } else {
-        (&catalog.coolers, 0.08)
+        (&catalog.coolers, share(0.08))
     };
     let cooler_candidates: Vec<&Cooler> = cooling
         .iter()
-        .filter(|c| in_range(&c.price, share) && !locked(&c.level, &c.percent_through))
+        .filter(|c| in_range(&c.price, cooling_share) && !locked(&c.level, &c.percent_through))
         .collect();
     let radiators = looped.then(|| water::radiators(&case_candidates, sold));
     let board_blocks: IndexMap<String, &Cooler> = water
@@ -568,6 +696,17 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
         return cinebench_builds(budget, target_kind, (target, offset), o.cpu_oc, candidates, &shelves, &water);
     }
 
+    let mode = TestMode::parse(&o.mode).unwrap_or_default();
+    if cheapest {
+        let candidates = Candidates {
+            cpus: cpu_candidates,
+            gpus: gpu_candidates,
+            rams: ram_candidates,
+            boards: &mbs_by_socket,
+        };
+        return cheapest_builds(budget, (target, offset), &o, mode, candidates, &shelves, &water);
+    }
+
     const MAX_TOTAL: usize = 200;
     let cpu_count = cpu_candidates.len().min(8);
     if cpu_count == 0 {
@@ -575,7 +714,6 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
     }
     let max_per_cpu = MAX_TOTAL.div_ceil(cpu_count);
 
-    let mode = TestMode::parse(&o.mode).unwrap_or_default();
     let standard = mode == TestMode::Standard;
     let cpu_value = |c: &Cpu| {
         let score = if !standard && c.basic_cpu_score_tsx.truthy() {
@@ -651,34 +789,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
                         continue;
                     };
                     let total_price = core_total + rest.price();
-                    let Rest {
-                        cooler,
-                        psu,
-                        case,
-                        drive,
-                        radiator,
-                    } = rest;
-
-                    found.push(Build {
-                        cpu: summary!(cpu),
-                        gpu: summary!(gpu),
-                        ram: summary!(ram, total_size_gb, frequency),
-                        ram_qty,
-                        gpu_qty,
-                        motherboard: summary!(mb, motherboard_size),
-                        cooler: summary!(cooler),
-                        psu: summary!(psu, wattage),
-                        case: summary!(case),
-                        storage: summary!(drive, size_gb),
-                        total_price,
-                        loop_parts: water.parts(gpu, gpu_qty, mb, radiator),
-                        cpu_score: score.cpu,
-                        gpu_score: score.gpu,
-                        total_score: score.total,
-                        rank: score.rank.name().into(),
-                        total_tdp: watts,
-                        cinebench: None,
-                    });
+                    found.push(three_d_build((cpu, gpu, ram, mb), rest, gpu_qty, total_price, score, watts, &water));
                     for_mb += 1;
                     for_gpu += 1;
                     for_cpu += 1;
