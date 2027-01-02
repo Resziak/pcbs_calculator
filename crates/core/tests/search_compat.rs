@@ -61,6 +61,57 @@ fn a_large_budget_still_finds_builds_with_matching_memory() {
     assert!(builds.iter().all(|b| fits(&picks_of(&c, b))));
 }
 
+/// Nothing the usual search finds may cost less, and more money may not change the answer.
+#[test]
+fn cheapest_builds_come_first_and_reach_the_target() {
+    let c = catalog();
+    for (target, offset, sli, water) in [
+        (5000.0, 0.0, false, false),
+        (8000.0, 1000.0, false, false),
+        (15000.0, 0.0, true, false),
+        (8000.0, 0.0, false, true),
+    ] {
+        let ask = |budget: f64, cheapest: bool| {
+            let body = json!({"budget": budget, "targetScore": target, "scoreOffset": offset, "useSli": sli, "waterCpu": water, "waterMobo": water, "cheapest": cheapest});
+            full(&c, body)
+        };
+        let found = ask(20000.0, true);
+        assert_eq!(found.len(), 5, "{target}");
+        assert!(found.windows(2).all(|w| w[0].total_price <= w[1].total_price && w[0].cpu.id != w[1].cpu.id));
+        for b in &found {
+            assert!(b.total_score >= target && (offset == 0.0 || b.total_score <= target + offset), "{b:?}");
+            assert!(water || fits(&picks_of(&c, b)), "{b:?}");
+        }
+        let least = found[0].total_price;
+        for budget in [least, 6000.0] {
+            assert!(ask(budget, false).iter().all(|b| b.total_price >= least), "{target} {budget}");
+            assert!(budget < least || ask(budget, true)[0].total_price == least, "{target} {budget}");
+        }
+        assert!(ask(least - 1.0, true).is_empty());
+
+        let simple = |budget: f64, cheapest: bool| {
+            let body = json!({"budget": budget, "targetScore": target, "scoreOffset": offset, "useSli": sli, "cheapest": cheapest});
+            simple_build::search(&c, &serde_json::from_value(body).unwrap())
+        };
+        let found = simple(20000.0, true);
+        assert!(!found.is_empty() && found.iter().all(|b| b.total_score >= target));
+        assert!(found.windows(2).all(|w| w[0].total_price <= w[1].total_price && w[0].cpu.id != w[1].cpu.id));
+        assert!(simple(3000.0, false).iter().all(|b| b.total_price >= found[0].total_price));
+    }
+}
+
+/// A search that finds nothing tries the most combinations.
+#[test]
+fn a_hopeless_cheapest_search_ends_empty() {
+    let c = catalog();
+    for body in [
+        json!({"budget": 20000, "targetScore": 1_000_000, "cheapest": true}),
+        json!({"budget": 20000, "targetScore": 5000, "minRamGb": 9999, "cheapest": true}),
+    ] {
+        assert!(full(&c, body.clone()).is_empty(), "{body}");
+    }
+}
+
 #[test]
 fn simple_builds_pair_memory_the_cpu_takes() {
     let c = catalog();
