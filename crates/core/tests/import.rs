@@ -3,6 +3,7 @@ use pcbs_core::extra::{builtin, Ddr, ExtraData};
 use pcbs_core::import::Dataset;
 use pcbs_core::js::Js;
 use pcbs_core::overclock::rules::CpuSpec;
+use pcbs_core::types::is_rgb;
 
 fn row(cells: &[(&str, &str)]) -> String {
     let cells: String = cells.iter().map(|(name, value)| format!("<td div=\"{name}\">{value}</td>")).collect();
@@ -33,7 +34,7 @@ fn mod_parts_are_added_and_replaced_by_id() {
         data.add(&mod_file(&[gpu(
             "GPU_X",
             "Old &amp; slow",
-            &[("Double GPU Graphics Score", "0"), ("Percent Through", "1")]
+            &[("Double GPU Graphics Score", "0"), ("Percent Through", "1"), ("Component Lighting", "RGB")]
         )])),
         1
     );
@@ -42,6 +43,7 @@ fn mod_parts_are_added_and_replaced_by_id() {
     assert_eq!(card.price, Js::Num(100.0));
     assert_eq!(card.double_gpu_graphics_score, Js::Str("false".into()));
     assert_eq!(card.percent_through, Js::Str("true".into()));
+    assert!(is_rgb(&card.lighting));
     assert_eq!(data.add(&mod_file(&[gpu("GPU_X", "New", &[])])), 1);
     assert_eq!(data.catalog.gpus.len(), 1);
     assert_eq!(data.catalog.gpus[0].part_name, "New");

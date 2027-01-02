@@ -41,6 +41,8 @@ pub struct FullRequest {
     pub water_mobo: Js,
     /// The cheapest builds that reach the 3DMark target, not the strongest. Cinebench builds always are.
     pub cheapest: Js,
+    /// Only an RGB case, cooler, board, memory and card. Few supplies and drives have lights.
+    pub rgb: Js,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -493,6 +495,8 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
     let wanted = |filter: &Js, value: &Js| filter.truthy() && value != filter;
     let target_kind = Target::parse(&request.target.text());
     let for_cinebench = target_kind != Target::ThreeDMark;
+    // shortcut: a card, board or memory block's own lights are not read; blocks.json does not hold them.
+    let lit = |lighting: &Js| !request.rgb.truthy() || is_rgb(lighting);
     let use_sli = request.use_sli.truthy() && !for_cinebench;
     let cheapest = request.cheapest.truthy() && !for_cinebench;
     // How much of the budget one part may take. The cheapest build must not depend on the budget.
@@ -578,6 +582,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
                 && !(use_sli && !supports_sli(g))
                 && !(g.price.num() > budget * share(0.40))
                 && !locked(&g.level, &g.percent_through)
+                && lit(&g.lighting)
         })
         .collect();
     let ram_candidates: Vec<&Ram> = catalog
@@ -587,6 +592,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
             !(r.total_size_gb.num() < min_ram)
                 && !(r.price.num() * 2.0 > budget * share(0.10))
                 && !locked(&r.level, &r.percent_through)
+                && lit(&r.lighting)
                 && (!water_ram || blocks().ram.contains(&r.id))
         })
         .collect();
@@ -598,6 +604,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
             && (!water_mobo || takes_water(&m.id))
             && !(o.cpu_oc && !m.can_overclock.truthy())
             && !locked(&m.level, &m.percent_through)
+            && lit(&m.lighting)
     });
     let in_range = |price: &Js, share: f64| !(price.num() <= 0.0 || price.num() > budget * share);
     let psus = cheapest_first(
@@ -624,7 +631,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
     let case_candidates: Vec<&Case> = catalog
         .cases
         .iter()
-        .filter(|c| in_range(&c.price, share(0.12)) && !locked(&c.level, &c.percent_through))
+        .filter(|c| in_range(&c.price, share(0.12)) && !locked(&c.level, &c.percent_through) && lit(&c.lighting))
         .collect();
     // In a loop the CPU block stands where the cooler would.
     let (cooling, cooling_share): (&[Cooler], f64) = if water_cpu {
@@ -634,7 +641,7 @@ pub fn search(catalog: &Catalog, request: &FullRequest) -> FullResponse {
     };
     let cooler_candidates: Vec<&Cooler> = cooling
         .iter()
-        .filter(|c| in_range(&c.price, cooling_share) && !locked(&c.level, &c.percent_through))
+        .filter(|c| in_range(&c.price, cooling_share) && !locked(&c.level, &c.percent_through) && lit(&c.lighting))
         .collect();
     let radiators = looped.then(|| water::radiators(&case_candidates, sold));
     let board_blocks: IndexMap<String, &Cooler> = water

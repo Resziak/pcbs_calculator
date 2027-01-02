@@ -9,7 +9,8 @@
     "total_size_gb": 8,
     "frequency": 4400,
     "voltage": "1.4",
-    "max_speed": 4708
+    "max_speed": 4708,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_11",
@@ -21,7 +22,8 @@
     "total_size_gb": 8,
     "frequency": 4600,
     "voltage": "1.5",
-    "max_speed": 4922
+    "max_speed": 4922,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_13",
@@ -33,7 +35,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_14",
@@ -45,7 +48,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_15",
@@ -57,7 +61,8 @@
     "total_size_gb": 8,
     "frequency": 4133,
     "voltage": "1.4",
-    "max_speed": 4422
+    "max_speed": 4422,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_16",
@@ -69,7 +74,8 @@
     "total_size_gb": 16,
     "frequency": 4133,
     "voltage": "1.4",
-    "max_speed": 4422
+    "max_speed": 4422,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_17",
@@ -81,7 +87,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_18",
@@ -93,7 +100,8 @@
     "total_size_gb": 16,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_19",
@@ -105,7 +113,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_20",
@@ -117,7 +126,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_21",
@@ -129,7 +139,8 @@
     "total_size_gb": 32,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_22",
@@ -141,7 +152,8 @@
     "total_size_gb": 8,
     "frequency": 4800,
     "voltage": "1.5",
-    "max_speed": 5136
+    "max_speed": 5136,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_23",
@@ -153,7 +165,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_24",
@@ -165,7 +178,8 @@
     "total_size_gb": 16,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_25",
@@ -177,7 +191,8 @@
     "total_size_gb": 32,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_30",
@@ -189,7 +204,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ADATA_31",
@@ -201,7 +217,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ADATA_32",
@@ -213,7 +230,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ADATA_33",
@@ -225,7 +243,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ADATA_34",
@@ -237,7 +256,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.4",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ADATA_35",
@@ -249,7 +269,8 @@
     "total_size_gb": 8,
     "frequency": 4133,
     "voltage": "1.4",
-    "max_speed": 4422
+    "max_speed": 4422,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ADATA_36",
@@ -261,7 +282,8 @@
     "total_size_gb": 16,
     "frequency": 2666,
     "voltage": "1.2",
-    "max_speed": 2852
+    "max_speed": 2852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_37",
@@ -273,7 +295,8 @@
     "total_size_gb": 8,
     "frequency": 2666,
     "voltage": "1.2",
-    "max_speed": 2852
+    "max_speed": 2852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_38",
@@ -285,7 +308,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_39",
@@ -297,7 +321,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_40",
@@ -309,7 +334,8 @@
     "total_size_gb": 32,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_41",
@@ -321,7 +347,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ADATA_42",
@@ -333,7 +360,8 @@
     "total_size_gb": 16,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ADATA_43",
@@ -345,7 +373,8 @@
     "total_size_gb": 32,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ADATA_7",
@@ -357,7 +386,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_8",
@@ -369,7 +399,8 @@
     "total_size_gb": 8,
     "frequency": 4133,
     "voltage": "1.4",
-    "max_speed": 4422
+    "max_speed": 4422,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_ADATA_9",
@@ -381,7 +412,8 @@
     "total_size_gb": 8,
     "frequency": 4266,
     "voltage": "1.4",
-    "max_speed": 4564
+    "max_speed": 4564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Biwin_1",
@@ -393,7 +425,8 @@
     "total_size_gb": 16,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 8400
+    "max_speed": 8400,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Biwin_10",
@@ -405,7 +438,8 @@
     "total_size_gb": 24,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 7200
+    "max_speed": 7200,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Biwin_11",
@@ -417,7 +451,8 @@
     "total_size_gb": 32,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 7200
+    "max_speed": 7200,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Biwin_13",
@@ -429,7 +464,8 @@
     "total_size_gb": 16,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 7200
+    "max_speed": 7200,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Biwin_14",
@@ -441,7 +477,8 @@
     "total_size_gb": 24,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 7200
+    "max_speed": 7200,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Biwin_15",
@@ -453,7 +490,8 @@
     "total_size_gb": 32,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 7200
+    "max_speed": 7200,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Biwin_17",
@@ -465,7 +503,8 @@
     "total_size_gb": 48,
     "frequency": 6000,
     "voltage": "1.4",
-    "max_speed": 6000
+    "max_speed": 6000,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Biwin_2",
@@ -477,7 +516,8 @@
     "total_size_gb": 24,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 8400
+    "max_speed": 8400,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Biwin_3",
@@ -489,7 +529,8 @@
     "total_size_gb": 32,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 8400
+    "max_speed": 8400,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Biwin_4",
@@ -501,7 +542,8 @@
     "total_size_gb": 48,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 8400
+    "max_speed": 8400,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Biwin_5",
@@ -513,7 +555,8 @@
     "total_size_gb": 16,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 8400
+    "max_speed": 8400,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Biwin_6",
@@ -525,7 +568,8 @@
     "total_size_gb": 24,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 8400
+    "max_speed": 8400,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Biwin_7",
@@ -537,7 +581,8 @@
     "total_size_gb": 32,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 8400
+    "max_speed": 8400,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Biwin_8",
@@ -549,7 +594,8 @@
     "total_size_gb": 48,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 8400
+    "max_speed": 8400,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Biwin_9",
@@ -561,7 +607,8 @@
     "total_size_gb": 16,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 7200
+    "max_speed": 7200,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_13",
@@ -573,7 +620,8 @@
     "total_size_gb": 8,
     "frequency": 3733,
     "voltage": "1.35",
-    "max_speed": 3994
+    "max_speed": 3994,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_15",
@@ -585,7 +633,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_16",
@@ -597,7 +646,8 @@
     "total_size_gb": 4,
     "frequency": 2666,
     "voltage": "1.2",
-    "max_speed": 2852
+    "max_speed": 2852,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_17",
@@ -609,7 +659,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_18",
@@ -621,7 +672,8 @@
     "total_size_gb": 8,
     "frequency": 2400,
     "voltage": "1.2",
-    "max_speed": 2568
+    "max_speed": 2568,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_19",
@@ -633,7 +685,8 @@
     "total_size_gb": 8,
     "frequency": 2666,
     "voltage": "1.2",
-    "max_speed": 2852
+    "max_speed": 2852,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_2",
@@ -645,7 +698,8 @@
     "total_size_gb": 16,
     "frequency": 2666,
     "voltage": "1.2",
-    "max_speed": 2852
+    "max_speed": 2852,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_23",
@@ -657,7 +711,8 @@
     "total_size_gb": 4,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_25",
@@ -669,7 +724,8 @@
     "total_size_gb": 4,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_27",
@@ -681,7 +737,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_28",
@@ -693,7 +750,8 @@
     "total_size_gb": 4,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_3",
@@ -705,7 +763,8 @@
     "total_size_gb": 16,
     "frequency": 2400,
     "voltage": "1.2",
-    "max_speed": 2568
+    "max_speed": 2568,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_31",
@@ -717,7 +776,8 @@
     "total_size_gb": 16,
     "frequency": 2800,
     "voltage": "1.2",
-    "max_speed": 2996
+    "max_speed": 2996,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_34",
@@ -729,7 +789,8 @@
     "total_size_gb": 8,
     "frequency": 2800,
     "voltage": "1.2",
-    "max_speed": 2996
+    "max_speed": 2996,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_35",
@@ -741,7 +802,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_36",
@@ -753,7 +815,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_37",
@@ -765,7 +828,8 @@
     "total_size_gb": 8,
     "frequency": 4266,
     "voltage": "1.35",
-    "max_speed": 4564
+    "max_speed": 4564,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_38",
@@ -777,7 +841,8 @@
     "total_size_gb": 8,
     "frequency": 4700,
     "voltage": "1.45",
-    "max_speed": 5029
+    "max_speed": 5029,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_39",
@@ -789,7 +854,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_40",
@@ -801,7 +867,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_41",
@@ -813,7 +880,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_43",
@@ -825,7 +893,8 @@
     "total_size_gb": 8,
     "frequency": 3466,
     "voltage": "1.35",
-    "max_speed": 3708
+    "max_speed": 3708,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_44",
@@ -837,7 +906,8 @@
     "total_size_gb": 16,
     "frequency": 6200,
     "voltage": "1.25",
-    "max_speed": 6634
+    "max_speed": 6634,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_45",
@@ -849,7 +919,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.25",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_46",
@@ -861,7 +932,8 @@
     "total_size_gb": 16,
     "frequency": 5200,
     "voltage": "1.25",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_47",
@@ -873,7 +945,8 @@
     "total_size_gb": 16,
     "frequency": 4800,
     "voltage": "1.25",
-    "max_speed": 5136
+    "max_speed": 5136,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_48",
@@ -885,7 +958,8 @@
     "total_size_gb": 32,
     "frequency": 5600,
     "voltage": "1.25",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_49",
@@ -897,7 +971,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.1",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_5",
@@ -909,7 +984,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "White"
   },
   {
     "id": "RAM_Corsair_50",
@@ -921,7 +997,8 @@
     "total_size_gb": 16,
     "frequency": 5200,
     "voltage": "1.1",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_51",
@@ -933,7 +1010,8 @@
     "total_size_gb": 32,
     "frequency": 5200,
     "voltage": "1.1",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_52",
@@ -945,7 +1023,8 @@
     "total_size_gb": 32,
     "frequency": 5200,
     "voltage": "1.25",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_53",
@@ -957,7 +1036,8 @@
     "total_size_gb": 32,
     "frequency": 4400,
     "voltage": "1.25",
-    "max_speed": 4708
+    "max_speed": 4708,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Corsair_54",
@@ -969,7 +1049,8 @@
     "total_size_gb": 16,
     "frequency": 4800,
     "voltage": "1.1",
-    "max_speed": 6200
+    "max_speed": 6200,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_55",
@@ -981,7 +1062,8 @@
     "total_size_gb": 32,
     "frequency": 4800,
     "voltage": "1.1",
-    "max_speed": 5600
+    "max_speed": 5600,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_56",
@@ -993,7 +1075,8 @@
     "total_size_gb": 16,
     "frequency": 4800,
     "voltage": "1.1",
-    "max_speed": 7800
+    "max_speed": 7800,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_57",
@@ -1005,7 +1088,8 @@
     "total_size_gb": 32,
     "frequency": 4800,
     "voltage": "1.1",
-    "max_speed": 6800
+    "max_speed": 6800,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Corsair_6",
@@ -1017,7 +1101,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "White"
   },
   {
     "id": "RAM_Gigabyte_1",
@@ -1029,7 +1114,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_1",
@@ -1041,7 +1127,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_17",
@@ -1053,7 +1140,8 @@
     "total_size_gb": 8,
     "frequency": 4500,
     "voltage": "1.45",
-    "max_speed": 4815
+    "max_speed": 4815,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_18",
@@ -1065,7 +1153,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_19",
@@ -1077,7 +1166,8 @@
     "total_size_gb": 16,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_20",
@@ -1089,7 +1179,8 @@
     "total_size_gb": 16,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_21",
@@ -1101,7 +1192,8 @@
     "total_size_gb": 8,
     "frequency": 4500,
     "voltage": "1.45",
-    "max_speed": 4815
+    "max_speed": 4815,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_22",
@@ -1113,7 +1205,8 @@
     "total_size_gb": 8,
     "frequency": 4400,
     "voltage": "1.4",
-    "max_speed": 4708
+    "max_speed": 4708,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_23",
@@ -1125,7 +1218,8 @@
     "total_size_gb": 8,
     "frequency": 4400,
     "voltage": "1.4",
-    "max_speed": 4708
+    "max_speed": 4708,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_24",
@@ -1137,7 +1231,8 @@
     "total_size_gb": 16,
     "frequency": 3866,
     "voltage": "1.35",
-    "max_speed": 4136
+    "max_speed": 4136,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_25",
@@ -1149,7 +1244,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_26",
@@ -1161,7 +1257,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_27",
@@ -1173,7 +1270,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_28",
@@ -1185,7 +1283,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_29",
@@ -1197,7 +1296,8 @@
     "total_size_gb": 8,
     "frequency": 4800,
     "voltage": "1.5",
-    "max_speed": 5136
+    "max_speed": 5136,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_30",
@@ -1209,7 +1309,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_31",
@@ -1221,7 +1322,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_32",
@@ -1233,7 +1335,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_33",
@@ -1245,7 +1348,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_34",
@@ -1257,7 +1361,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_35",
@@ -1269,7 +1374,8 @@
     "total_size_gb": 32,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_36",
@@ -1281,7 +1387,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_37",
@@ -1293,7 +1400,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_38",
@@ -1305,7 +1413,8 @@
     "total_size_gb": 32,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_39",
@@ -1317,7 +1426,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_40",
@@ -1329,7 +1439,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_41",
@@ -1341,7 +1452,8 @@
     "total_size_gb": 32,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_42",
@@ -1353,7 +1465,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.35",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_43",
@@ -1365,7 +1478,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.35",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_44",
@@ -1377,7 +1491,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.35",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": null
   },
   {
     "id": "RAM_Gskill_45",
@@ -1389,7 +1504,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.35",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": null
   },
   {
     "id": "RAM_Gskill_46",
@@ -1401,7 +1517,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.2",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_5",
@@ -1413,7 +1530,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_51",
@@ -1425,7 +1543,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.2",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_52",
@@ -1437,7 +1556,8 @@
     "total_size_gb": 16,
     "frequency": 3600,
     "voltage": "1.2",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_53",
@@ -1449,7 +1569,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.2",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_54",
@@ -1461,7 +1582,8 @@
     "total_size_gb": 16,
     "frequency": 4000,
     "voltage": "1.2",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_55",
@@ -1473,7 +1595,8 @@
     "total_size_gb": 16,
     "frequency": 4266,
     "voltage": "1.2",
-    "max_speed": 4564
+    "max_speed": 4564,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_56",
@@ -1485,7 +1608,8 @@
     "total_size_gb": 32,
     "frequency": 4266,
     "voltage": "1.2",
-    "max_speed": 4564
+    "max_speed": 4564,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_57",
@@ -1497,7 +1621,8 @@
     "total_size_gb": 16,
     "frequency": 4800,
     "voltage": "1.2",
-    "max_speed": 5136
+    "max_speed": 5136,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_58",
@@ -1509,7 +1634,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.2",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": null
   },
   {
     "id": "RAM_Gskill_59",
@@ -1521,7 +1647,8 @@
     "total_size_gb": 32,
     "frequency": 5600,
     "voltage": "1.2",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": null
   },
   {
     "id": "RAM_Gskill_6",
@@ -1533,7 +1660,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_60",
@@ -1545,7 +1673,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.2",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": null
   },
   {
     "id": "RAM_Gskill_61",
@@ -1557,7 +1686,8 @@
     "total_size_gb": 32,
     "frequency": 5600,
     "voltage": "1.2",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": null
   },
   {
     "id": "RAM_Gskill_62",
@@ -1569,7 +1699,8 @@
     "total_size_gb": 16,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 6420
+    "max_speed": 6420,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_64",
@@ -1581,7 +1712,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.2",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_65",
@@ -1593,7 +1725,8 @@
     "total_size_gb": 32,
     "frequency": 5600,
     "voltage": "1.25",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_66",
@@ -1605,7 +1738,8 @@
     "total_size_gb": 16,
     "frequency": 5200,
     "voltage": "1.2",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_67",
@@ -1617,7 +1751,8 @@
     "total_size_gb": 32,
     "frequency": 5200,
     "voltage": "1.25",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_68",
@@ -1629,7 +1764,8 @@
     "total_size_gb": 16,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 6420
+    "max_speed": 6420,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_7",
@@ -1641,7 +1777,8 @@
     "total_size_gb": 16,
     "frequency": 3400,
     "voltage": "1.35",
-    "max_speed": 3638
+    "max_speed": 3638,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_70",
@@ -1653,7 +1790,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.35",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_71",
@@ -1665,7 +1803,8 @@
     "total_size_gb": 32,
     "frequency": 6000,
     "voltage": "1.4",
-    "max_speed": 6420
+    "max_speed": 6420,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Gskill_72",
@@ -1677,7 +1816,8 @@
     "total_size_gb": 16,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 6420
+    "max_speed": 6420,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_74",
@@ -1689,7 +1829,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.35",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_75",
@@ -1701,7 +1842,8 @@
     "total_size_gb": 32,
     "frequency": 6000,
     "voltage": "1.4",
-    "max_speed": 6420
+    "max_speed": 6420,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Gskill_8",
@@ -1713,7 +1855,8 @@
     "total_size_gb": 16,
     "frequency": 3400,
     "voltage": "1.35",
-    "max_speed": 3638
+    "max_speed": 3638,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_HyperX_1",
@@ -1725,7 +1868,8 @@
     "total_size_gb": 8,
     "frequency": 2933,
     "voltage": "1.35",
-    "max_speed": 3138
+    "max_speed": 3138,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_10",
@@ -1737,7 +1881,8 @@
     "total_size_gb": 32,
     "frequency": 2400,
     "voltage": "1.2",
-    "max_speed": 2568
+    "max_speed": 2568,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_11",
@@ -1749,7 +1894,8 @@
     "total_size_gb": 8,
     "frequency": 2666,
     "voltage": "1.2",
-    "max_speed": 2852
+    "max_speed": 2852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_14",
@@ -1761,7 +1907,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.2",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_15",
@@ -1773,7 +1920,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.2",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_16",
@@ -1785,7 +1933,8 @@
     "total_size_gb": 32,
     "frequency": 3000,
     "voltage": "1.2",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_17",
@@ -1797,7 +1946,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_18",
@@ -1809,7 +1959,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_19",
@@ -1821,7 +1972,8 @@
     "total_size_gb": 32,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_2",
@@ -1833,7 +1985,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_20",
@@ -1845,7 +1998,8 @@
     "total_size_gb": 8,
     "frequency": 3466,
     "voltage": "1.35",
-    "max_speed": 3708
+    "max_speed": 3708,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_21",
@@ -1857,7 +2011,8 @@
     "total_size_gb": 16,
     "frequency": 3466,
     "voltage": "1.35",
-    "max_speed": 3708
+    "max_speed": 3708,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_22",
@@ -1869,7 +2024,8 @@
     "total_size_gb": 32,
     "frequency": 3466,
     "voltage": "1.35",
-    "max_speed": 3708
+    "max_speed": 3708,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_23",
@@ -1881,7 +2037,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_24",
@@ -1893,7 +2050,8 @@
     "total_size_gb": 16,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_25",
@@ -1905,7 +2063,8 @@
     "total_size_gb": 32,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_26",
@@ -1917,7 +2076,8 @@
     "total_size_gb": 8,
     "frequency": 3733,
     "voltage": "1.35",
-    "max_speed": 3994
+    "max_speed": 3994,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_27",
@@ -1929,7 +2089,8 @@
     "total_size_gb": 16,
     "frequency": 3733,
     "voltage": "1.35",
-    "max_speed": 3994
+    "max_speed": 3994,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_3",
@@ -1941,7 +2102,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_4",
@@ -1953,7 +2115,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_5",
@@ -1965,7 +2128,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_6",
@@ -1977,7 +2141,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_HyperX_7",
@@ -1989,7 +2154,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Kingston_1",
@@ -2001,7 +2167,8 @@
     "total_size_gb": 16,
     "frequency": 4800,
     "voltage": "1.35",
-    "max_speed": 5136
+    "max_speed": 5136,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Kingston_2",
@@ -2013,7 +2180,8 @@
     "total_size_gb": 16,
     "frequency": 4800,
     "voltage": "1.35",
-    "max_speed": 5136
+    "max_speed": 5136,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Kingston_3",
@@ -2025,7 +2193,8 @@
     "total_size_gb": 16,
     "frequency": 5200,
     "voltage": "1.35",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Kingston_4",
@@ -2037,7 +2206,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.35",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Kingston_5",
@@ -2049,7 +2219,8 @@
     "total_size_gb": 16,
     "frequency": 5200,
     "voltage": "1.35",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Kingston_6",
@@ -2061,7 +2232,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.35",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Kingston_7",
@@ -2073,7 +2245,8 @@
     "total_size_gb": 16,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 6420
+    "max_speed": 6420,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Kingston_8",
@@ -2085,7 +2258,8 @@
     "total_size_gb": 16,
     "frequency": 6000,
     "voltage": "1.35",
-    "max_speed": 6420
+    "max_speed": 6420,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Patriot_1",
@@ -2097,7 +2271,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "White"
   },
   {
     "id": "RAM_Patriot_10",
@@ -2109,7 +2284,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Patriot_11",
@@ -2121,7 +2297,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Patriot_13",
@@ -2133,7 +2310,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Patriot_14",
@@ -2145,7 +2323,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Patriot_16",
@@ -2157,7 +2336,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_17",
@@ -2169,7 +2349,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_18",
@@ -2181,7 +2362,8 @@
     "total_size_gb": 4,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_19",
@@ -2193,7 +2375,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_2",
@@ -2205,7 +2388,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "White"
   },
   {
     "id": "RAM_Patriot_20",
@@ -2217,7 +2401,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_21",
@@ -2229,7 +2414,8 @@
     "total_size_gb": 8,
     "frequency": 3400,
     "voltage": "1.35",
-    "max_speed": 3638
+    "max_speed": 3638,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_22",
@@ -2241,7 +2427,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_23",
@@ -2253,7 +2440,8 @@
     "total_size_gb": 8,
     "frequency": 3733,
     "voltage": "1.35",
-    "max_speed": 3994
+    "max_speed": 3994,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_24",
@@ -2265,7 +2453,8 @@
     "total_size_gb": 8,
     "frequency": 3866,
     "voltage": "1.35",
-    "max_speed": 4136
+    "max_speed": 4136,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_25",
@@ -2277,7 +2466,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_26",
@@ -2289,7 +2479,8 @@
     "total_size_gb": 8,
     "frequency": 4133,
     "voltage": "1.35",
-    "max_speed": 4422
+    "max_speed": 4422,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_27",
@@ -2301,7 +2492,8 @@
     "total_size_gb": 8,
     "frequency": 4400,
     "voltage": "1.45",
-    "max_speed": 4708
+    "max_speed": 4708,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_28",
@@ -2313,7 +2505,8 @@
     "total_size_gb": 16,
     "frequency": 5600,
     "voltage": "1.1",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_29",
@@ -2325,7 +2518,8 @@
     "total_size_gb": 16,
     "frequency": 5200,
     "voltage": "1.1",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_30",
@@ -2337,7 +2531,8 @@
     "total_size_gb": 32,
     "frequency": 6200,
     "voltage": "1.1",
-    "max_speed": 6634
+    "max_speed": 6634,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_31",
@@ -2349,7 +2544,8 @@
     "total_size_gb": 32,
     "frequency": 6000,
     "voltage": "1.1",
-    "max_speed": 6420
+    "max_speed": 6420,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_32",
@@ -2361,7 +2557,8 @@
     "total_size_gb": 32,
     "frequency": 5600,
     "voltage": "1.1",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_Patriot_33",
@@ -2373,7 +2570,8 @@
     "total_size_gb": 32,
     "frequency": 6200,
     "voltage": "1.1",
-    "max_speed": 6634
+    "max_speed": 6634,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Patriot_34",
@@ -2385,7 +2583,8 @@
     "total_size_gb": 32,
     "frequency": 6000,
     "voltage": "1.1",
-    "max_speed": 6420
+    "max_speed": 6420,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Patriot_35",
@@ -2397,7 +2596,8 @@
     "total_size_gb": 32,
     "frequency": 5600,
     "voltage": "1.1",
-    "max_speed": 5992
+    "max_speed": 5992,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Patriot_4",
@@ -2409,7 +2609,8 @@
     "total_size_gb": 4,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "Red"
   },
   {
     "id": "RAM_Patriot_5",
@@ -2421,7 +2622,8 @@
     "total_size_gb": 8,
     "frequency": 2666,
     "voltage": "1.2",
-    "max_speed": 2852
+    "max_speed": 2852,
+    "lighting": "Red"
   },
   {
     "id": "RAM_Patriot_7",
@@ -2433,7 +2635,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "Red"
   },
   {
     "id": "RAM_Patriot_8",
@@ -2445,7 +2648,8 @@
     "total_size_gb": 8,
     "frequency": 4133,
     "voltage": "1.4",
-    "max_speed": 4422
+    "max_speed": 4422,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_Patriot_9",
@@ -2457,7 +2661,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_PNY_1",
@@ -2469,7 +2674,8 @@
     "total_size_gb": 16,
     "frequency": 6200,
     "voltage": "1.35",
-    "max_speed": 6634
+    "max_speed": 6634,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_PNY_2",
@@ -2481,7 +2687,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_PNY_3",
@@ -2493,7 +2700,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_1",
@@ -2505,7 +2713,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_10",
@@ -2517,7 +2726,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "Blue"
   },
   {
     "id": "RAM_TeamGroup_11",
@@ -2529,7 +2739,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "White"
   },
   {
     "id": "RAM_TeamGroup_12",
@@ -2541,7 +2752,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "Red"
   },
   {
     "id": "RAM_TeamGroup_13",
@@ -2553,7 +2765,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "Blue"
   },
   {
     "id": "RAM_TeamGroup_14",
@@ -2565,7 +2778,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "White"
   },
   {
     "id": "RAM_TeamGroup_2",
@@ -2577,7 +2791,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_20",
@@ -2589,7 +2804,8 @@
     "total_size_gb": 4,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_21",
@@ -2601,7 +2817,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_22",
@@ -2613,7 +2830,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_23",
@@ -2625,7 +2843,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_28",
@@ -2637,7 +2856,8 @@
     "total_size_gb": 4,
     "frequency": 2800,
     "voltage": "1.2",
-    "max_speed": 2996
+    "max_speed": 2996,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_3",
@@ -2649,7 +2869,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "Red"
   },
   {
     "id": "RAM_TeamGroup_31",
@@ -2661,7 +2882,8 @@
     "total_size_gb": 4,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_33",
@@ -2673,7 +2895,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_34",
@@ -2685,7 +2908,8 @@
     "total_size_gb": 16,
     "frequency": 2400,
     "voltage": "1.2",
-    "max_speed": 2568
+    "max_speed": 2568,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_36",
@@ -2697,7 +2921,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_37",
@@ -2709,7 +2934,8 @@
     "total_size_gb": 16,
     "frequency": 2800,
     "voltage": "1.2",
-    "max_speed": 2996
+    "max_speed": 2996,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_38",
@@ -2721,7 +2947,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_39",
@@ -2733,7 +2960,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_4",
@@ -2745,7 +2973,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "Blue"
   },
   {
     "id": "RAM_TeamGroup_40",
@@ -2757,7 +2986,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_41",
@@ -2769,7 +2999,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_42",
@@ -2781,7 +3012,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.45",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_43",
@@ -2793,7 +3025,8 @@
     "total_size_gb": 16,
     "frequency": 5200,
     "voltage": "1.25",
-    "max_speed": 5564
+    "max_speed": 5564,
+    "lighting": "N/A"
   },
   {
     "id": "RAM_TeamGroup_44",
@@ -2805,7 +3038,8 @@
     "total_size_gb": 16,
     "frequency": 6400,
     "voltage": "1.35",
-    "max_speed": 6848
+    "max_speed": 6848,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_45",
@@ -2817,7 +3051,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_46",
@@ -2829,7 +3064,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_47",
@@ -2841,7 +3077,8 @@
     "total_size_gb": 8,
     "frequency": 4000,
     "voltage": "1.35",
-    "max_speed": 4280
+    "max_speed": 4280,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TeamGroup_5",
@@ -2853,7 +3090,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "White"
   },
   {
     "id": "RAM_TeamGroup_6",
@@ -2865,7 +3103,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "Red"
   },
   {
     "id": "RAM_TeamGroup_7",
@@ -2877,7 +3116,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "Blue"
   },
   {
     "id": "RAM_TeamGroup_8",
@@ -2889,7 +3129,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "White"
   },
   {
     "id": "RAM_TeamGroup_9",
@@ -2901,7 +3142,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "Red"
   },
   {
     "id": "RAM_ThermalTake_01",
@@ -2913,7 +3155,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_02",
@@ -2925,7 +3168,8 @@
     "total_size_gb": 16,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_03",
@@ -2937,7 +3181,8 @@
     "total_size_gb": 32,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_04",
@@ -2949,7 +3194,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_05",
@@ -2961,7 +3207,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_06",
@@ -2973,7 +3220,8 @@
     "total_size_gb": 32,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_07",
@@ -2985,7 +3233,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_08",
@@ -2997,7 +3246,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_09",
@@ -3009,7 +3259,8 @@
     "total_size_gb": 32,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_10",
@@ -3021,7 +3272,8 @@
     "total_size_gb": 8,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_11",
@@ -3033,7 +3285,8 @@
     "total_size_gb": 16,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_12",
@@ -3045,7 +3298,8 @@
     "total_size_gb": 32,
     "frequency": 3600,
     "voltage": "1.35",
-    "max_speed": 3852
+    "max_speed": 3852,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_13",
@@ -3057,7 +3311,8 @@
     "total_size_gb": 8,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_14",
@@ -3069,7 +3324,8 @@
     "total_size_gb": 16,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_15",
@@ -3081,7 +3337,8 @@
     "total_size_gb": 32,
     "frequency": 3200,
     "voltage": "1.35",
-    "max_speed": 3424
+    "max_speed": 3424,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_16",
@@ -3093,7 +3350,8 @@
     "total_size_gb": 8,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_17",
@@ -3105,7 +3363,8 @@
     "total_size_gb": 16,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_ThermalTake_18",
@@ -3117,7 +3376,8 @@
     "total_size_gb": 32,
     "frequency": 3000,
     "voltage": "1.35",
-    "max_speed": 3210
+    "max_speed": 3210,
+    "lighting": "RGB"
   },
   {
     "id": "RAM_TIC_3",
@@ -3129,6 +3389,7 @@
     "total_size_gb": 4,
     "frequency": 2133,
     "voltage": "1.3",
-    "max_speed": 2282
+    "max_speed": 2282,
+    "lighting": "N/A"
   }
 ]

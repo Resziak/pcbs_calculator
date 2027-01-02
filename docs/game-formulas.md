@@ -88,3 +88,7 @@ Build maker can also block air cards, boards and memory. `crates/core/src/blocks
 the "Can WaterCool" and "Pre Watercooled" columns of the `GPU`, `Motherboard` and `RAM` tables.
 Not checked in game: that the "CPU VRM Waterblock" also cools the CPU, that a pre-watercooled board
 still takes a CPU block, and that memory needs no separate heatsink with its block.
+
+"RGB parts only" takes parts whose `Component Lighting` is `RGB`; lights of one fixed colour do not
+count. It covers the case, cooler (or CPU block), motherboard, memory and graphics card, as few power
+supplies and drives have lights. The lights of graphics, board and memory blocks are not read.

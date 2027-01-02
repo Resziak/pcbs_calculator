@@ -17,7 +17,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Adata_2",
@@ -37,7 +38,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Adata_3",
@@ -57,7 +59,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_AeroCool_01",
@@ -77,7 +80,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_10",
@@ -97,7 +101,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_11",
@@ -117,7 +122,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_12",
@@ -137,7 +143,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_13",
@@ -157,7 +164,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_14",
@@ -177,7 +185,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_2",
@@ -197,7 +206,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_3",
@@ -217,7 +227,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_4",
@@ -237,7 +248,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_5",
@@ -257,7 +269,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Antec_6",
@@ -277,7 +290,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_8",
@@ -297,7 +311,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Antec_9",
@@ -317,7 +332,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Arctic_1",
@@ -337,7 +353,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Arctic_2",
@@ -357,7 +374,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Arctic_3",
@@ -377,7 +395,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Arctic_4",
@@ -397,7 +416,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Arctic_5",
@@ -417,7 +437,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Arctic_6",
@@ -437,7 +458,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Asus_1",
@@ -457,7 +479,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_AZZA_1",
@@ -477,7 +500,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_AZZA_2",
@@ -497,7 +521,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_1",
@@ -517,7 +542,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_10",
@@ -537,7 +563,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_11",
@@ -557,7 +584,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_12",
@@ -577,7 +605,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_13",
@@ -597,7 +626,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_14",
@@ -617,7 +647,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_15",
@@ -637,7 +668,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_16",
@@ -657,7 +689,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_17",
@@ -677,7 +710,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_18",
@@ -697,7 +731,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_19",
@@ -717,7 +752,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 280
+    "restricted_gpu_length": 280,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_2",
@@ -737,7 +773,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_21",
@@ -757,7 +794,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 280
+    "restricted_gpu_length": 280,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_22",
@@ -777,7 +815,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 280
+    "restricted_gpu_length": 280,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_23",
@@ -797,7 +836,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_24",
@@ -817,7 +857,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_25",
@@ -837,7 +878,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_26",
@@ -857,7 +899,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_27",
@@ -877,7 +920,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_28",
@@ -897,7 +941,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_29",
@@ -917,7 +962,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_3",
@@ -937,7 +983,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_30",
@@ -957,7 +1004,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 287
+    "restricted_gpu_length": 287,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_31",
@@ -977,7 +1025,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 286
+    "restricted_gpu_length": 286,
+    "lighting": "RGB"
   },
   {
     "id": "Case_bequiet_32",
@@ -997,7 +1046,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 286
+    "restricted_gpu_length": 286,
+    "lighting": "RGB"
   },
   {
     "id": "Case_bequiet_33",
@@ -1017,7 +1067,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_34",
@@ -1037,7 +1088,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_35",
@@ -1057,7 +1109,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_36",
@@ -1077,7 +1130,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_37",
@@ -1097,7 +1151,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_38",
@@ -1117,7 +1172,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_39",
@@ -1137,7 +1193,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_4",
@@ -1157,7 +1214,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_40",
@@ -1177,7 +1235,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_41",
@@ -1197,7 +1256,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_42",
@@ -1217,7 +1277,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_43",
@@ -1237,7 +1298,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_44",
@@ -1257,7 +1319,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_45",
@@ -1277,7 +1340,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_46",
@@ -1297,7 +1361,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 323
+    "restricted_gpu_length": 323,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_5",
@@ -1317,7 +1382,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_6",
@@ -1337,7 +1403,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_7",
@@ -1357,7 +1424,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_8",
@@ -1377,7 +1445,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_bequiet_9",
@@ -1397,7 +1466,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_1",
@@ -1417,7 +1487,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 320
+    "restricted_gpu_length": 320,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Cooler_Master_13",
@@ -1437,7 +1508,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_14",
@@ -1457,7 +1529,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_15",
@@ -1477,7 +1550,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_16",
@@ -1497,7 +1571,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_17",
@@ -1517,7 +1592,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_18",
@@ -1537,7 +1613,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_19",
@@ -1557,7 +1634,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_2",
@@ -1577,7 +1655,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_20",
@@ -1597,7 +1676,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_21",
@@ -1617,7 +1697,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_22",
@@ -1637,7 +1718,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_23",
@@ -1657,7 +1739,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_24",
@@ -1677,7 +1760,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_25",
@@ -1697,7 +1781,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_26",
@@ -1717,7 +1802,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_27",
@@ -1737,7 +1823,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_28",
@@ -1757,7 +1844,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_29",
@@ -1777,7 +1865,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_3",
@@ -1797,7 +1886,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 296
+    "restricted_gpu_length": 296,
+    "lighting": "Red"
   },
   {
     "id": "Case_Cooler_Master_30",
@@ -1817,7 +1907,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_31",
@@ -1837,7 +1928,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_4",
@@ -1857,7 +1949,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": 296
+    "restricted_gpu_length": 296,
+    "lighting": "Red"
   },
   {
     "id": "Case_Cooler_Master_5",
@@ -1877,7 +1970,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Cooler_Master_6",
@@ -1897,7 +1991,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_1",
@@ -1917,7 +2012,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Corsair_10",
@@ -1937,7 +2033,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_11",
@@ -1957,7 +2054,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_12",
@@ -1977,7 +2075,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Corsair_13",
@@ -1997,7 +2096,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_14",
@@ -2017,7 +2117,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_15",
@@ -2037,7 +2138,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_16",
@@ -2057,7 +2159,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_17",
@@ -2077,7 +2180,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Corsair_18",
@@ -2097,7 +2201,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Corsair_2",
@@ -2117,7 +2222,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_20",
@@ -2137,7 +2243,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Corsair_21",
@@ -2157,7 +2264,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_22",
@@ -2177,7 +2285,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_3",
@@ -2197,7 +2306,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_31",
@@ -2217,7 +2327,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Corsair_33",
@@ -2237,7 +2348,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Corsair_34",
@@ -2257,7 +2369,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "White"
   },
   {
     "id": "Case_Corsair_35",
@@ -2277,7 +2390,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "White"
   },
   {
     "id": "Case_Corsair_36",
@@ -2297,7 +2411,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Corsair_37",
@@ -2317,7 +2432,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Corsair_38",
@@ -2337,7 +2453,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_39",
@@ -2357,7 +2474,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_40",
@@ -2377,7 +2495,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_41",
@@ -2397,7 +2516,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_42",
@@ -2417,7 +2537,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_43",
@@ -2437,7 +2558,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Corsair_9",
@@ -2457,7 +2579,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Deepcool_1",
@@ -2477,7 +2600,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Deepcool_2",
@@ -2497,7 +2621,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Deepcool_3",
@@ -2517,7 +2642,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Deepcool_4",
@@ -2537,7 +2663,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Deepcool_5",
@@ -2557,7 +2684,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Deepcool_6",
@@ -2577,7 +2705,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Deepcool_7",
@@ -2597,7 +2726,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Deepcool_8",
@@ -2617,7 +2747,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Endorfy_01",
@@ -2637,7 +2768,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Endorfy_02",
@@ -2657,7 +2789,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_EVGA_10",
@@ -2677,7 +2810,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_EVGA_11",
@@ -2697,7 +2831,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_EVGA_12",
@@ -2717,7 +2852,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "White"
   },
   {
     "id": "Case_EVGA_13",
@@ -2737,7 +2873,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "White"
   },
   {
     "id": "Case_EVGA_14",
@@ -2757,7 +2894,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "White"
   },
   {
     "id": "Case_EVGA_15",
@@ -2777,7 +2915,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "White"
   },
   {
     "id": "Case_EVGA_5",
@@ -2797,7 +2936,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_EVGA_6",
@@ -2817,7 +2957,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_EVGA_7",
@@ -2837,7 +2978,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_EVGA_8",
@@ -2857,7 +2999,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_EVGA_9",
@@ -2877,7 +3020,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_1",
@@ -2897,7 +3041,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_10",
@@ -2917,7 +3062,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_11",
@@ -2937,7 +3083,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_12",
@@ -2957,7 +3104,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_13",
@@ -2977,7 +3125,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_14",
@@ -2997,7 +3146,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_15",
@@ -3017,7 +3167,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_16",
@@ -3037,7 +3188,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_17",
@@ -3057,7 +3209,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_2",
@@ -3077,7 +3230,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_28",
@@ -3097,7 +3251,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_FractalDesign_3",
@@ -3117,7 +3272,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_32",
@@ -3137,7 +3293,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_36",
@@ -3157,7 +3314,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_4",
@@ -3177,7 +3335,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_5",
@@ -3197,7 +3356,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_50",
@@ -3217,7 +3377,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_53",
@@ -3237,7 +3398,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_54",
@@ -3257,7 +3419,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_FractalDesign_55",
@@ -3277,7 +3440,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_56",
@@ -3297,7 +3461,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_57",
@@ -3317,7 +3482,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_58",
@@ -3337,7 +3503,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_59",
@@ -3357,7 +3524,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_6",
@@ -3377,7 +3545,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_60",
@@ -3397,7 +3566,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_61",
@@ -3417,7 +3587,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_62",
@@ -3437,7 +3608,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_7",
@@ -3457,7 +3629,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_8",
@@ -3477,7 +3650,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FractalDesign_9",
@@ -3497,7 +3671,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FSP_1",
@@ -3517,7 +3692,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FSP_2",
@@ -3537,7 +3713,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_FSP_3",
@@ -3557,7 +3734,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_GSKILL_01",
@@ -3577,7 +3755,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_HYTE_1",
@@ -3597,7 +3776,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_HYTE_2",
@@ -3617,7 +3797,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_HYTE_3",
@@ -3637,7 +3818,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_HYTE_4",
@@ -3657,7 +3839,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_InWin_10",
@@ -3677,7 +3860,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_InWin_11",
@@ -3697,7 +3881,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_InWin_12",
@@ -3717,7 +3902,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_InWin_13",
@@ -3737,7 +3923,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_InWin_14",
@@ -3757,7 +3944,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_InWin_2",
@@ -3777,7 +3965,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_InWin_3",
@@ -3797,7 +3986,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_InWin_4",
@@ -3817,7 +4007,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_InWin_5",
@@ -3837,7 +4028,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_InWin_6",
@@ -3857,7 +4049,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_InWin_7",
@@ -3877,7 +4070,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_InWin_8",
@@ -3897,7 +4091,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_InWin_9",
@@ -3917,7 +4112,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_1",
@@ -3937,7 +4133,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Kolink_10",
@@ -3957,7 +4154,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_11",
@@ -3977,7 +4175,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_12",
@@ -3997,7 +4196,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_13",
@@ -4017,7 +4217,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_2",
@@ -4037,7 +4238,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Kolink_3",
@@ -4057,7 +4259,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Kolink_4",
@@ -4077,7 +4280,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_5",
@@ -4097,7 +4301,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_6",
@@ -4117,7 +4322,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_7",
@@ -4137,7 +4343,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_8",
@@ -4157,7 +4364,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Kolink_9",
@@ -4177,7 +4385,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Lian_Li_1",
@@ -4197,7 +4406,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Lian_Li_10",
@@ -4217,7 +4427,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Lian_Li_13",
@@ -4237,7 +4448,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Lian_Li_14",
@@ -4257,7 +4469,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Lian_Li_2",
@@ -4277,7 +4490,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Lian_Li_3",
@@ -4297,7 +4511,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Lian_Li_4",
@@ -4317,7 +4532,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Lian_Li_5",
@@ -4337,7 +4553,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Lian_Li_6",
@@ -4357,7 +4574,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Lian_Li_7",
@@ -4377,7 +4595,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Lian_Li_8",
@@ -4397,7 +4616,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Lian_Li_9",
@@ -4417,7 +4637,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_MAINGEAR_1",
@@ -4437,7 +4658,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_MasterCase_SL600M_1",
@@ -4457,7 +4679,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "White"
   },
   {
     "id": "Case_MasterCase_SL600M_2",
@@ -4477,7 +4700,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "White"
   },
   {
     "id": "Case_MSI_1",
@@ -4497,7 +4721,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_MSI_10",
@@ -4517,7 +4742,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_MSI_2",
@@ -4537,7 +4763,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_MSI_3",
@@ -4557,7 +4784,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_MSI_4",
@@ -4577,7 +4805,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_MSI_5",
@@ -4597,7 +4826,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_MSI_6",
@@ -4617,7 +4847,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_MSI_8",
@@ -4637,7 +4868,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_MSI_9",
@@ -4657,7 +4889,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_NZXT_23",
@@ -4677,7 +4910,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_26",
@@ -4697,7 +4931,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_33",
@@ -4717,7 +4952,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": 294
+    "restricted_gpu_length": 294,
+    "lighting": "Green"
   },
   {
     "id": "Case_NZXT_34",
@@ -4737,7 +4973,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_NZXT_35",
@@ -4757,7 +4994,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_NZXT_46",
@@ -4777,7 +5015,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_47",
@@ -4797,7 +5036,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_49",
@@ -4817,7 +5057,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_50",
@@ -4837,7 +5078,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_51",
@@ -4857,7 +5099,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_52",
@@ -4877,7 +5120,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_53",
@@ -4897,7 +5141,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_54",
@@ -4917,7 +5162,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_55",
@@ -4937,7 +5183,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_56",
@@ -4957,7 +5204,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_NZXT_57",
@@ -4977,7 +5225,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_NZXT_58",
@@ -4997,7 +5246,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_NZXT_59",
@@ -5017,7 +5267,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_OBT_1",
@@ -5037,7 +5288,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_OBT_2",
@@ -5057,7 +5309,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_OBT_3",
@@ -5077,7 +5330,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_OBT_4",
@@ -5097,7 +5351,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_OBT_6",
@@ -5117,7 +5372,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Phanteks_01",
@@ -5137,7 +5393,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Phanteks_02",
@@ -5157,7 +5414,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Phanteks_03",
@@ -5177,7 +5435,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Phanteks_04",
@@ -5197,7 +5456,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Phanteks_05",
@@ -5217,7 +5477,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Phanteks_06",
@@ -5237,7 +5498,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Phanteks_07",
@@ -5257,7 +5519,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Phanteks_08",
@@ -5277,7 +5540,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Phanteks_09",
@@ -5297,7 +5561,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Raijintek_22",
@@ -5317,7 +5582,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_23",
@@ -5337,7 +5603,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_24",
@@ -5357,7 +5624,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_25",
@@ -5377,7 +5645,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_27",
@@ -5397,7 +5666,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_28",
@@ -5417,7 +5687,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_29",
@@ -5437,7 +5708,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_3",
@@ -5457,7 +5729,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_30",
@@ -5477,7 +5750,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_31",
@@ -5497,7 +5771,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_32",
@@ -5517,7 +5792,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_33",
@@ -5537,7 +5813,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_34",
@@ -5557,7 +5834,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_35",
@@ -5577,7 +5855,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_36",
@@ -5597,7 +5876,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_37",
@@ -5617,7 +5897,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_6",
@@ -5637,7 +5918,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Raijintek_9",
@@ -5657,7 +5939,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SilverStone_1",
@@ -5677,7 +5960,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SilverStone_10",
@@ -5697,7 +5981,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SilverStone_2",
@@ -5717,7 +6002,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SilverStone_27",
@@ -5737,7 +6023,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_SilverStone_47",
@@ -5757,7 +6044,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_SilverStone_48",
@@ -5777,7 +6065,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SilverStone_49",
@@ -5797,7 +6086,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_SilverStone_63",
@@ -5817,7 +6107,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_SilverStone_64",
@@ -5837,7 +6128,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SilverStone_65",
@@ -5857,7 +6149,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SilverStone_66",
@@ -5877,7 +6170,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SilverStone_67",
@@ -5897,7 +6191,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SilverStone_9",
@@ -5917,7 +6212,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SteigerDynamics_LEET_1",
@@ -5937,7 +6233,8 @@
     "s_atx": null,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SteigerDynamics_LEET_2",
@@ -5957,7 +6254,8 @@
     "s_atx": null,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_SteigerDynamics_Maven_01",
@@ -5977,7 +6275,8 @@
     "s_atx": null,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_1",
@@ -5997,7 +6296,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Thermaltake_10",
@@ -6017,7 +6317,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_11",
@@ -6037,7 +6338,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_12",
@@ -6057,7 +6359,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_13",
@@ -6077,7 +6380,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_14",
@@ -6097,7 +6401,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_15",
@@ -6117,7 +6422,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_16",
@@ -6137,7 +6443,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_17",
@@ -6157,7 +6464,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_18",
@@ -6177,7 +6485,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_19",
@@ -6197,7 +6506,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_2",
@@ -6217,7 +6527,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": true,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "RGB"
   },
   {
     "id": "Case_Thermaltake_20",
@@ -6237,7 +6548,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_21",
@@ -6257,7 +6569,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_22",
@@ -6277,7 +6590,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_23",
@@ -6297,7 +6611,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_24",
@@ -6317,7 +6632,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_25",
@@ -6337,7 +6653,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_26",
@@ -6357,7 +6674,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_27",
@@ -6377,7 +6695,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_28",
@@ -6397,7 +6716,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_29",
@@ -6417,7 +6737,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_3",
@@ -6437,7 +6758,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_30",
@@ -6457,7 +6779,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_31",
@@ -6477,7 +6800,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_32",
@@ -6497,7 +6821,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_33",
@@ -6517,7 +6842,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_34",
@@ -6537,7 +6863,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_35",
@@ -6557,7 +6884,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_36",
@@ -6577,7 +6905,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_37",
@@ -6597,7 +6926,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_38",
@@ -6617,7 +6947,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_39",
@@ -6637,7 +6968,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_40",
@@ -6657,7 +6989,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_41",
@@ -6677,7 +7010,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_42",
@@ -6697,7 +7031,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_43",
@@ -6717,7 +7052,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_44",
@@ -6737,7 +7073,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_45",
@@ -6757,7 +7094,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_46",
@@ -6777,7 +7115,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_47",
@@ -6797,7 +7136,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_48",
@@ -6817,7 +7157,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_49",
@@ -6837,7 +7178,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_5",
@@ -6857,7 +7199,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_50",
@@ -6877,7 +7220,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_51",
@@ -6897,7 +7241,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_52",
@@ -6917,7 +7262,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_53",
@@ -6937,7 +7283,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_54",
@@ -6957,7 +7304,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_55",
@@ -6977,7 +7325,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_56",
@@ -6997,7 +7346,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_57",
@@ -7017,7 +7367,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_58",
@@ -7037,7 +7388,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_59",
@@ -7057,7 +7409,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_6",
@@ -7077,7 +7430,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_60",
@@ -7097,7 +7451,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_61",
@@ -7117,7 +7472,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_62",
@@ -7137,7 +7493,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_63",
@@ -7157,7 +7514,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_64",
@@ -7177,7 +7535,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_65",
@@ -7197,7 +7556,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_66",
@@ -7217,7 +7577,8 @@
     "s_atx": true,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_67",
@@ -7237,7 +7598,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_68",
@@ -7257,7 +7619,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_69",
@@ -7277,7 +7640,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_7",
@@ -7297,7 +7661,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_70",
@@ -7317,7 +7682,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_71",
@@ -7337,7 +7703,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_72",
@@ -7357,7 +7724,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_73",
@@ -7377,7 +7745,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_74",
@@ -7397,7 +7766,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_75",
@@ -7417,7 +7787,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_76",
@@ -7437,7 +7808,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_77",
@@ -7457,7 +7829,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_78",
@@ -7477,7 +7850,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_79",
@@ -7497,7 +7871,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_8",
@@ -7517,7 +7892,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_80",
@@ -7537,7 +7913,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_81",
@@ -7557,7 +7934,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_82",
@@ -7577,7 +7955,8 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_83",
@@ -7597,7 +7976,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_84",
@@ -7617,7 +7997,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_85",
@@ -7637,7 +8018,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_86",
@@ -7657,7 +8039,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_87",
@@ -7677,7 +8060,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_88",
@@ -7697,7 +8081,8 @@
     "s_atx": true,
     "e_atx": true,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   },
   {
     "id": "Case_Thermaltake_9",
@@ -7717,6 +8102,7 @@
     "s_atx": null,
     "e_atx": null,
     "xl_atx": null,
-    "restricted_gpu_length": null
+    "restricted_gpu_length": null,
+    "lighting": "N/A"
   }
 ]

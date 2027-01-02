@@ -13,7 +13,8 @@
     "max_memory_speed": 3466,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_10",
@@ -29,7 +30,8 @@
     "max_memory_speed": 4200,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_11",
@@ -45,7 +47,8 @@
     "max_memory_speed": 4266,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_12",
@@ -61,7 +64,8 @@
     "max_memory_speed": 4300,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_ASROCK_13",
@@ -77,7 +81,8 @@
     "max_memory_speed": 4000,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_ASROCK_14",
@@ -93,7 +98,8 @@
     "max_memory_speed": 4500,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_15",
@@ -109,7 +115,8 @@
     "max_memory_speed": 4500,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_16",
@@ -125,7 +132,8 @@
     "max_memory_speed": 4500,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_17",
@@ -141,7 +149,8 @@
     "max_memory_speed": 4500,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_18",
@@ -157,7 +166,8 @@
     "max_memory_speed": 5000,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_2",
@@ -173,7 +183,8 @@
     "max_memory_speed": 3466,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_20",
@@ -189,7 +200,8 @@
     "max_memory_speed": 4666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_ASROCK_21",
@@ -205,7 +217,8 @@
     "max_memory_speed": 4733,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_ASROCK_22",
@@ -221,7 +234,8 @@
     "max_memory_speed": 4666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_24",
@@ -237,7 +251,8 @@
     "max_memory_speed": 4733,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_25",
@@ -253,7 +268,8 @@
     "max_memory_speed": 5333,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_ASROCK_26",
@@ -269,7 +285,8 @@
     "max_memory_speed": 9466,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_27",
@@ -285,7 +302,8 @@
     "max_memory_speed": 9466,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_28",
@@ -301,7 +319,8 @@
     "max_memory_speed": 8200,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_29",
@@ -317,7 +336,8 @@
     "max_memory_speed": 8000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_3",
@@ -333,7 +353,8 @@
     "max_memory_speed": 4300,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_30",
@@ -349,7 +370,8 @@
     "max_memory_speed": 9466,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_31",
@@ -365,7 +387,8 @@
     "max_memory_speed": 8000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_32",
@@ -381,7 +404,8 @@
     "max_memory_speed": 8000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_33",
@@ -397,7 +421,8 @@
     "max_memory_speed": 9466,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_34",
@@ -413,7 +438,8 @@
     "max_memory_speed": 8200,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_35",
@@ -429,7 +455,8 @@
     "max_memory_speed": 8200,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_ASROCK_36",
@@ -445,7 +472,8 @@
     "max_memory_speed": 9600,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_37",
@@ -461,7 +489,8 @@
     "max_memory_speed": 9600,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_38",
@@ -477,7 +506,8 @@
     "max_memory_speed": 9466,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_39",
@@ -493,7 +523,8 @@
     "max_memory_speed": 9600,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_4",
@@ -509,7 +540,8 @@
     "max_memory_speed": 4300,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_40",
@@ -525,7 +557,8 @@
     "max_memory_speed": 9066,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_41",
@@ -541,7 +574,8 @@
     "max_memory_speed": 9600,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_42",
@@ -557,7 +591,8 @@
     "max_memory_speed": 12735,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_43",
@@ -573,7 +608,8 @@
     "max_memory_speed": 9866,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_45",
@@ -589,7 +625,8 @@
     "max_memory_speed": 6400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_ASROCK_5",
@@ -605,7 +642,8 @@
     "max_memory_speed": 4300,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_ASROCK_6",
@@ -621,7 +659,8 @@
     "max_memory_speed": 4500,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_7",
@@ -637,7 +676,8 @@
     "max_memory_speed": 4333,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASROCK_8",
@@ -653,7 +693,8 @@
     "max_memory_speed": 4300,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_ASROCK_9",
@@ -669,7 +710,8 @@
     "max_memory_speed": 4200,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_1",
@@ -685,7 +727,8 @@
     "max_memory_speed": 4133,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_11",
@@ -701,7 +744,8 @@
     "max_memory_speed": 4133,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_13",
@@ -717,7 +761,8 @@
     "max_memory_speed": 3600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_14",
@@ -733,7 +778,8 @@
     "max_memory_speed": 3600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_18",
@@ -749,7 +795,8 @@
     "max_memory_speed": 4133,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_2",
@@ -765,7 +812,8 @@
     "max_memory_speed": 3600,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_20",
@@ -781,7 +829,8 @@
     "max_memory_speed": 4133,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_21",
@@ -797,7 +846,8 @@
     "max_memory_speed": 3600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_22",
@@ -813,7 +863,8 @@
     "max_memory_speed": 4733,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_23",
@@ -829,7 +880,8 @@
     "max_memory_speed": 4800,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_24",
@@ -845,7 +897,8 @@
     "max_memory_speed": 4666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_25",
@@ -861,7 +914,8 @@
     "max_memory_speed": 4600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_26",
@@ -877,7 +931,8 @@
     "max_memory_speed": 4600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_27",
@@ -893,7 +948,8 @@
     "max_memory_speed": 5333,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_28",
@@ -909,7 +965,8 @@
     "max_memory_speed": 6600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_29",
@@ -925,7 +982,8 @@
     "max_memory_speed": 6400,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_3",
@@ -941,7 +999,8 @@
     "max_memory_speed": 4500,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_30",
@@ -957,7 +1016,8 @@
     "max_memory_speed": 4800,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_31",
@@ -973,7 +1033,8 @@
     "max_memory_speed": 6400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_7",
@@ -989,7 +1050,8 @@
     "max_memory_speed": 4133,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_8",
@@ -1005,7 +1067,8 @@
     "max_memory_speed": 4000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_ASUS_9",
@@ -1021,7 +1084,8 @@
     "max_memory_speed": 4200,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_Colorful_1",
@@ -1037,7 +1101,8 @@
     "max_memory_speed": 2666,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_Colorful_2",
@@ -1053,7 +1118,8 @@
     "max_memory_speed": 4000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_Colorful_3",
@@ -1069,7 +1135,8 @@
     "max_memory_speed": 3200,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_EVGA_1",
@@ -1085,7 +1152,8 @@
     "max_memory_speed": 4133,
     "support_sli": true,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_EVGA_2",
@@ -1101,7 +1169,8 @@
     "max_memory_speed": 3600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "Red"
   },
   {
     "id": "Motherboard_EVGA_3",
@@ -1117,7 +1186,8 @@
     "max_memory_speed": 3600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_EVGA_4",
@@ -1133,7 +1203,8 @@
     "max_memory_speed": 4000,
     "support_sli": true,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_EVGA_5",
@@ -1149,7 +1220,8 @@
     "max_memory_speed": 4000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_EVGA_6",
@@ -1165,7 +1237,8 @@
     "max_memory_speed": 4000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_EVGA_7",
@@ -1181,7 +1254,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_EVGA_8",
@@ -1197,7 +1271,8 @@
     "max_memory_speed": 4800,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_GIGABYTE_10",
@@ -1213,7 +1288,8 @@
     "max_memory_speed": 3600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_16",
@@ -1229,7 +1305,8 @@
     "max_memory_speed": 2400,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_17",
@@ -1245,7 +1322,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_18",
@@ -1261,7 +1339,8 @@
     "max_memory_speed": 2666,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_19",
@@ -1277,7 +1356,8 @@
     "max_memory_speed": 2666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_20",
@@ -1293,7 +1373,8 @@
     "max_memory_speed": 3200,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_21",
@@ -1309,7 +1390,8 @@
     "max_memory_speed": 2666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_22",
@@ -1325,7 +1407,8 @@
     "max_memory_speed": 2666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_23",
@@ -1341,7 +1424,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_24",
@@ -1357,7 +1441,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_25",
@@ -1373,7 +1458,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_26",
@@ -1389,7 +1475,8 @@
     "max_memory_speed": 4400,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_27",
@@ -1405,7 +1492,8 @@
     "max_memory_speed": 4000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_28",
@@ -1421,7 +1509,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_29",
@@ -1437,7 +1526,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_3",
@@ -1453,7 +1543,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_30",
@@ -1469,7 +1560,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_31",
@@ -1485,7 +1577,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_32",
@@ -1501,7 +1594,8 @@
     "max_memory_speed": 5400,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_33",
@@ -1517,7 +1611,8 @@
     "max_memory_speed": 4600,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_GIGABYTE_34",
@@ -1533,7 +1628,8 @@
     "max_memory_speed": 4800,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_36",
@@ -1549,7 +1645,8 @@
     "max_memory_speed": 6400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_GIGABYTE_37",
@@ -1565,7 +1662,8 @@
     "max_memory_speed": 6400,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_38",
@@ -1581,7 +1679,8 @@
     "max_memory_speed": 6666,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_39",
@@ -1597,7 +1696,8 @@
     "max_memory_speed": 5333,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_4",
@@ -1613,7 +1713,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_GIGABYTE_5",
@@ -1629,7 +1730,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_GIGABYTE_9",
@@ -1645,7 +1747,8 @@
     "max_memory_speed": 3600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_10",
@@ -1661,7 +1764,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_11",
@@ -1677,7 +1781,8 @@
     "max_memory_speed": 4133,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_12",
@@ -1693,7 +1798,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_13",
@@ -1709,7 +1815,8 @@
     "max_memory_speed": 5000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_14",
@@ -1725,7 +1832,8 @@
     "max_memory_speed": 2933,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_15",
@@ -1741,7 +1849,8 @@
     "max_memory_speed": 2933,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_16",
@@ -1757,7 +1866,8 @@
     "max_memory_speed": 5000,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_17",
@@ -1773,7 +1883,8 @@
     "max_memory_speed": 5000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_18",
@@ -1789,7 +1900,8 @@
     "max_memory_speed": 4800,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_19",
@@ -1805,7 +1917,8 @@
     "max_memory_speed": 5000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_20",
@@ -1821,7 +1934,8 @@
     "max_memory_speed": 4666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_21",
@@ -1837,7 +1951,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_22",
@@ -1853,7 +1968,8 @@
     "max_memory_speed": 4666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_23",
@@ -1869,7 +1985,8 @@
     "max_memory_speed": 4666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_24",
@@ -1885,7 +2002,8 @@
     "max_memory_speed": 5000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_25",
@@ -1901,7 +2019,8 @@
     "max_memory_speed": 5000,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_26",
@@ -1917,7 +2036,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_27",
@@ -1933,7 +2053,8 @@
     "max_memory_speed": 5600,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_28",
@@ -1949,7 +2070,8 @@
     "max_memory_speed": 5600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_3",
@@ -1965,7 +2087,8 @@
     "max_memory_speed": 3600,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_30",
@@ -1981,7 +2104,8 @@
     "max_memory_speed": 4866,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_32",
@@ -1997,7 +2121,8 @@
     "max_memory_speed": 5333,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_35",
@@ -2013,7 +2138,8 @@
     "max_memory_speed": 4400,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_37",
@@ -2029,7 +2155,8 @@
     "max_memory_speed": 5333,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_38",
@@ -2045,7 +2172,8 @@
     "max_memory_speed": 6666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_39",
@@ -2061,7 +2189,8 @@
     "max_memory_speed": 6800,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_4",
@@ -2077,7 +2206,8 @@
     "max_memory_speed": 3466,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_40",
@@ -2093,7 +2223,8 @@
     "max_memory_speed": 6666,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_41",
@@ -2109,7 +2240,8 @@
     "max_memory_speed": 5333,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_42",
@@ -2125,7 +2257,8 @@
     "max_memory_speed": 6666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_43",
@@ -2141,7 +2274,8 @@
     "max_memory_speed": 6666,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_44",
@@ -2157,7 +2291,8 @@
     "max_memory_speed": 6400,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_46",
@@ -2173,7 +2308,8 @@
     "max_memory_speed": 6600,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_47",
@@ -2189,7 +2325,8 @@
     "max_memory_speed": 6000,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_48",
@@ -2205,7 +2342,8 @@
     "max_memory_speed": 6000,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_49",
@@ -2221,7 +2359,8 @@
     "max_memory_speed": 9200,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_5",
@@ -2237,7 +2376,8 @@
     "max_memory_speed": 3466,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_50",
@@ -2253,7 +2393,8 @@
     "max_memory_speed": 9200,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_51",
@@ -2269,7 +2410,8 @@
     "max_memory_speed": 10000,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_MSI_6",
@@ -2285,7 +2427,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_7",
@@ -2301,7 +2444,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_8",
@@ -2317,7 +2461,8 @@
     "max_memory_speed": 4500,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_MSI_9",
@@ -2333,7 +2478,8 @@
     "max_memory_speed": 4400,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "RGB"
   },
   {
     "id": "Motherboard_NZXT_1",
@@ -2349,7 +2495,8 @@
     "max_memory_speed": 3866,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_NZXT_10",
@@ -2365,7 +2512,8 @@
     "max_memory_speed": 5000,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_NZXT_2",
@@ -2381,7 +2529,8 @@
     "max_memory_speed": 3866,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_NZXT_3",
@@ -2397,7 +2546,8 @@
     "max_memory_speed": 3866,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_NZXT_4",
@@ -2413,7 +2563,8 @@
     "max_memory_speed": 3866,
     "support_sli": true,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_NZXT_5",
@@ -2429,7 +2580,8 @@
     "max_memory_speed": 4600,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_NZXT_6",
@@ -2445,7 +2597,8 @@
     "max_memory_speed": 4600,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_NZXT_7",
@@ -2461,7 +2614,8 @@
     "max_memory_speed": 4733,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_NZXT_8",
@@ -2477,7 +2631,8 @@
     "max_memory_speed": 4733,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_NZXT_9",
@@ -2493,7 +2648,8 @@
     "max_memory_speed": 5000,
     "support_sli": false,
     "support_crossfire": true,
-    "can_overclock": true
+    "can_overclock": true,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_TIC_1",
@@ -2509,7 +2665,8 @@
     "max_memory_speed": 2666,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_TIC_2",
@@ -2525,7 +2682,8 @@
     "max_memory_speed": 2800,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_TIC_3",
@@ -2541,7 +2699,8 @@
     "max_memory_speed": 3000,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_TIC_4",
@@ -2557,7 +2716,8 @@
     "max_memory_speed": 3600,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "N/A"
   },
   {
     "id": "Motherboard_TIC_5",
@@ -2573,6 +2733,7 @@
     "max_memory_speed": 3733,
     "support_sli": false,
     "support_crossfire": false,
-    "can_overclock": false
+    "can_overclock": false,
+    "lighting": "N/A"
   }
 ]
