@@ -17,6 +17,7 @@ use pcbs_core::full_build::{self, FullRequest, FullResponse};
 use pcbs_core::js::{num_str, parse_number, truthy};
 use pcbs_core::rules::LevelSettings;
 use pcbs_core::simple_build::{self, SimpleRequest};
+use pcbs_core::types::is_rgb;
 use serde_json::{json, Value};
 use std::time::Duration;
 
@@ -109,6 +110,7 @@ struct Form {
     water_ram: RwSignal<bool>,
     water_mobo: RwSignal<bool>,
     cheapest: RwSignal<bool>,
+    rgb: RwSignal<bool>,
 }
 
 impl Form {
@@ -138,6 +140,7 @@ impl Form {
             water_ram: flag(),
             water_mobo: flag(),
             cheapest: flag(),
+            rgb: flag(),
         }
     }
 
@@ -159,6 +162,7 @@ impl Form {
             self.water_ram,
             self.water_mobo,
             self.cheapest,
+            self.rgb,
         ] {
             flag.set(false);
         }
@@ -204,6 +208,7 @@ impl Form {
             "waterRam": self.water_ram.get_untracked(),
             "waterMobo": self.water_mobo.get_untracked(),
             "cheapest": self.cheapest.get_untracked(),
+            "rgb": self.rgb.get_untracked(),
         })
     }
 }
@@ -344,6 +349,7 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
             f.water_ram,
             f.water_mobo,
             f.cheapest,
+            f.rgb,
         ] {
             flag.track();
         }
@@ -356,6 +362,8 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
         }
     });
     let for_cinebench = Memo::new(move |_| f.kind.get() != Target::ThreeDMark);
+    // Part files loaded before lighting was read have none.
+    let has_rgb = Memo::new(move |_| parts.with(|p| p.as_ref().is_some_and(|p| p.catalog.cases.iter().any(|c| is_rgb(&c.lighting)))));
     let has_storage_sizes = Memo::new(move |_| !storage_sizes.with(Vec::is_empty));
 
     view! {
@@ -422,6 +430,10 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                         {move || (!for_cinebench.get()).then(|| view! { <ToggleSwitch label="sli_crossfire" checked=f.sli/> })}
                         <ToggleSwitch label="bm_cpu_oc" checked=f.cpu_oc/>
                         {move || (!for_cinebench.get()).then(|| view! { <ToggleSwitch label="bm_gpu_oc" checked=f.gpu_oc/> })}
+                        {move || (full.get() && has_rgb.get()).then(|| view! {
+                            <ToggleSwitch label="bm_rgb" checked=f.rgb/>
+                            <p class="note">{move || tr("bm_rgb_note")}</p>
+                        })}
                         {move || full.get().then(|| view! {
                             <ToggleSwitch label="bm_water_cpu" checked=f.water_cpu/>
                             <ToggleSwitch label="bm_water_gpu" checked=f.water_gpu/>
