@@ -42,7 +42,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "ALPHACOOL_WC_GPU_2",
@@ -87,7 +88,8 @@
     "gt2_dual_core_clock_multiplier": "0.047961",
     "gt2_dual_mem_clock_multiplier": "0.003139",
     "gt2_dual_benchmark_adjustment": "-13.7882",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "ALPHACOOL_WC_GPU_3",
@@ -132,7 +134,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_1",
@@ -177,7 +180,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_10",
@@ -222,7 +226,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_11",
@@ -267,7 +272,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_2",
@@ -312,7 +318,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_3",
@@ -357,7 +364,8 @@
     "gt2_dual_core_clock_multiplier": "0.2395",
     "gt2_dual_mem_clock_multiplier": "0.03177",
     "gt2_dual_benchmark_adjustment": "-440.674",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_4",
@@ -402,7 +410,8 @@
     "gt2_dual_core_clock_multiplier": "0.125149",
     "gt2_dual_mem_clock_multiplier": "0.002499",
     "gt2_dual_benchmark_adjustment": "-124.335",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_5",
@@ -447,7 +456,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_6",
@@ -492,7 +502,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_7",
@@ -537,7 +548,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_8",
@@ -582,7 +594,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "CORSAIR_WC_GPU_9",
@@ -627,7 +640,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EKWB_WC_GPU_1",
@@ -672,7 +686,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_10",
@@ -717,7 +732,8 @@
     "gt2_dual_core_clock_multiplier": "0.036084",
     "gt2_dual_mem_clock_multiplier": "0.000323",
     "gt2_dual_benchmark_adjustment": "6.288826",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_11",
@@ -762,7 +778,8 @@
     "gt2_dual_core_clock_multiplier": "0.047961",
     "gt2_dual_mem_clock_multiplier": "0.003139",
     "gt2_dual_benchmark_adjustment": "-13.7882",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_12",
@@ -807,7 +824,8 @@
     "gt2_dual_core_clock_multiplier": "0.04295",
     "gt2_dual_mem_clock_multiplier": "0.04657",
     "gt2_dual_benchmark_adjustment": "-38.5277",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_13",
@@ -852,7 +870,8 @@
     "gt2_dual_core_clock_multiplier": "0.018447",
     "gt2_dual_mem_clock_multiplier": "0.019519",
     "gt2_dual_benchmark_adjustment": "18.94406",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_14",
@@ -897,7 +916,8 @@
     "gt2_dual_core_clock_multiplier": "0.029969",
     "gt2_dual_mem_clock_multiplier": "0.020973",
     "gt2_dual_benchmark_adjustment": "2.885631",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_15",
@@ -942,7 +962,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EKWB_WC_GPU_16",
@@ -987,7 +1008,8 @@
     "gt2_dual_core_clock_multiplier": "0.031696",
     "gt2_dual_mem_clock_multiplier": "0.011842",
     "gt2_dual_benchmark_adjustment": "-17.7116",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EKWB_WC_GPU_17",
@@ -1032,7 +1054,8 @@
     "gt2_dual_core_clock_multiplier": "0.036084",
     "gt2_dual_mem_clock_multiplier": "0.000323",
     "gt2_dual_benchmark_adjustment": "6.288826",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EKWB_WC_GPU_18",
@@ -1077,7 +1100,8 @@
     "gt2_dual_core_clock_multiplier": "0.047961",
     "gt2_dual_mem_clock_multiplier": "0.003139",
     "gt2_dual_benchmark_adjustment": "-13.7882",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EKWB_WC_GPU_19",
@@ -1122,7 +1146,8 @@
     "gt2_dual_core_clock_multiplier": "0.04295",
     "gt2_dual_mem_clock_multiplier": "0.04657",
     "gt2_dual_benchmark_adjustment": "-38.5277",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EKWB_WC_GPU_2",
@@ -1167,7 +1192,8 @@
     "gt2_dual_core_clock_multiplier": "0.031696",
     "gt2_dual_mem_clock_multiplier": "0.011842",
     "gt2_dual_benchmark_adjustment": "-17.7116",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_20",
@@ -1212,7 +1238,8 @@
     "gt2_dual_core_clock_multiplier": "0.018447",
     "gt2_dual_mem_clock_multiplier": "0.019519",
     "gt2_dual_benchmark_adjustment": "18.94406",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EKWB_WC_GPU_21",
@@ -1257,7 +1284,8 @@
     "gt2_dual_core_clock_multiplier": "0.029969",
     "gt2_dual_mem_clock_multiplier": "0.020973",
     "gt2_dual_benchmark_adjustment": "2.885631",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EKWB_WC_GPU_3",
@@ -1302,7 +1330,8 @@
     "gt2_dual_core_clock_multiplier": "0.036084",
     "gt2_dual_mem_clock_multiplier": "0.000323",
     "gt2_dual_benchmark_adjustment": "6.288826",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_4",
@@ -1347,7 +1376,8 @@
     "gt2_dual_core_clock_multiplier": "0.047961",
     "gt2_dual_mem_clock_multiplier": "0.003139",
     "gt2_dual_benchmark_adjustment": "-13.7882",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_5",
@@ -1392,7 +1422,8 @@
     "gt2_dual_core_clock_multiplier": "0.04295",
     "gt2_dual_mem_clock_multiplier": "0.04657",
     "gt2_dual_benchmark_adjustment": "-38.5277",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_6",
@@ -1437,7 +1468,8 @@
     "gt2_dual_core_clock_multiplier": "0.018447",
     "gt2_dual_mem_clock_multiplier": "0.019519",
     "gt2_dual_benchmark_adjustment": "18.94406",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_7",
@@ -1482,7 +1514,8 @@
     "gt2_dual_core_clock_multiplier": "0.029969",
     "gt2_dual_mem_clock_multiplier": "0.020973",
     "gt2_dual_benchmark_adjustment": "2.885631",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_8",
@@ -1527,7 +1560,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EKWB_WC_GPU_9",
@@ -1572,7 +1606,8 @@
     "gt2_dual_core_clock_multiplier": "0.031696",
     "gt2_dual_mem_clock_multiplier": "0.011842",
     "gt2_dual_benchmark_adjustment": "-17.7116",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "EVGA_WC_GPU_1",
@@ -1617,7 +1652,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EVGA_WC_GPU_4",
@@ -1662,7 +1698,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EVGA_WC_GPU_5",
@@ -1707,7 +1744,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EVGA_WC_GPU_6",
@@ -1752,7 +1790,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "EVGA_WC_GPU_7",
@@ -1797,7 +1836,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "GIGABYTE_WC_GPU_1",
@@ -1842,7 +1882,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "N/A"
   },
   {
     "id": "GIGABYTE_WC_GPU_2",
@@ -1887,7 +1928,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "ZOTAC_WC_GPU_1",
@@ -1932,7 +1974,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "WaterCooledGPU"
+    "part_type": "WaterCooledGPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_AMD_10",
@@ -1977,7 +2020,8 @@
     "gt2_dual_core_clock_multiplier": "0.067543",
     "gt2_dual_mem_clock_multiplier": "0.071266",
     "gt2_dual_benchmark_adjustment": "-150.411",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_AMD_11",
@@ -2022,7 +2066,8 @@
     "gt2_dual_core_clock_multiplier": "0.2395",
     "gt2_dual_mem_clock_multiplier": "0.03177",
     "gt2_dual_benchmark_adjustment": "-440.674",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_AMD_12",
@@ -2067,7 +2112,8 @@
     "gt2_dual_core_clock_multiplier": "0.125149",
     "gt2_dual_mem_clock_multiplier": "0.002499",
     "gt2_dual_benchmark_adjustment": "-124.335",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_AMD_13",
@@ -2112,7 +2158,8 @@
     "gt2_dual_core_clock_multiplier": "0.005772210215968494",
     "gt2_dual_mem_clock_multiplier": "0.005325352741758275",
     "gt2_dual_benchmark_adjustment": "19.856138063277896",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_AMD_14",
@@ -2157,7 +2204,8 @@
     "gt2_dual_core_clock_multiplier": "0.014835891175406393",
     "gt2_dual_mem_clock_multiplier": "0.007415917376741997",
     "gt2_dual_benchmark_adjustment": "1.2907393550324748",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_AMD_3",
@@ -2202,7 +2250,8 @@
     "gt2_dual_core_clock_multiplier": "0.046742",
     "gt2_dual_mem_clock_multiplier": "0.001671",
     "gt2_dual_benchmark_adjustment": "5.82402",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Red"
   },
   {
     "id": "GPU_AMD_4",
@@ -2247,7 +2296,8 @@
     "gt2_dual_core_clock_multiplier": "0.008844223495029436",
     "gt2_dual_mem_clock_multiplier": "0.0009701820463178356",
     "gt2_dual_benchmark_adjustment": "6.853402547133224",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Red"
   },
   {
     "id": "GPU_AMD_5",
@@ -2292,7 +2342,8 @@
     "gt2_dual_core_clock_multiplier": "0.008927718518905944",
     "gt2_dual_mem_clock_multiplier": "0.001525734461926711",
     "gt2_dual_benchmark_adjustment": "4.876841836965171",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Red"
   },
   {
     "id": "GPU_AMD_6",
@@ -2337,7 +2388,8 @@
     "gt2_dual_core_clock_multiplier": "0.127774421",
     "gt2_dual_mem_clock_multiplier": "0.007013385",
     "gt2_dual_benchmark_adjustment": "-107.1560056",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_AMD_8",
@@ -2382,7 +2434,8 @@
     "gt2_dual_core_clock_multiplier": "0.01513938468378396",
     "gt2_dual_mem_clock_multiplier": "0.014511893280486965",
     "gt2_dual_benchmark_adjustment": "11.683253728231293",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_AMD_9",
@@ -2427,7 +2480,8 @@
     "gt2_dual_core_clock_multiplier": "0.009048886702185068",
     "gt2_dual_mem_clock_multiplier": "0.014706224928355795",
     "gt2_dual_benchmark_adjustment": "14.990382651793723",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ASROCK_1",
@@ -2472,7 +2526,8 @@
     "gt2_dual_core_clock_multiplier": "0.021909",
     "gt2_dual_mem_clock_multiplier": "0.001323",
     "gt2_dual_benchmark_adjustment": "14.45007",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ASROCK_10",
@@ -2517,7 +2572,8 @@
     "gt2_dual_core_clock_multiplier": "0.125149",
     "gt2_dual_mem_clock_multiplier": "0.002499",
     "gt2_dual_benchmark_adjustment": "-124.335",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASROCK_11",
@@ -2562,7 +2618,8 @@
     "gt2_dual_core_clock_multiplier": "0.00724564493745242",
     "gt2_dual_mem_clock_multiplier": "0.0043028893165304605",
     "gt2_dual_benchmark_adjustment": "9.025575280130488",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Mixed"
   },
   {
     "id": "GPU_ASROCK_12",
@@ -2607,7 +2664,8 @@
     "gt2_dual_core_clock_multiplier": "0.006081755533003243",
     "gt2_dual_mem_clock_multiplier": "0.00568864792079296",
     "gt2_dual_benchmark_adjustment": "10.816625894016216",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Mixed"
   },
   {
     "id": "GPU_ASROCK_13",
@@ -2652,7 +2710,8 @@
     "gt2_dual_core_clock_multiplier": "0.006081755533003243",
     "gt2_dual_mem_clock_multiplier": "0.00568864792079296",
     "gt2_dual_benchmark_adjustment": "10.816625894016216",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Mixed"
   },
   {
     "id": "GPU_ASROCK_14",
@@ -2697,7 +2756,8 @@
     "gt2_dual_core_clock_multiplier": "0.006081755533003243",
     "gt2_dual_mem_clock_multiplier": "0.00568864792079296",
     "gt2_dual_benchmark_adjustment": "10.816625894016216",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Mixed"
   },
   {
     "id": "GPU_ASROCK_15",
@@ -2742,7 +2802,8 @@
     "gt2_dual_core_clock_multiplier": "0.019626153986112754",
     "gt2_dual_mem_clock_multiplier": "0.005390214396416043",
     "gt2_dual_benchmark_adjustment": "11.691216398497598",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Mixed"
   },
   {
     "id": "GPU_ASROCK_16",
@@ -2787,7 +2848,8 @@
     "gt2_dual_core_clock_multiplier": "0.013968723478882259",
     "gt2_dual_mem_clock_multiplier": "0.009114235917716925",
     "gt2_dual_benchmark_adjustment": "21.34416637837964",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Mixed"
   },
   {
     "id": "GPU_ASROCK_17",
@@ -2832,7 +2894,8 @@
     "gt2_dual_core_clock_multiplier": "0.006081755533003243",
     "gt2_dual_mem_clock_multiplier": "0.00568864792079296",
     "gt2_dual_benchmark_adjustment": "10.816625894016216",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASROCK_18",
@@ -2877,7 +2940,8 @@
     "gt2_dual_core_clock_multiplier": "0.006081755533003243",
     "gt2_dual_mem_clock_multiplier": "0.00568864792079296",
     "gt2_dual_benchmark_adjustment": "10.816625894016216",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASROCK_19",
@@ -2922,7 +2986,8 @@
     "gt2_dual_core_clock_multiplier": "0.019626153986112754",
     "gt2_dual_mem_clock_multiplier": "0.005390214396416043",
     "gt2_dual_benchmark_adjustment": "11.691216398497598",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASROCK_2",
@@ -2967,7 +3032,8 @@
     "gt2_dual_core_clock_multiplier": "0.016964",
     "gt2_dual_mem_clock_multiplier": "0.000853",
     "gt2_dual_benchmark_adjustment": "-2.09805",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ASROCK_20",
@@ -3012,7 +3078,8 @@
     "gt2_dual_core_clock_multiplier": "0.013968723478882259",
     "gt2_dual_mem_clock_multiplier": "0.009114235917716925",
     "gt2_dual_benchmark_adjustment": "21.34416637837964",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASROCK_21",
@@ -3057,7 +3124,8 @@
     "gt2_dual_core_clock_multiplier": "0.013968723478882259",
     "gt2_dual_mem_clock_multiplier": "0.009114235917716925",
     "gt2_dual_benchmark_adjustment": "21.34416637837964",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASROCK_22",
@@ -3102,7 +3170,8 @@
     "gt2_dual_core_clock_multiplier": "0.013968723478882259",
     "gt2_dual_mem_clock_multiplier": "0.009114235917716925",
     "gt2_dual_benchmark_adjustment": "21.34416637837964",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASROCK_23",
@@ -3147,7 +3216,8 @@
     "gt2_dual_core_clock_multiplier": "0.013968723478882259",
     "gt2_dual_mem_clock_multiplier": "0.009114235917716925",
     "gt2_dual_benchmark_adjustment": "21.34416637837964",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASROCK_3",
@@ -3192,7 +3262,8 @@
     "gt2_dual_core_clock_multiplier": "0.018447",
     "gt2_dual_mem_clock_multiplier": "0.019519",
     "gt2_dual_benchmark_adjustment": "18.94406",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ASROCK_4",
@@ -3237,7 +3308,8 @@
     "gt2_dual_core_clock_multiplier": "0.021909",
     "gt2_dual_mem_clock_multiplier": "0.001323",
     "gt2_dual_benchmark_adjustment": "14.45007",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ASROCK_5",
@@ -3282,7 +3354,8 @@
     "gt2_dual_core_clock_multiplier": "0.021909",
     "gt2_dual_mem_clock_multiplier": "0.001323",
     "gt2_dual_benchmark_adjustment": "14.45007",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ASROCK_8",
@@ -3327,7 +3400,8 @@
     "gt2_dual_core_clock_multiplier": "0.2395",
     "gt2_dual_mem_clock_multiplier": "0.03177",
     "gt2_dual_benchmark_adjustment": "-440.674",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASROCK_9",
@@ -3372,7 +3446,8 @@
     "gt2_dual_core_clock_multiplier": "0.2395",
     "gt2_dual_mem_clock_multiplier": "0.03177",
     "gt2_dual_benchmark_adjustment": "-440.674",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_10",
@@ -3417,7 +3492,8 @@
     "gt2_dual_core_clock_multiplier": "0.01847",
     "gt2_dual_mem_clock_multiplier": "0.007451",
     "gt2_dual_benchmark_adjustment": "1.660576",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_14",
@@ -3462,7 +3538,8 @@
     "gt2_dual_core_clock_multiplier": "0.011258948581408149",
     "gt2_dual_mem_clock_multiplier": "0.0019167043238999778",
     "gt2_dual_benchmark_adjustment": "0.335120342927012",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_15",
@@ -3507,7 +3584,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_16",
@@ -3552,7 +3630,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_17",
@@ -3597,7 +3676,8 @@
     "gt2_dual_core_clock_multiplier": "0.01847",
     "gt2_dual_mem_clock_multiplier": "0.007451",
     "gt2_dual_benchmark_adjustment": "1.660576",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_18",
@@ -3642,7 +3722,8 @@
     "gt2_dual_core_clock_multiplier": "0.01847",
     "gt2_dual_mem_clock_multiplier": "0.007451",
     "gt2_dual_benchmark_adjustment": "1.660576",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_19",
@@ -3687,7 +3768,8 @@
     "gt2_dual_core_clock_multiplier": "0.008844223495029436",
     "gt2_dual_mem_clock_multiplier": "0.0009701820463178356",
     "gt2_dual_benchmark_adjustment": "6.853402547133224",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_20",
@@ -3732,7 +3814,8 @@
     "gt2_dual_core_clock_multiplier": "0.008927718518905944",
     "gt2_dual_mem_clock_multiplier": "0.001525734461926711",
     "gt2_dual_benchmark_adjustment": "4.876841836965171",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_21",
@@ -3777,7 +3860,8 @@
     "gt2_dual_core_clock_multiplier": "0.004469378246363909",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "4.792384724508832",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_23",
@@ -3822,7 +3906,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_24",
@@ -3867,7 +3952,8 @@
     "gt2_dual_core_clock_multiplier": "0.021790481998165797",
     "gt2_dual_mem_clock_multiplier": "0.005574116197665031",
     "gt2_dual_benchmark_adjustment": "5.1816754905458815",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_25",
@@ -3912,7 +3998,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Mixed"
   },
   {
     "id": "GPU_ASUS_26",
@@ -3957,7 +4044,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_27",
@@ -4002,7 +4090,8 @@
     "gt2_dual_core_clock_multiplier": "0.005736763503951624",
     "gt2_dual_mem_clock_multiplier": "0.00695578833158049",
     "gt2_dual_benchmark_adjustment": "-2.5061081715862006",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_28",
@@ -4047,7 +4136,8 @@
     "gt2_dual_core_clock_multiplier": "0.005736763503951624",
     "gt2_dual_mem_clock_multiplier": "0.00695578833158049",
     "gt2_dual_benchmark_adjustment": "-2.5061081715862006",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_29",
@@ -4092,7 +4182,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ASUS_30",
@@ -4137,7 +4228,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_COLORFUL_1",
@@ -4182,7 +4274,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_10",
@@ -4227,7 +4320,8 @@
     "gt2_dual_core_clock_multiplier": "0.008059715672129082",
     "gt2_dual_mem_clock_multiplier": "0.002340626117652175",
     "gt2_dual_benchmark_adjustment": "1.5029957150920055",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_11",
@@ -4272,7 +4366,8 @@
     "gt2_dual_core_clock_multiplier": "0.011202398549706085",
     "gt2_dual_mem_clock_multiplier": "0.003662401135638761",
     "gt2_dual_benchmark_adjustment": "-1.5354191141674285",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_12",
@@ -4317,7 +4412,8 @@
     "gt2_dual_core_clock_multiplier": "0.011202398549706085",
     "gt2_dual_mem_clock_multiplier": "0.003662401135638761",
     "gt2_dual_benchmark_adjustment": "-1.5354191141674285",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_13",
@@ -4362,7 +4458,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_14",
@@ -4407,7 +4504,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_15",
@@ -4452,7 +4550,8 @@
     "gt2_dual_core_clock_multiplier": "0.021790481998165797",
     "gt2_dual_mem_clock_multiplier": "0.005574116197665031",
     "gt2_dual_benchmark_adjustment": "5.1816754905458815",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_16",
@@ -4497,7 +4596,8 @@
     "gt2_dual_core_clock_multiplier": "0.011258948581408149",
     "gt2_dual_mem_clock_multiplier": "0.0019167043238999778",
     "gt2_dual_benchmark_adjustment": "0.335120342927012",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_17",
@@ -4542,7 +4642,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_18",
@@ -4587,7 +4688,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_19",
@@ -4632,7 +4734,8 @@
     "gt2_dual_core_clock_multiplier": "0.009943709398418552",
     "gt2_dual_mem_clock_multiplier": "0.0006516548851320987",
     "gt2_dual_benchmark_adjustment": "4.354572058680641",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_COLORFUL_2",
@@ -4677,7 +4780,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_20",
@@ -4722,7 +4826,8 @@
     "gt2_dual_core_clock_multiplier": "0.013238348292085382",
     "gt2_dual_mem_clock_multiplier": "0.0037297934376378083",
     "gt2_dual_benchmark_adjustment": "2.564029128545074",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_COLORFUL_21",
@@ -4767,7 +4872,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_COLORFUL_3",
@@ -4812,7 +4918,8 @@
     "gt2_dual_core_clock_multiplier": "0.080905",
     "gt2_dual_mem_clock_multiplier": "0.006465",
     "gt2_dual_benchmark_adjustment": "-53.8782",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_4",
@@ -4857,7 +4964,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_6",
@@ -4902,7 +5010,8 @@
     "gt2_dual_core_clock_multiplier": "0.021790481998165797",
     "gt2_dual_mem_clock_multiplier": "0.005574116197665031",
     "gt2_dual_benchmark_adjustment": "5.1816754905458815",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_7",
@@ -4947,7 +5056,8 @@
     "gt2_dual_core_clock_multiplier": "0.021790481998165797",
     "gt2_dual_mem_clock_multiplier": "0.005574116197665031",
     "gt2_dual_benchmark_adjustment": "5.1816754905458815",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_8",
@@ -4992,7 +5102,8 @@
     "gt2_dual_core_clock_multiplier": "0.021790481998165797",
     "gt2_dual_mem_clock_multiplier": "0.005574116197665031",
     "gt2_dual_benchmark_adjustment": "5.1816754905458815",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_COLORFUL_9",
@@ -5037,7 +5148,8 @@
     "gt2_dual_core_clock_multiplier": "0.008059715672129082",
     "gt2_dual_mem_clock_multiplier": "0.002340626117652175",
     "gt2_dual_benchmark_adjustment": "1.5029957150920055",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_1",
@@ -5082,7 +5194,8 @@
     "gt2_dual_core_clock_multiplier": "0.04295",
     "gt2_dual_mem_clock_multiplier": "0.04657",
     "gt2_dual_benchmark_adjustment": "-38.5277",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_15",
@@ -5127,7 +5240,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_16",
@@ -5172,7 +5286,8 @@
     "gt2_dual_core_clock_multiplier": "0.080905",
     "gt2_dual_mem_clock_multiplier": "0.006465",
     "gt2_dual_benchmark_adjustment": "-53.8782",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_17",
@@ -5217,7 +5332,8 @@
     "gt2_dual_core_clock_multiplier": "0.011202398549706085",
     "gt2_dual_mem_clock_multiplier": "0.003662401135638761",
     "gt2_dual_benchmark_adjustment": "-1.5354191141674285",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_18",
@@ -5262,7 +5378,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_EVGA_19",
@@ -5307,7 +5424,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_20",
@@ -5352,7 +5470,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_21",
@@ -5397,7 +5516,8 @@
     "gt2_dual_core_clock_multiplier": "0.011258948581408149",
     "gt2_dual_mem_clock_multiplier": "0.0019167043238999778",
     "gt2_dual_benchmark_adjustment": "0.335120342927012",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_22",
@@ -5442,7 +5562,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_EVGA_23",
@@ -5487,7 +5608,8 @@
     "gt2_dual_core_clock_multiplier": "0.008059715672129082",
     "gt2_dual_mem_clock_multiplier": "0.002340626117652175",
     "gt2_dual_benchmark_adjustment": "1.5029957150920055",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_EVGA_24",
@@ -5532,7 +5654,8 @@
     "gt2_dual_core_clock_multiplier": "0.0028367337777681486",
     "gt2_dual_mem_clock_multiplier": "0.0019750836959875205",
     "gt2_dual_benchmark_adjustment": "-0.14990693893327034",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_EVGA_25",
@@ -5577,7 +5700,8 @@
     "gt2_dual_core_clock_multiplier": "0.006631650127911437",
     "gt2_dual_mem_clock_multiplier": "0.0021336760185251082",
     "gt2_dual_benchmark_adjustment": "1.7381914941599712",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_EVGA_26",
@@ -5622,7 +5746,8 @@
     "gt2_dual_core_clock_multiplier": "0.00676830965332427",
     "gt2_dual_mem_clock_multiplier": "0.002011483941233851",
     "gt2_dual_benchmark_adjustment": "1.1307934828101134",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_EVGA_27",
@@ -5667,7 +5792,8 @@
     "gt2_dual_core_clock_multiplier": "0.021790481998165797",
     "gt2_dual_mem_clock_multiplier": "0.005574116197665031",
     "gt2_dual_benchmark_adjustment": "5.1816754905458815",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_28",
@@ -5712,7 +5838,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_29",
@@ -5757,7 +5884,8 @@
     "gt2_dual_core_clock_multiplier": "0.021790481998165797",
     "gt2_dual_mem_clock_multiplier": "0.005574116197665031",
     "gt2_dual_benchmark_adjustment": "5.1816754905458815",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_30",
@@ -5802,7 +5930,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_EVGA_31",
@@ -5847,7 +5976,8 @@
     "gt2_dual_core_clock_multiplier": "0.00676830965332427",
     "gt2_dual_mem_clock_multiplier": "0.002011483941233851",
     "gt2_dual_benchmark_adjustment": "1.1307934828101134",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_EVGA_32",
@@ -5892,7 +6022,8 @@
     "gt2_dual_core_clock_multiplier": "0.008059715672129082",
     "gt2_dual_mem_clock_multiplier": "0.002340626117652175",
     "gt2_dual_benchmark_adjustment": "1.5029957150920055",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_EVGA_33",
@@ -5937,7 +6068,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_GIGABYTE_16",
@@ -5982,7 +6114,8 @@
     "gt2_dual_core_clock_multiplier": "0.011202398549706085",
     "gt2_dual_mem_clock_multiplier": "0.003662401135638761",
     "gt2_dual_benchmark_adjustment": "-1.5354191141674285",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_17",
@@ -6027,7 +6160,8 @@
     "gt2_dual_core_clock_multiplier": "0.080905",
     "gt2_dual_mem_clock_multiplier": "0.006465",
     "gt2_dual_benchmark_adjustment": "-53.8782",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_18",
@@ -6072,7 +6206,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_19",
@@ -6117,7 +6252,8 @@
     "gt2_dual_core_clock_multiplier": "0.011258948581408149",
     "gt2_dual_mem_clock_multiplier": "0.0019167043238999778",
     "gt2_dual_benchmark_adjustment": "0.335120342927012",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_20",
@@ -6162,7 +6298,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_22",
@@ -6207,7 +6344,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_23",
@@ -6252,7 +6390,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_24",
@@ -6297,7 +6436,8 @@
     "gt2_dual_core_clock_multiplier": "0.011258948581408149",
     "gt2_dual_mem_clock_multiplier": "0.0019167043238999778",
     "gt2_dual_benchmark_adjustment": "0.335120342927012",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_GIGABYTE_25",
@@ -6342,7 +6482,8 @@
     "gt2_dual_core_clock_multiplier": "0.004469378246363909",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "4.792384724508832",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_GIGABYTE_26",
@@ -6387,7 +6528,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_29",
@@ -6432,7 +6574,8 @@
     "gt2_dual_core_clock_multiplier": "0.008927718518905944",
     "gt2_dual_mem_clock_multiplier": "0.001525734461926711",
     "gt2_dual_benchmark_adjustment": "4.876841836965171",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_30",
@@ -6477,7 +6620,8 @@
     "gt2_dual_core_clock_multiplier": "0.008844223495029436",
     "gt2_dual_mem_clock_multiplier": "0.0009701820463178356",
     "gt2_dual_benchmark_adjustment": "6.853402547133224",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_31",
@@ -6522,7 +6666,8 @@
     "gt2_dual_core_clock_multiplier": "0.008844223495029436",
     "gt2_dual_mem_clock_multiplier": "0.0009701820463178356",
     "gt2_dual_benchmark_adjustment": "6.853402547133224",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_GIGABYTE_32",
@@ -6567,7 +6712,8 @@
     "gt2_dual_core_clock_multiplier": "0.004469378246363909",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "4.792384724508832",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_GIGABYTE_33",
@@ -6612,7 +6758,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_INTEL_1",
@@ -6657,7 +6804,8 @@
     "gt2_dual_core_clock_multiplier": "0.004599062235727519",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "25.105009357400924",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_INTEL_2",
@@ -6702,7 +6850,8 @@
     "gt2_dual_core_clock_multiplier": "0.00419390617088691",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "28.450576853663563",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_INTEL_3",
@@ -6747,7 +6896,8 @@
     "gt2_dual_core_clock_multiplier": "0.009164910977489123",
     "gt2_dual_mem_clock_multiplier": "0.010818631347900046",
     "gt2_dual_benchmark_adjustment": "-16.225545378803233",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "White"
   },
   {
     "id": "GPU_INTEL_4",
@@ -6792,7 +6942,8 @@
     "gt2_dual_core_clock_multiplier": "0.00832549996311483",
     "gt2_dual_mem_clock_multiplier": "0.003090932930547801",
     "gt2_dual_benchmark_adjustment": "10.135935732701029",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "White"
   },
   {
     "id": "GPU_MSI_100",
@@ -6837,7 +6988,8 @@
     "gt2_dual_core_clock_multiplier": "0.021790481998165797",
     "gt2_dual_mem_clock_multiplier": "0.005574116197665031",
     "gt2_dual_benchmark_adjustment": "5.1816754905458815",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_101",
@@ -6882,7 +7034,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_102",
@@ -6927,7 +7080,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_103",
@@ -6972,7 +7126,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_104",
@@ -7017,7 +7172,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_105",
@@ -7062,7 +7218,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_106",
@@ -7107,7 +7264,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_107",
@@ -7152,7 +7310,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_108",
@@ -7197,7 +7356,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_109",
@@ -7242,7 +7402,8 @@
     "gt2_dual_core_clock_multiplier": "0.018115031480325172",
     "gt2_dual_mem_clock_multiplier": "0.000010502443504367207",
     "gt2_dual_benchmark_adjustment": "13.261918176633435",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_110",
@@ -7287,7 +7448,8 @@
     "gt2_dual_core_clock_multiplier": "0.018115031480325172",
     "gt2_dual_mem_clock_multiplier": "0.000010502443504367207",
     "gt2_dual_benchmark_adjustment": "13.261918176633435",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_111",
@@ -7332,7 +7494,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_112",
@@ -7377,7 +7540,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_113",
@@ -7422,7 +7586,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_114",
@@ -7467,7 +7632,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_115",
@@ -7512,7 +7678,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_116",
@@ -7557,7 +7724,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_117",
@@ -7602,7 +7770,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_118",
@@ -7647,7 +7816,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_119",
@@ -7692,7 +7862,8 @@
     "gt2_dual_core_clock_multiplier": "0.0077668074985253995",
     "gt2_dual_mem_clock_multiplier": "0.0026845224273663354",
     "gt2_dual_benchmark_adjustment": "-1.10412508292075",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_120",
@@ -7737,7 +7908,8 @@
     "gt2_dual_core_clock_multiplier": "0.0077668074985253995",
     "gt2_dual_mem_clock_multiplier": "0.0026845224273663354",
     "gt2_dual_benchmark_adjustment": "-1.10412508292075",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_121",
@@ -7782,7 +7954,8 @@
     "gt2_dual_core_clock_multiplier": "0.010171868768675917",
     "gt2_dual_mem_clock_multiplier": "0.0009048908111973302",
     "gt2_dual_benchmark_adjustment": "9.009227836671858",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_122",
@@ -7827,7 +8000,8 @@
     "gt2_dual_core_clock_multiplier": "0.010171868768675917",
     "gt2_dual_mem_clock_multiplier": "0.0009048908111973302",
     "gt2_dual_benchmark_adjustment": "9.009227836671858",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_123",
@@ -7872,7 +8046,8 @@
     "gt2_dual_core_clock_multiplier": "0.010171868768675917",
     "gt2_dual_mem_clock_multiplier": "0.0009048908111973302",
     "gt2_dual_benchmark_adjustment": "9.009227836671858",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_124",
@@ -7917,7 +8092,8 @@
     "gt2_dual_core_clock_multiplier": "0.010171868768675917",
     "gt2_dual_mem_clock_multiplier": "0.0009048908111973302",
     "gt2_dual_benchmark_adjustment": "9.009227836671858",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_20",
@@ -7962,7 +8138,8 @@
     "gt2_dual_core_clock_multiplier": "0.04295",
     "gt2_dual_mem_clock_multiplier": "0.04657",
     "gt2_dual_benchmark_adjustment": "-38.5277",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_21",
@@ -8007,7 +8184,8 @@
     "gt2_dual_core_clock_multiplier": "0.04295",
     "gt2_dual_mem_clock_multiplier": "0.04657",
     "gt2_dual_benchmark_adjustment": "-38.5277",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_25",
@@ -8052,7 +8230,8 @@
     "gt2_dual_core_clock_multiplier": "0.038446",
     "gt2_dual_mem_clock_multiplier": "0.013844",
     "gt2_dual_benchmark_adjustment": "-13.4455",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "White"
   },
   {
     "id": "GPU_MSI_40",
@@ -8097,7 +8276,8 @@
     "gt2_dual_core_clock_multiplier": "0.030307",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-0.83255",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "White"
   },
   {
     "id": "GPU_MSI_41",
@@ -8142,7 +8322,8 @@
     "gt2_dual_core_clock_multiplier": "0.021909",
     "gt2_dual_mem_clock_multiplier": "0.001323",
     "gt2_dual_benchmark_adjustment": "14.45007",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_42",
@@ -8187,7 +8368,8 @@
     "gt2_dual_core_clock_multiplier": "0.021909",
     "gt2_dual_mem_clock_multiplier": "0.001323",
     "gt2_dual_benchmark_adjustment": "14.45007",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_43",
@@ -8232,7 +8414,8 @@
     "gt2_dual_core_clock_multiplier": "0.01847",
     "gt2_dual_mem_clock_multiplier": "0.007451",
     "gt2_dual_benchmark_adjustment": "1.660576",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_44",
@@ -8277,7 +8460,8 @@
     "gt2_dual_core_clock_multiplier": "0.01847",
     "gt2_dual_mem_clock_multiplier": "0.007451",
     "gt2_dual_benchmark_adjustment": "1.660576",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_45",
@@ -8322,7 +8506,8 @@
     "gt2_dual_core_clock_multiplier": "0.01847",
     "gt2_dual_mem_clock_multiplier": "0.007451",
     "gt2_dual_benchmark_adjustment": "1.660576",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_46",
@@ -8367,7 +8552,8 @@
     "gt2_dual_core_clock_multiplier": "0.01847",
     "gt2_dual_mem_clock_multiplier": "0.007451",
     "gt2_dual_benchmark_adjustment": "1.660576",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_48",
@@ -8412,7 +8598,8 @@
     "gt2_dual_core_clock_multiplier": "0.021909",
     "gt2_dual_mem_clock_multiplier": "0.001323",
     "gt2_dual_benchmark_adjustment": "14.45007",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_49",
@@ -8457,7 +8644,8 @@
     "gt2_dual_core_clock_multiplier": "0.004",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "35.28137",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_50",
@@ -8502,7 +8690,8 @@
     "gt2_dual_core_clock_multiplier": "0.004",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "35.28137",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_51",
@@ -8547,7 +8736,8 @@
     "gt2_dual_core_clock_multiplier": "0.004",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "35.28137",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_52",
@@ -8592,7 +8782,8 @@
     "gt2_dual_core_clock_multiplier": "0.004",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "35.28137",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_54",
@@ -8637,7 +8828,8 @@
     "gt2_dual_core_clock_multiplier": "0.021909",
     "gt2_dual_mem_clock_multiplier": "0.001323",
     "gt2_dual_benchmark_adjustment": "14.45007",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_56",
@@ -8682,7 +8874,8 @@
     "gt2_dual_core_clock_multiplier": "0.021909",
     "gt2_dual_mem_clock_multiplier": "0.001323",
     "gt2_dual_benchmark_adjustment": "14.45007",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_58",
@@ -8727,7 +8920,8 @@
     "gt2_dual_core_clock_multiplier": "0.021909",
     "gt2_dual_mem_clock_multiplier": "0.001323",
     "gt2_dual_benchmark_adjustment": "14.45007",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_6",
@@ -8772,7 +8966,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "3.4092385",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_7",
@@ -8817,7 +9012,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "3.4092385",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_71",
@@ -8862,7 +9058,8 @@
     "gt2_dual_core_clock_multiplier": "0.008844223495029436",
     "gt2_dual_mem_clock_multiplier": "0.0009701820463178356",
     "gt2_dual_benchmark_adjustment": "6.853402547133224",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_72",
@@ -8907,7 +9104,8 @@
     "gt2_dual_core_clock_multiplier": "0.008844223495029436",
     "gt2_dual_mem_clock_multiplier": "0.0009701820463178356",
     "gt2_dual_benchmark_adjustment": "6.853402547133224",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_73",
@@ -8952,7 +9150,8 @@
     "gt2_dual_core_clock_multiplier": "0.011258948581408149",
     "gt2_dual_mem_clock_multiplier": "0.0019167043238999778",
     "gt2_dual_benchmark_adjustment": "0.335120342927012",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_74",
@@ -8997,7 +9196,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_75",
@@ -9042,7 +9242,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_76",
@@ -9087,7 +9288,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_77",
@@ -9132,7 +9334,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_78",
@@ -9177,7 +9380,8 @@
     "gt2_dual_core_clock_multiplier": "0.011258948581408149",
     "gt2_dual_mem_clock_multiplier": "0.0019167043238999778",
     "gt2_dual_benchmark_adjustment": "0.335120342927012",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_79",
@@ -9222,7 +9426,8 @@
     "gt2_dual_core_clock_multiplier": "0.011258948581408149",
     "gt2_dual_mem_clock_multiplier": "0.0019167043238999778",
     "gt2_dual_benchmark_adjustment": "0.335120342927012",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_8",
@@ -9267,7 +9472,8 @@
     "gt2_dual_core_clock_multiplier": "0.0025989495784563884",
     "gt2_dual_mem_clock_multiplier": "0.0008736119251697886",
     "gt2_dual_benchmark_adjustment": "0.45448522036460504",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_80",
@@ -9312,7 +9518,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_81",
@@ -9357,7 +9564,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_82",
@@ -9402,7 +9610,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_83",
@@ -9447,7 +9656,8 @@
     "gt2_dual_core_clock_multiplier": "0.004469378246363909",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "4.792384724508832",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_84",
@@ -9492,7 +9702,8 @@
     "gt2_dual_core_clock_multiplier": "0.005736763503951624",
     "gt2_dual_mem_clock_multiplier": "0.00695578833158049",
     "gt2_dual_benchmark_adjustment": "-2.5061081715862006",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_85",
@@ -9537,7 +9748,8 @@
     "gt2_dual_core_clock_multiplier": "0.008927718518905944",
     "gt2_dual_mem_clock_multiplier": "0.001525734461926711",
     "gt2_dual_benchmark_adjustment": "4.876841836965171",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_MSI_89",
@@ -9582,7 +9794,8 @@
     "gt2_dual_core_clock_multiplier": "0.125149",
     "gt2_dual_mem_clock_multiplier": "0.002499",
     "gt2_dual_benchmark_adjustment": "-124.335",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_9",
@@ -9627,7 +9840,8 @@
     "gt2_dual_core_clock_multiplier": "0.0025989495784563884",
     "gt2_dual_mem_clock_multiplier": "0.0008736119251697886",
     "gt2_dual_benchmark_adjustment": "0.45448522036460504",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_90",
@@ -9672,7 +9886,8 @@
     "gt2_dual_core_clock_multiplier": "0.125149",
     "gt2_dual_mem_clock_multiplier": "0.002499",
     "gt2_dual_benchmark_adjustment": "-124.335",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_91",
@@ -9717,7 +9932,8 @@
     "gt2_dual_core_clock_multiplier": "0.067543",
     "gt2_dual_mem_clock_multiplier": "0.071266",
     "gt2_dual_benchmark_adjustment": "-150.411",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_92",
@@ -9762,7 +9978,8 @@
     "gt2_dual_core_clock_multiplier": "0.067543",
     "gt2_dual_mem_clock_multiplier": "0.071266",
     "gt2_dual_benchmark_adjustment": "-150.411",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_93",
@@ -9807,7 +10024,8 @@
     "gt2_dual_core_clock_multiplier": "0.2395",
     "gt2_dual_mem_clock_multiplier": "0.03177",
     "gt2_dual_benchmark_adjustment": "-440.674",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_94",
@@ -9852,7 +10070,8 @@
     "gt2_dual_core_clock_multiplier": "0.2395",
     "gt2_dual_mem_clock_multiplier": "0.03177",
     "gt2_dual_benchmark_adjustment": "-440.674",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_MSI_95",
@@ -9897,7 +10116,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_NVIDIA_1",
@@ -9942,7 +10162,8 @@
     "gt2_dual_core_clock_multiplier": "0.004055318123007395",
     "gt2_dual_mem_clock_multiplier": "0.0002389737678481191",
     "gt2_dual_benchmark_adjustment": "2.930213461368587",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Green"
   },
   {
     "id": "GPU_NVIDIA_10",
@@ -9987,7 +10208,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_NVIDIA_11",
@@ -10032,7 +10254,8 @@
     "gt2_dual_core_clock_multiplier": "0.021790481998165797",
     "gt2_dual_mem_clock_multiplier": "0.005574116197665031",
     "gt2_dual_benchmark_adjustment": "5.1816754905458815",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_NVIDIA_12",
@@ -10077,7 +10300,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_NVIDIA_13",
@@ -10122,7 +10346,8 @@
     "gt2_dual_core_clock_multiplier": "0.02530272319",
     "gt2_dual_mem_clock_multiplier": "0.01158849831",
     "gt2_dual_benchmark_adjustment": "26.81531689",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_NVIDIA_14",
@@ -10167,7 +10392,8 @@
     "gt2_dual_core_clock_multiplier": "0.016297421189578297",
     "gt2_dual_mem_clock_multiplier": "0.01861705307819608",
     "gt2_dual_benchmark_adjustment": "10.19225803066103",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_NVIDIA_15",
@@ -10212,7 +10438,8 @@
     "gt2_dual_core_clock_multiplier": "0.008186180531347042",
     "gt2_dual_mem_clock_multiplier": "0.002884288932005648",
     "gt2_dual_benchmark_adjustment": "7.919035642749916",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_NVIDIA_16",
@@ -10257,7 +10484,8 @@
     "gt2_dual_core_clock_multiplier": "0.006756705034067843",
     "gt2_dual_mem_clock_multiplier": "0.0016185073809686513",
     "gt2_dual_benchmark_adjustment": "14.385595021590305",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_NVIDIA_2",
@@ -10302,7 +10530,8 @@
     "gt2_dual_core_clock_multiplier": "0.031696",
     "gt2_dual_mem_clock_multiplier": "0.011842",
     "gt2_dual_benchmark_adjustment": "-17.7116",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Green"
   },
   {
     "id": "GPU_NVIDIA_3",
@@ -10347,7 +10576,8 @@
     "gt2_dual_core_clock_multiplier": "0.036084",
     "gt2_dual_mem_clock_multiplier": "0.000323",
     "gt2_dual_benchmark_adjustment": "6.288826",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Green"
   },
   {
     "id": "GPU_NVIDIA_4",
@@ -10392,7 +10622,8 @@
     "gt2_dual_core_clock_multiplier": "0.047961",
     "gt2_dual_mem_clock_multiplier": "0.003139",
     "gt2_dual_benchmark_adjustment": "-13.7882",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Green"
   },
   {
     "id": "GPU_NVIDIA_5",
@@ -10437,7 +10668,8 @@
     "gt2_dual_core_clock_multiplier": "0.04295",
     "gt2_dual_mem_clock_multiplier": "0.04657",
     "gt2_dual_benchmark_adjustment": "-38.5277",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Green"
   },
   {
     "id": "GPU_NVIDIA_6",
@@ -10482,7 +10714,8 @@
     "gt2_dual_core_clock_multiplier": "0.011202398549706085",
     "gt2_dual_mem_clock_multiplier": "0.003662401135638761",
     "gt2_dual_benchmark_adjustment": "-1.5354191141674285",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Green"
   },
   {
     "id": "GPU_NVIDIA_7",
@@ -10527,7 +10760,8 @@
     "gt2_dual_core_clock_multiplier": "0.080905",
     "gt2_dual_mem_clock_multiplier": "0.006465",
     "gt2_dual_benchmark_adjustment": "-53.8782",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Green"
   },
   {
     "id": "GPU_NVIDIA_8",
@@ -10572,7 +10806,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Green"
   },
   {
     "id": "GPU_NVIDIA_9",
@@ -10617,7 +10852,8 @@
     "gt2_dual_core_clock_multiplier": "0.008059715672129082",
     "gt2_dual_mem_clock_multiplier": "0.002340626117652175",
     "gt2_dual_benchmark_adjustment": "1.5029957150920055",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "Green"
   },
   {
     "id": "GPU_PALIT_1",
@@ -10662,7 +10898,8 @@
     "gt2_dual_core_clock_multiplier": "0.130350957",
     "gt2_dual_mem_clock_multiplier": "0.114348995",
     "gt2_dual_benchmark_adjustment": "-198.6861863",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_10",
@@ -10707,7 +10944,8 @@
     "gt2_dual_core_clock_multiplier": "0.019659709938601527",
     "gt2_dual_mem_clock_multiplier": "0.002901258935445162",
     "gt2_dual_benchmark_adjustment": "12.29443951946985",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_11",
@@ -10752,7 +10990,8 @@
     "gt2_dual_core_clock_multiplier": "0.019659709938601527",
     "gt2_dual_mem_clock_multiplier": "0.002901258935445162",
     "gt2_dual_benchmark_adjustment": "12.29443951946985",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_12",
@@ -10797,7 +11036,8 @@
     "gt2_dual_core_clock_multiplier": "0.018487431994609383",
     "gt2_dual_mem_clock_multiplier": "0.00587641272263276",
     "gt2_dual_benchmark_adjustment": "24.090387759784804",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_13",
@@ -10842,7 +11082,8 @@
     "gt2_dual_core_clock_multiplier": "0.02530272319",
     "gt2_dual_mem_clock_multiplier": "0.01158849831",
     "gt2_dual_benchmark_adjustment": "26.81531689",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_14",
@@ -10887,7 +11128,8 @@
     "gt2_dual_core_clock_multiplier": "0.007495463951296632",
     "gt2_dual_mem_clock_multiplier": "0.0025667394305676533",
     "gt2_dual_benchmark_adjustment": "3.9318876157382006",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_PALIT_15",
@@ -10932,7 +11174,8 @@
     "gt2_dual_core_clock_multiplier": "0.008186180531347042",
     "gt2_dual_mem_clock_multiplier": "0.002884288932005648",
     "gt2_dual_benchmark_adjustment": "7.919035642749916",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_16",
@@ -10977,7 +11220,8 @@
     "gt2_dual_core_clock_multiplier": "0.007495463951296632",
     "gt2_dual_mem_clock_multiplier": "0.0025667394305676533",
     "gt2_dual_benchmark_adjustment": "3.9318876157382006",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_PALIT_17",
@@ -11022,7 +11266,8 @@
     "gt2_dual_core_clock_multiplier": "0.012504843751065127",
     "gt2_dual_mem_clock_multiplier": "0.0015144724499404074",
     "gt2_dual_benchmark_adjustment": "13.517162826326368",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_PALIT_18",
@@ -11067,7 +11312,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_19",
@@ -11112,7 +11358,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_2",
@@ -11157,7 +11404,8 @@
     "gt2_dual_core_clock_multiplier": "0.130350957",
     "gt2_dual_mem_clock_multiplier": "0.114348995",
     "gt2_dual_benchmark_adjustment": "-198.6861863",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_20",
@@ -11202,7 +11450,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_21",
@@ -11247,7 +11496,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_22",
@@ -11292,7 +11542,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_23",
@@ -11337,7 +11588,8 @@
     "gt2_dual_core_clock_multiplier": "0.0271075423",
     "gt2_dual_mem_clock_multiplier": "0.001226731407",
     "gt2_dual_benchmark_adjustment": "62.44605518",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_24",
@@ -11382,7 +11634,8 @@
     "gt2_dual_core_clock_multiplier": "0.018115031480325172",
     "gt2_dual_mem_clock_multiplier": "0.000010502443504367207",
     "gt2_dual_benchmark_adjustment": "13.261918176633435",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_25",
@@ -11427,7 +11680,8 @@
     "gt2_dual_core_clock_multiplier": "0.018115031480325172",
     "gt2_dual_mem_clock_multiplier": "0.000010502443504367207",
     "gt2_dual_benchmark_adjustment": "13.261918176633435",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_26",
@@ -11472,7 +11726,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_27",
@@ -11517,7 +11772,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_28",
@@ -11562,7 +11818,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_29",
@@ -11607,7 +11864,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_3",
@@ -11652,7 +11910,8 @@
     "gt2_dual_core_clock_multiplier": "0.009943709398418552",
     "gt2_dual_mem_clock_multiplier": "0.0006516548851320987",
     "gt2_dual_benchmark_adjustment": "4.354572058680641",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_30",
@@ -11697,7 +11956,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_31",
@@ -11742,7 +12002,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_32",
@@ -11787,7 +12048,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_33",
@@ -11832,7 +12094,8 @@
     "gt2_dual_core_clock_multiplier": "31.88848859671539",
     "gt2_dual_mem_clock_multiplier": "0.02352339442885162",
     "gt2_dual_benchmark_adjustment": "0.00010252788270436028",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_34",
@@ -11877,7 +12140,8 @@
     "gt2_dual_core_clock_multiplier": "0.018115031480325172",
     "gt2_dual_mem_clock_multiplier": "0.000010502443504367207",
     "gt2_dual_benchmark_adjustment": "13.261918176633435",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_35",
@@ -11922,7 +12186,8 @@
     "gt2_dual_core_clock_multiplier": "0.018115031480325172",
     "gt2_dual_mem_clock_multiplier": "0.000010502443504367207",
     "gt2_dual_benchmark_adjustment": "13.261918176633435",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_36",
@@ -11967,7 +12232,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_37",
@@ -12012,7 +12278,8 @@
     "gt2_dual_core_clock_multiplier": "0.016789015200752162",
     "gt2_dual_mem_clock_multiplier": "0.005387075948316684",
     "gt2_dual_benchmark_adjustment": "25.01767008998189",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_4",
@@ -12057,7 +12324,8 @@
     "gt2_dual_core_clock_multiplier": "0.009943709398418552",
     "gt2_dual_mem_clock_multiplier": "0.0006516548851320987",
     "gt2_dual_benchmark_adjustment": "4.354572058680641",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_5",
@@ -12102,7 +12370,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_6",
@@ -12147,7 +12416,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_7",
@@ -12192,7 +12462,8 @@
     "gt2_dual_core_clock_multiplier": "0.063254",
     "gt2_dual_mem_clock_multiplier": "0.082598",
     "gt2_dual_benchmark_adjustment": "-30.8004",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_8",
@@ -12237,7 +12508,8 @@
     "gt2_dual_core_clock_multiplier": "0.02321122041894698",
     "gt2_dual_mem_clock_multiplier": "0.01152004768740999",
     "gt2_dual_benchmark_adjustment": "8.125420819774613",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PALIT_9",
@@ -12282,7 +12554,8 @@
     "gt2_dual_core_clock_multiplier": "0.013624525743226349",
     "gt2_dual_mem_clock_multiplier": "0.008179534259827108",
     "gt2_dual_benchmark_adjustment": "11.494404045075223",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_PNY_1",
@@ -12327,7 +12600,8 @@
     "gt2_dual_core_clock_multiplier": "0.005079226570645613",
     "gt2_dual_mem_clock_multiplier": "0.00001483755783007797",
     "gt2_dual_benchmark_adjustment": "6.937577674137872",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PNY_2",
@@ -12372,7 +12646,8 @@
     "gt2_dual_core_clock_multiplier": "0.01584375486713745",
     "gt2_dual_mem_clock_multiplier": "0.006628366531323211",
     "gt2_dual_benchmark_adjustment": "5.37252641890106",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PNY_3",
@@ -12417,7 +12692,8 @@
     "gt2_dual_core_clock_multiplier": "0.02321122041894698",
     "gt2_dual_mem_clock_multiplier": "0.01152004768740999",
     "gt2_dual_benchmark_adjustment": "8.125420819774613",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PNY_4",
@@ -12462,7 +12738,8 @@
     "gt2_dual_core_clock_multiplier": "0.02530272319",
     "gt2_dual_mem_clock_multiplier": "0.01158849831",
     "gt2_dual_benchmark_adjustment": "26.81531689",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PNY_5",
@@ -12507,7 +12784,8 @@
     "gt2_dual_core_clock_multiplier": "0.02530272319",
     "gt2_dual_mem_clock_multiplier": "0.01158849831",
     "gt2_dual_benchmark_adjustment": "26.81531689",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PNY_6",
@@ -12552,7 +12830,8 @@
     "gt2_dual_core_clock_multiplier": "0.016297421189578297",
     "gt2_dual_mem_clock_multiplier": "0.01861705307819608",
     "gt2_dual_benchmark_adjustment": "10.19225803066103",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_PNY_7",
@@ -12597,7 +12876,8 @@
     "gt2_dual_core_clock_multiplier": "0.016297421189578297",
     "gt2_dual_mem_clock_multiplier": "0.01861705307819608",
     "gt2_dual_benchmark_adjustment": "10.19225803066103",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_Sapphire_1",
@@ -12642,7 +12922,8 @@
     "gt2_dual_core_clock_multiplier": "0.01513938468378396",
     "gt2_dual_mem_clock_multiplier": "0.014511893280486965",
     "gt2_dual_benchmark_adjustment": "11.683253728231293",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_Sapphire_2",
@@ -12687,7 +12968,8 @@
     "gt2_dual_core_clock_multiplier": "0.009048886702185068",
     "gt2_dual_mem_clock_multiplier": "0.014706224928355795",
     "gt2_dual_benchmark_adjustment": "14.990382651793723",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_Sapphire_3",
@@ -12732,7 +13014,8 @@
     "gt2_dual_core_clock_multiplier": "0.01513938468378396",
     "gt2_dual_mem_clock_multiplier": "0.014511893280486965",
     "gt2_dual_benchmark_adjustment": "11.683253728231293",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_Sapphire_4",
@@ -12777,7 +13060,8 @@
     "gt2_dual_core_clock_multiplier": "0.009048886702185068",
     "gt2_dual_mem_clock_multiplier": "0.014706224928355795",
     "gt2_dual_benchmark_adjustment": "14.990382651793723",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_TIC_1",
@@ -12822,7 +13106,8 @@
     "gt2_dual_core_clock_multiplier": "0",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "0",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_TIC_2",
@@ -12867,7 +13152,8 @@
     "gt2_dual_core_clock_multiplier": "0.030307",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-0.83255",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_TIC_3",
@@ -12912,7 +13198,8 @@
     "gt2_dual_core_clock_multiplier": "0.030307",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-0.83255",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_TIC_4",
@@ -12957,7 +13244,8 @@
     "gt2_dual_core_clock_multiplier": "0.0327",
     "gt2_dual_mem_clock_multiplier": "0.004327",
     "gt2_dual_benchmark_adjustment": "-3.71863",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_TIC_5",
@@ -13002,7 +13290,8 @@
     "gt2_dual_core_clock_multiplier": "0.0327",
     "gt2_dual_mem_clock_multiplier": "0.004327",
     "gt2_dual_benchmark_adjustment": "-3.71863",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_TIC_6",
@@ -13047,7 +13336,8 @@
     "gt2_dual_core_clock_multiplier": "0.003912",
     "gt2_dual_mem_clock_multiplier": "0.005701",
     "gt2_dual_benchmark_adjustment": "10.94924",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_TIC_7",
@@ -13092,7 +13382,8 @@
     "gt2_dual_core_clock_multiplier": "0.029737",
     "gt2_dual_mem_clock_multiplier": "0.003394",
     "gt2_dual_benchmark_adjustment": "6.491975",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_TIC_8",
@@ -13137,7 +13428,8 @@
     "gt2_dual_core_clock_multiplier": "0.029737",
     "gt2_dual_mem_clock_multiplier": "0.003394",
     "gt2_dual_benchmark_adjustment": "6.491975",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ZOTAC_10",
@@ -13182,7 +13474,8 @@
     "gt2_dual_core_clock_multiplier": "0.00676830965332427",
     "gt2_dual_mem_clock_multiplier": "0.002011483941233851",
     "gt2_dual_benchmark_adjustment": "1.1307934828101134",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ZOTAC_11",
@@ -13227,7 +13520,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ZOTAC_12",
@@ -13272,7 +13566,8 @@
     "gt2_dual_core_clock_multiplier": "0.008059715672129082",
     "gt2_dual_mem_clock_multiplier": "0.002340626117652175",
     "gt2_dual_benchmark_adjustment": "1.5029957150920055",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ZOTAC_13",
@@ -13317,7 +13612,8 @@
     "gt2_dual_core_clock_multiplier": "0.161821",
     "gt2_dual_mem_clock_multiplier": "0",
     "gt2_dual_benchmark_adjustment": "-216.889",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "White"
   },
   {
     "id": "GPU_ZOTAC_14",
@@ -13362,7 +13658,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ZOTAC_15",
@@ -13407,7 +13704,8 @@
     "gt2_dual_core_clock_multiplier": "0.011258948581408149",
     "gt2_dual_mem_clock_multiplier": "0.0019167043238999778",
     "gt2_dual_benchmark_adjustment": "0.335120342927012",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ZOTAC_16",
@@ -13452,7 +13750,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ZOTAC_17",
@@ -13497,7 +13796,8 @@
     "gt2_dual_core_clock_multiplier": "0.085745674",
     "gt2_dual_mem_clock_multiplier": "0.032456772",
     "gt2_dual_benchmark_adjustment": "-108.1545758",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ZOTAC_18",
@@ -13542,7 +13842,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ZOTAC_19",
@@ -13587,7 +13888,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "RGB"
   },
   {
     "id": "GPU_ZOTAC_20",
@@ -13632,7 +13934,8 @@
     "gt2_dual_core_clock_multiplier": "0.058653",
     "gt2_dual_mem_clock_multiplier": "0.082351",
     "gt2_dual_benchmark_adjustment": "-124.174",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   },
   {
     "id": "GPU_ZOTAC_21",
@@ -13677,6 +13980,7 @@
     "gt2_dual_core_clock_multiplier": "0.004055318123007395",
     "gt2_dual_mem_clock_multiplier": "0.0002389737678481191",
     "gt2_dual_benchmark_adjustment": "2.930213461368587",
-    "part_type": "GPU"
+    "part_type": "GPU",
+    "lighting": "N/A"
   }
 ]

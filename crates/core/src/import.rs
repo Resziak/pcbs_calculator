@@ -224,6 +224,7 @@ const GPU: Columns = &[
     ("gt2_dual_core_clock_multiplier", "GT2 Dual Core Clock Multiplier", Text),
     ("gt2_dual_mem_clock_multiplier", "GT2 Dual Mem Clock Multiplier", Text),
     ("gt2_dual_benchmark_adjustment", "GT2 Dual Benchmark Adjustment", Text),
+    ("lighting", "Component Lighting", Text),
 ];
 
 const RAM: Columns = &[
@@ -232,6 +233,7 @@ const RAM: Columns = &[
     ("frequency", "Frequency", Number),
     ("voltage", "Voltage", Text),
     ("max_speed", "Max Speed", Number),
+    ("lighting", "Component Lighting", Text),
 ];
 
 const BOARD: Columns = &[
@@ -244,6 +246,7 @@ const BOARD: Columns = &[
     ("support_sli", "Support SLI", Flag),
     ("support_crossfire", "Support Crossfire", Flag),
     ("can_overclock", "Can Overclock", Flag),
+    ("lighting", "Component Lighting", Text),
 ];
 
 const PSU: Columns = &[
@@ -274,6 +277,7 @@ const CASE: Columns = &[
     ("e_atx", "E-ATX", Flag),
     ("xl_atx", "XL-ATX", Flag),
     ("restricted_gpu_length", "Restricted GPU length", Number),
+    ("lighting", "Component Lighting", Text),
 ];
 
 const COOLER: Columns = &[
@@ -295,6 +299,7 @@ const COOLER: Columns = &[
     ("lga_2066", "LGA 2066", Flag),
     ("tr4", "TR4", Flag),
     ("strx4", "sTRX4", Flag),
+    ("lighting", "Component Lighting", Text),
 ];
 
 /// Replaces the part with the same ID, or adds it at the end.
