@@ -52,6 +52,16 @@ test("build maker finds builds", async ({ page }) => {
   await page.getByLabel("Budget").fill("3000");
   await page.getByRole("button", { name: "Find best build" }).click();
   await expect(page.getByText("Best match")).toBeVisible();
+
+  // Changing an option drops the old results; the new ones start with the lowest price.
+  await page.getByRole("button", { name: "Full build" }).click();
+  await page.getByLabel("Target score").fill("5000");
+  await page.getByRole("switch", { name: "Cheapest builds first" }).click();
+  await page.getByRole("button", { name: "Find best build" }).click();
+  await expect(page.getByText("Best match")).toBeVisible();
+  const totals = (await page.locator(".spec-val.text-xl").allTextContents()).map((t) => Number(t.replace(/[^0-9.]/g, "")));
+  expect(totals.length).toBe(5);
+  expect(totals).toEqual([...totals].sort((a, b) => a - b));
 });
 
 test("will it run finds builds for the picked games", async ({ page }) => {

@@ -108,6 +108,7 @@ struct Form {
     water_gpu: RwSignal<bool>,
     water_ram: RwSignal<bool>,
     water_mobo: RwSignal<bool>,
+    cheapest: RwSignal<bool>,
 }
 
 impl Form {
@@ -136,6 +137,7 @@ impl Form {
             water_gpu: flag(),
             water_ram: flag(),
             water_mobo: flag(),
+            cheapest: flag(),
         }
     }
 
@@ -156,6 +158,7 @@ impl Form {
             self.water_gpu,
             self.water_ram,
             self.water_mobo,
+            self.cheapest,
         ] {
             flag.set(false);
         }
@@ -173,6 +176,7 @@ impl Form {
             gpu_oc: self.gpu_oc.get_untracked(),
             min_ram_gb: self.min_ram.get_untracked(),
             target: self.kind.get_untracked().as_str().into(),
+            cheapest: self.cheapest.get_untracked(),
         }
     }
 
@@ -199,6 +203,7 @@ impl Form {
             "waterGpu": self.water_gpu.get_untracked(),
             "waterRam": self.water_ram.get_untracked(),
             "waterMobo": self.water_mobo.get_untracked(),
+            "cheapest": self.cheapest.get_untracked(),
         })
     }
 }
@@ -329,7 +334,17 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
         for text in [f.socket, f.cpu_brand, f.gpu_brand, f.mobo_size, f.storage_type] {
             text.track();
         }
-        for flag in [f.full, f.sli, f.cpu_oc, f.gpu_oc, f.water_cpu, f.water_gpu, f.water_ram, f.water_mobo] {
+        for flag in [
+            f.full,
+            f.sli,
+            f.cpu_oc,
+            f.gpu_oc,
+            f.water_cpu,
+            f.water_gpu,
+            f.water_ram,
+            f.water_mobo,
+            f.cheapest,
+        ] {
             flag.track();
         }
         f.kind.track();
@@ -402,6 +417,8 @@ fn BuildMaker(parts: RwSignal<Option<Parts>>) -> impl IntoView {
                         {move || tr("bm_options")}
                     </label>
                     <div class="space-y-3">
+                        // Cinebench builds are always the cheapest first.
+                        {move || (!for_cinebench.get()).then(|| view! { <ToggleSwitch label="bm_cheapest" checked=f.cheapest/> })}
                         {move || (!for_cinebench.get()).then(|| view! { <ToggleSwitch label="sli_crossfire" checked=f.sli/> })}
                         <ToggleSwitch label="bm_cpu_oc" checked=f.cpu_oc/>
                         {move || (!for_cinebench.get()).then(|| view! { <ToggleSwitch label="bm_gpu_oc" checked=f.gpu_oc/> })}

@@ -15,7 +15,7 @@ Open source calculator for PC Building Simulator 2. No download needed but can b
 - **Multi-GPU support:** run dual-card setups with SLI or CrossFire
 - **Level restrictions for Career mode:** parts are gated by your in-game level, as in the game
 - **Compatibility filtering:** you only see parts that work together
-- **Build Maker:** pick a budget and a target score, and get the best-performing build that fits
+- **Build Maker:** pick a budget and a target score, and get the best-performing builds that fit, or the cheapest ones that reach it
 - **Will It Run:** pick the games or software, or type the needs, and get up to three whole PCs in your budget, water loop included if you want
 - **Build Upgrader:** shows only the upgrades that make a real difference, all within your budget
 - **Overclock planner:** stable CPU and GPU settings, with predicted temperatures and power draw, for both Free Build and Career mode
