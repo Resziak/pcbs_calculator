@@ -57,6 +57,7 @@ test("build maker finds builds", async ({ page }) => {
   await page.getByRole("button", { name: "Full build" }).click();
   await page.getByLabel("Target 3DMark score", { exact: true }).fill("5000");
   await page.getByRole("switch", { name: "Cheapest builds first" }).click();
+  await page.getByRole("switch", { name: "RGB parts only" }).click();
   await page.getByRole("button", { name: "Find best build" }).click();
   await expect(page.getByText("Best match")).toBeVisible();
   const totals = (await page.locator(".spec-val.text-xl").allTextContents()).map((t) => Number(t.replace(/[^0-9.]/g, "")));

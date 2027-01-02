@@ -100,6 +100,27 @@ fn cheapest_builds_come_first_and_reach_the_target() {
     }
 }
 
+#[test]
+fn rgb_builds_have_only_rgb_parts() {
+    let c = catalog();
+    for (cheapest, water, target) in [(false, false, ""), (true, false, ""), (false, true, ""), (false, false, "cb_multi")] {
+        let body = json!({"budget": 6000, "targetScore": 3000, "rgb": true, "cheapest": cheapest, "waterCpu": water, "target": target});
+        let found = full(&c, body);
+        assert!(!found.is_empty(), "{cheapest} {water} {target}");
+        for b in &found {
+            let coolers = if water { &pcbs_core::water::loop_parts().cpu_blocks } else { &c.coolers };
+            let lights = [
+                &by_id(&c.gpus, &b.gpu.id, |p| &p.id).lighting,
+                &by_id(&c.rams, &b.ram.id, |p| &p.id).lighting,
+                &by_id(&c.motherboards, &b.motherboard.id, |p| &p.id).lighting,
+                &by_id(&c.cases, &b.case.id, |p| &p.id).lighting,
+                &by_id(coolers, &b.cooler.id, |p| &p.id).lighting,
+            ];
+            assert!(lights.iter().all(|l| is_rgb(l)), "{b:?}");
+        }
+    }
+}
+
 /// A search that finds nothing tries the most combinations.
 #[test]
 fn a_hopeless_cheapest_search_ends_empty() {

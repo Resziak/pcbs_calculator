@@ -154,6 +154,8 @@ pub struct Gpu {
     pub gt2_dual_benchmark_adjustment: Js,
     #[serde(default, skip_serializing_if = "Js::is_missing")]
     pub part_type: Js,
+    #[serde(default, skip_serializing_if = "Js::is_missing")]
+    pub lighting: Js,
 }
 
 impl Gpu {
@@ -182,6 +184,8 @@ pub struct Ram {
     pub voltage: Js,
     #[serde(default, skip_serializing_if = "Js::is_missing")]
     pub max_speed: Js,
+    #[serde(default, skip_serializing_if = "Js::is_missing")]
+    pub lighting: Js,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -211,6 +215,8 @@ pub struct Motherboard {
     pub support_crossfire: Js,
     #[serde(default, skip_serializing_if = "Js::is_missing")]
     pub can_overclock: Js,
+    #[serde(default, skip_serializing_if = "Js::is_missing")]
+    pub lighting: Js,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -287,6 +293,8 @@ pub struct Case {
     pub xl_atx: Js,
     #[serde(default, skip_serializing_if = "Js::is_missing")]
     pub restricted_gpu_length: Js,
+    #[serde(default, skip_serializing_if = "Js::is_missing")]
+    pub lighting: Js,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -335,6 +343,13 @@ pub struct Cooler {
     pub tr4: Js,
     #[serde(default, skip_serializing_if = "Js::is_missing")]
     pub strx4: Js,
+    #[serde(default, skip_serializing_if = "Js::is_missing")]
+    pub lighting: Js,
+}
+
+/// Lights in any colour; some parts have lights of one fixed colour instead.
+pub fn is_rgb(lighting: &Js) -> bool {
+    lighting.as_str() == Some("RGB")
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
