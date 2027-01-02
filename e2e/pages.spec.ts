@@ -55,7 +55,7 @@ test("build maker finds builds", async ({ page }) => {
 
   // Changing an option drops the old results; the new ones start with the lowest price.
   await page.getByRole("button", { name: "Full build" }).click();
-  await page.getByLabel("Target score").fill("5000");
+  await page.getByLabel("Target 3DMark score", { exact: true }).fill("5000");
   await page.getByRole("switch", { name: "Cheapest builds first" }).click();
   await page.getByRole("button", { name: "Find best build" }).click();
   await expect(page.getByText("Best match")).toBeVisible();
